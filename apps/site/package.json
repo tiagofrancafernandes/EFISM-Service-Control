@@ -12,9 +12,11 @@
         "test": "vitest run"
     },
     "dependencies": {
+        "@nuxt/icon": "^2.6.5",
         "@saas/ui": "workspace:*",
         "iconify-icon": "^2.3.0",
-        "nuxt-auth-sanctum": "^3.1.5"
+        "nuxt-auth-sanctum": "^3.1.5",
+        "vue3-toastify": "^0.2.9"
     },
     "devDependencies": {
         "@nuxtjs/i18n": "^10.6.0",

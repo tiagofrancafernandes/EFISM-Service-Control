@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\PublicTicketResource;
 use App\Services\Domain\TicketLookupService;
+use App\Services\Domain\TicketTimelineService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -35,6 +36,8 @@ class PublicTicketController extends Controller
                 'code' => 'TICKET_NOT_FOUND',
             ], 404);
         }
+
+        $ticket->setRelation('publicTimeline', TicketTimelineService::publicEntries($ticket));
 
         return new PublicTicketResource($ticket);
     }

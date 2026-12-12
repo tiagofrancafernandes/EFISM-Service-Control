@@ -16,6 +16,7 @@ Plataforma SaaS multi-tenant para gestão de **Suporte, Atendimento, Ordens de S
 - **Portal do Cliente (Autoatendimento):** Visão isolada para solicitantes acompanharem seus chamados/OS em tempo real, responderem na linha do tempo e abrirem novas solicitações.
 - **Base de Conhecimento (FAQ):** Artigos organizados por categoria com busca rápida para clientes e equipe técnica.
 - **Multi-Tenancy & RBAC:** Isolamento por schema no PostgreSQL (`stancl/tenancy`) e perfis granulares (`admin`, `agent`, `technician`, `client`) via `spatie/laravel-permission`.
+- **Componentes UI (`@saas/ui`):** Consulte a [Documentação de Componentes UI](docs/ui-components.md) para exemplos de uso.
 
 ---
 

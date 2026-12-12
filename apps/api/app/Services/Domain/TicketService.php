@@ -8,7 +8,9 @@ use App\Enums\TenantPermission;
 use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
 use App\Events\TicketOpened;
+use App\Models\Attachment;
 use App\Models\Ticket;
+use App\Models\TicketTimeline;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -154,6 +156,17 @@ if (!class_exists(TicketService::class)) {
 
         public static function delete(Ticket $ticket): void
         {
+            // Timeline entries are removed by the database cascade; their files must be removed here.
+            $entryIds = $ticket->timeline()->pluck('id')->all();
+
+            Attachment::query()
+                ->where('attachable_type', (new TicketTimeline())->getMorphClass())
+                ->whereIn('attachable_id', $entryIds)
+                ->get()
+                ->each(static function (Attachment $attachment): void {
+                    AttachmentService::delete($attachment);
+                });
+
             $ticket->delete();
         }
 

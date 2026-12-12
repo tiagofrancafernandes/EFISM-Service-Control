@@ -64,7 +64,32 @@ class TicketPolicy extends TenantPolicy
 
     public function replyInternal(User $user, Ticket $ticket): bool
     {
-        return $this->allows($user, TenantPermission::TICKETS_REPLY_INTERNAL);
+        if (!$this->allows($user, TenantPermission::TICKETS_REPLY_INTERNAL)) {
+            return false;
+        }
+
+        return $this->inDepartmentScope($user, $ticket);
+    }
+
+    /**
+     * Staff-only registry of the services (atendimentos) performed on the ticket.
+     */
+    public function viewServiceRecords(User $user, Ticket $ticket): bool
+    {
+        if (!$this->allows($user, TenantPermission::SERVICE_RECORDS_VIEW)) {
+            return false;
+        }
+
+        return $this->view($user, $ticket);
+    }
+
+    public function createServiceRecord(User $user, Ticket $ticket): bool
+    {
+        if (!$this->allows($user, TenantPermission::SERVICE_RECORDS_CREATE)) {
+            return false;
+        }
+
+        return $this->view($user, $ticket);
     }
 
     public function convertToServiceOrder(User $user, Ticket $ticket): bool

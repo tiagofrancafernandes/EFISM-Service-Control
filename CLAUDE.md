@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Multi-tenant SaaS boilerplate: a pnpm + Turborepo monorepo with a Laravel 13 API (`apps/api`) and three Nuxt apps (`apps/site`, `apps/web`, `apps/admin`) sharing `packages/ui` and `packages/config`. `backend/` is a symlink to `apps/api` (the `.http` demo path in the docs uses `backend/dev-contents/...`).
 
-Authoritative rules live in [AGENTS.md](AGENTS.md) (also mirrored in [GEMINI.md](GEMINI.md)), [UNIVERSAL-CODE-STYLE-RULES.md](UNIVERSAL-CODE-STYLE-RULES.md) and [tasks/README.md](tasks/README.md). Read them before non-trivial work. `project-definition.md`, referenced by AGENTS.md, does not currently exist in the repo.
+Authoritative rules live in [AGENTS.md](AGENTS.md) (also mirrored in [GEMINI.md](GEMINI.md)), [UNIVERSAL-CODE-STYLE-RULES.md](UNIVERSAL-CODE-STYLE-RULES.md) and [tasks/README.md](tasks/README.md). Read them before non-trivial work. `project-definition.md`, referenced by AGENTS.md, does not currently exist in the repo. For shared UI components (`@saas/ui`), see [docs/ui-components.md](docs/ui-components.md).
 
 ## Commands
 

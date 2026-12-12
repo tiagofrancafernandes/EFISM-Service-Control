@@ -6,6 +6,7 @@ namespace App\Policies;
 
 use App\Enums\TenantPermission;
 use App\Models\Attachment;
+use App\Models\TicketTimeline;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
@@ -43,6 +44,11 @@ class AttachmentPolicy extends TenantPolicy
     public function create(User $user, Model $attachable): bool
     {
         if (!$this->allows($user, TenantPermission::ATTACHMENTS_UPLOAD)) {
+            return false;
+        }
+
+        // Timeline entries are immutable: their files are only sent together with the reply or note.
+        if ($attachable instanceof TicketTimeline) {
             return false;
         }
 

@@ -124,7 +124,8 @@ Every line of code generated must comply with [project-definition.md](project-de
 - **Demo HTTP Requests:**
   - For any created or modified route, generate or update a `.http` demo file in `backend/dev-contents/demo-requests/` with the `-demo.http` suffix.
 
-### 2. Front-End (Nuxt 3 / Vue 3 / Tailwind CSS)
+### 2. Front-End (Nuxt 4 / Vue 3 / Tailwind CSS 4)
+- **UI Components (`@saas/ui`):** See [docs/ui-components.md](docs/ui-components.md) for usage examples.
 - **Iconify Mandatory:** Exclusively use `iconify-icon` (format `<collection>:<icon-name>`, e.g., `tabler:`, `fa7-solid:`, `mdi:`) styled with Tailwind classes. No scattered SVG files or icon fonts.
 - **Code Style:** 4-space indentation formatted with Prettier (`.prettierrc`).
 - **Subscription Awareness:** Use `useSubscription()` composable from `@saas/ui` and global HTTP interceptors to handle 403 read-only states and grace period banners.

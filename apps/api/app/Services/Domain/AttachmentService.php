@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Domain;
 
+use App\Events\AttachmentUploaded;
 use App\Models\Attachment;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -100,6 +101,8 @@ if (!class_exists(AttachmentService::class)) {
 
                 throw $exception;
             }
+
+            event(new AttachmentUploaded($attachment, $attachable, $uploader));
 
             return $attachment->load('uploader:id,name');
         }

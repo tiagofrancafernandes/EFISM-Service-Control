@@ -1,9 +1,15 @@
+import tailwindcss from '@tailwindcss/vite';
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
     ssr: false,
-    modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n', 'nuxt-auth-sanctum'],
+    modules: ['@nuxtjs/i18n', 'nuxt-auth-sanctum', '@nuxt/icon'],
+    css: ['~/assets/css/main.css'],
+    vite: {
+        plugins: [tailwindcss()],
+    },
     devServer: {
         port: 1803,
     },
@@ -46,10 +52,5 @@ export default defineNuxtConfig({
                 file: 'en.json',
             },
         ],
-    },
-    vue: {
-        compilerOptions: {
-            isCustomElement: (tag: string) => tag === 'iconify-icon',
-        },
     },
 });

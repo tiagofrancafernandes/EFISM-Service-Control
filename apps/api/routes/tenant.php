@@ -11,6 +11,8 @@ use App\Http\Controllers\TagController;
 use App\Http\Controllers\TenantAuthController;
 use App\Http\Controllers\TenantUserController;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\TicketServiceRecordController;
+use App\Http\Controllers\TicketTimelineController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -54,6 +56,20 @@ Route::middleware('tenant.subscription')->group(static function (): void {
             ->name('tenant.tickets.status');
         Route::put('tickets/{ticket}/assignee', [TicketController::class, 'assign'])
             ->name('tenant.tickets.assignee');
+
+        Route::get('tickets/{ticket}/timeline', [TicketTimelineController::class, 'index'])
+            ->name('tenant.tickets.timeline.index');
+        Route::get('tickets/{ticket}/timeline/{entry}', [TicketTimelineController::class, 'show'])
+            ->whereNumber('entry')
+            ->name('tenant.tickets.timeline.show');
+        Route::post('tickets/{ticket}/replies', [TicketTimelineController::class, 'reply'])
+            ->name('tenant.tickets.replies.store');
+        Route::post('tickets/{ticket}/notes', [TicketTimelineController::class, 'note'])
+            ->name('tenant.tickets.notes.store');
+        Route::get('tickets/{ticket}/service-records', [TicketServiceRecordController::class, 'index'])
+            ->name('tenant.tickets.service-records.index');
+        Route::post('tickets/{ticket}/service-records', [TicketServiceRecordController::class, 'store'])
+            ->name('tenant.tickets.service-records.store');
 
         Route::apiResource('attachments', AttachmentController::class)
             ->only(['index', 'store', 'show', 'destroy'])

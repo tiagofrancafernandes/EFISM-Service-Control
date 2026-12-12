@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enums;
+
+/**
+ * Kinds of entries of the immutable ticket timeline. Internal types are never exposed to clients.
+ */
+enum TimelineEntryType: string
+{
+    case PUBLIC_REPLY = 'public_reply';
+    case INTERNAL_NOTE = 'internal_note';
+    case STATUS_CHANGE = 'status_change';
+    case ASSIGNMENT = 'assignment';
+    case ATTACHMENT = 'attachment';
+    case OS_CONVERTED = 'os_converted';
+    case SERVICE_RECORD = 'service_record';
+
+    /**
+     * @return list<string>
+     */
+    public static function values(): array
+    {
+        return array_map(static fn (self $type): string => $type->value, static::cases());
+    }
+
+    /**
+     * Staff-only entries (clients and the public lookup never see them).
+     */
+    public function isInternal(): bool
+    {
+        return match ($this) {
+            static::INTERNAL_NOTE,
+            static::ASSIGNMENT,
+            static::OS_CONVERTED,
+            static::SERVICE_RECORD => true,
+            static::PUBLIC_REPLY,
+            static::STATUS_CHANGE,
+            static::ATTACHMENT => false,
+        };
+    }
+}

@@ -44,6 +44,9 @@ enum TenantPermission: string
     case ATTACHMENTS_UPLOAD = 'attachments.upload';
     case ATTACHMENTS_MANAGE = 'attachments.manage';
 
+    case SERVICE_RECORDS_VIEW = 'service-records.view';
+    case SERVICE_RECORDS_CREATE = 'service-records.create';
+
     case SLA_VIEW = 'sla.view';
     case SLA_MANAGE = 'sla.manage';
 

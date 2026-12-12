@@ -109,8 +109,9 @@ pnpm format
    - No PostgreSQL native `ENUM`s. Use indexed `VARCHAR(50)`.
    - Cast Eloquent attributes to PHP 8.1+ Backed Enums.
    - Multi-tenancy uses `PostgreSQLSchemaManager`.
-6. **Iconify Only:**
+6. **Iconify Only & UI Components:**
    - Use `iconify-icon` (e.g., `tabler:`, `fa7-solid:`, `mdi:`) with Tailwind CSS classes. No inline SVGs or custom icon fonts.
+   - See [docs/ui-components.md](docs/ui-components.md) for `@saas/ui` component usage examples.
 7. **Demonstration Requests:**
    - All route modifications must have corresponding `.http` request files in `backend/dev-contents/demo-requests/` with the `-demo.http` suffix.
 8. **Git Commits:**

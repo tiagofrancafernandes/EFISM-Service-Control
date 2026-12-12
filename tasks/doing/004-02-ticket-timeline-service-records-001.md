@@ -1,8 +1,8 @@
 # Tarefa: Linha do Tempo e Registro de Atendimentos
 
 **Plano Relacionado:** [001-01-efism-service-control-mvp-001](001-01-efism-service-control-mvp-001.md) — Módulo 2
-**Status:** ⏳ Na fila (tarefa criada a partir do plano; iniciar na ordem de execução)
-**Iniciado em:** —
+**Status:** 🟡 Em Andamento
+**Iniciado em:** 2026-12-12 10:00
 **Responsável:** Tiago França
 **Prioridade:** `004` | **Sequência:** `02` | **Versão:** `001`
 **Depende de:** 004-01

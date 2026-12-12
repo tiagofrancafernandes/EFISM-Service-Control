@@ -48,6 +48,8 @@ enum UserRole: string
                 TenantPermission::TAGS_CREATE,
                 TenantPermission::ATTACHMENTS_VIEW,
                 TenantPermission::ATTACHMENTS_UPLOAD,
+                TenantPermission::SERVICE_RECORDS_VIEW,
+                TenantPermission::SERVICE_RECORDS_CREATE,
                 TenantPermission::SLA_VIEW,
                 TenantPermission::FAQ_VIEW,
             ],

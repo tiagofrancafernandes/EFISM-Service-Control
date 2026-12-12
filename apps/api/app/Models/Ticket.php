@@ -11,6 +11,7 @@ use Database\Factories\TicketFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Tags\HasTags;
 
 class Ticket extends Model
@@ -111,5 +112,21 @@ class Ticket extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assignee_id');
+    }
+
+    /**
+     * @return HasMany<TicketTimeline, $this>
+     */
+    public function timeline(): HasMany
+    {
+        return $this->hasMany(TicketTimeline::class);
+    }
+
+    /**
+     * @return HasMany<ServiceRecord, $this>
+     */
+    public function serviceRecords(): HasMany
+    {
+        return $this->hasMany(ServiceRecord::class);
     }
 }
