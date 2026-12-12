@@ -1,4 +1,4 @@
-import type { Ticket, TimelineEntry } from '../types/api';
+import type { PortalServiceOrder, Ticket, TimelineEntry } from '../types/api';
 
 export function makeTicket(partial: Partial<Ticket> = {}): Ticket {
     return {
@@ -64,5 +64,22 @@ export function paginated<T>(
             to: data.length > 0 ? data.length : null,
             ...overrides,
         },
+    };
+}
+
+export function makeOrder(partial: Partial<PortalServiceOrder> = {}): PortalServiceOrder {
+    return {
+        id: 3,
+        code: 'OS-0003',
+        protocol: '2026-000005',
+        ticket_id: 5,
+        status: 'pending',
+        title: 'Printer is down',
+        scheduled_for: null,
+        started_at: null,
+        completed_at: null,
+        cancelled_at: null,
+        created_at: '2026-12-12T11:00:00Z',
+        ...partial,
     };
 }

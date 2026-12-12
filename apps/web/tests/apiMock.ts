@@ -88,7 +88,7 @@ export const TECHNICIAN_PERMISSIONS = ['tickets.reply-internal', 'attachments.vi
  * Signs a user in through the mocked API (so the shared auth session and HTTP client are real) with explicit
  * permissions, and returns the mock to register the remaining routes.
  */
-export async function signInWithPermissions(roles: string[], permissions: string[]) {
+export async function signInWithPermissions(roles: string[], permissions: string[], customerId: number | null = null) {
     const api = createApiMock();
 
     api.on('POST', '/api/tenant/auth/login', () => {
@@ -96,7 +96,7 @@ export async function signInWithPermissions(roles: string[], permissions: string
             token: 'tok-123',
             token_type: 'Bearer',
             tenant: { id: 'demo', name: 'Demo', status: 'active' },
-            user: { ...makeUser(roles), permissions },
+            user: { ...makeUser(roles), permissions, customer_id: customerId },
         });
     });
 

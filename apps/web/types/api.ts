@@ -178,3 +178,75 @@ export interface SlaTemplate {
     first_response_minutes: number;
     resolution_minutes: number;
 }
+
+export interface Category {
+    id: number;
+    parent_id: number | null;
+    name: string;
+    description: string | null;
+    level: number;
+    is_active: boolean;
+}
+
+export const SERVICE_ORDER_STATUSES = ['pending', 'scheduled', 'in_progress', 'completed', 'cancelled'] as const;
+export type ServiceOrderStatus = (typeof SERVICE_ORDER_STATUSES)[number];
+
+/**
+ * Service order as the client sees it: no history, justification, technical report or internal fields.
+ */
+export interface PortalServiceOrder {
+    id: number;
+    code: string;
+    protocol: string;
+    ticket_id: number | null;
+    status: ServiceOrderStatus;
+    title: string;
+    scheduled_for: string | null;
+    started_at: string | null;
+    completed_at: string | null;
+    cancelled_at: string | null;
+    created_at: string | null;
+}
+
+export interface FaqArticle {
+    id: number;
+    title: string;
+    slug: string;
+    summary: string | null;
+    content: string;
+    category_id: number | null;
+    category?: Summary | null;
+    published_at: string | null;
+}
+
+export interface FaqCategory {
+    id: number;
+    name: string;
+    articles_count: number;
+}
+
+/**
+ * Response of the public protocol lookup: no description, people, customer or SLA data.
+ */
+export interface PublicTicketEntry {
+    type: string;
+    content?: string | null;
+    author_kind?: 'client' | 'staff';
+    from?: string | null;
+    to?: string | null;
+    created_at: string | null;
+}
+
+export interface PublicTicket {
+    protocol: string;
+    code: string;
+    title: string;
+    status: TicketStatus;
+    priority: TicketPriority;
+    category: string | null;
+    created_at: string | null;
+    updated_at: string | null;
+    resolved_at: string | null;
+    closed_at: string | null;
+    timeline: PublicTicketEntry[];
+}
