@@ -1,0 +1,97 @@
+### Ticket timeline - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+@ticketId = 1
+
+### Timeline - List (chronological, oldest first). Clients never receive internal entries (notes, assignments, service records, OS conversions).
+# Filters: type (single, comma list or array of public_reply|internal_note|status_change|assignment|attachment|os_converted|service_record), order (asc|desc), per_page (1-100), page
+GET http://localhost:8000/api/tenant/tickets/{{ticketId}}/timeline?type=public_reply,status_change&order=asc&per_page=30
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Timeline - Show one entry (404 when the entry is internal and the caller is a client, or belongs to another ticket)
+GET http://localhost:8000/api/tenant/tickets/{{ticketId}}/timeline/1
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Timeline - Public reply, visible to the requester (sets first_responded_at on the first staff reply). Files are optional (max 5, images/audio/PDF)
+# @name reply
+POST http://localhost:8000/api/tenant/tickets/{{ticketId}}/replies
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="content"
+
+We are looking into it and will update you shortly.
+--WebAppBoundary
+Content-Disposition: form-data; name="attachments[]"; filename="screenshot.png"
+Content-Type: image/png
+
+< ./files/screenshot.png
+--WebAppBoundary--
+
+###
+
+### Timeline - Internal note (staff only; clients get 403 here and never see it)
+POST http://localhost:8000/api/tenant/tickets/{{ticketId}}/notes
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "content": "Customer already tried rebooting; escalate to field service if it fails again."
+}
+
+### Timeline - Files of a reply/note are read through the attachments API (attachable_type = ticket_timeline). They cannot be added later.
+GET http://localhost:8000/api/tenant/attachments?attachable_type=ticket_timeline&attachable_id=1
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Service records - List, newest first, with total_minutes (staff only)
+GET http://localhost:8000/api/tenant/tickets/{{ticketId}}/service-records?per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Service records - Register a service (channel: phone|email|in_person|chat, minutes_spent: 1-1440). Append-only; also logged in the timeline (internal)
+POST http://localhost:8000/api/tenant/tickets/{{ticketId}}/service-records
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "channel": "phone",
+    "minutes_spent": 25,
+    "summary": "Walked the customer through the router reset."
+}
+
+### Public lookup - now also returns the public conversation (public replies and status changes only, no author identity)
+POST http://localhost:8000/api/tenant/public/tickets/lookup
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "protocol": "2026-000001",
+    "email": "requester@customer.test"
+}

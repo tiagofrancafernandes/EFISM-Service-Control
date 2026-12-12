@@ -8,6 +8,9 @@ export default defineNuxtConfig({
     css: ['~~/assets/css/main.css', '~/assets/css/site.css'],
     vite: {
         plugins: [tailwindcss()],
+        server: {
+            allowedHosts: true,
+        },
         vue: {
             template: {
                 compilerOptions: {
