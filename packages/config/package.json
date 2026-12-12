@@ -7,6 +7,7 @@
         "nuxt"
     ],
     "exports": {
+        "./tsconfig.base.json": "./tsconfig.base.json",
         "./nuxt/devtools-open-in-editor": "./nuxt/devtools-open-in-editor.ts"
     }
 }
