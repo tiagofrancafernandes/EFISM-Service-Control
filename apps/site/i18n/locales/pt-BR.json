@@ -1,16 +1,219 @@
 {
-    "app": {
-        "title": "SaaS Boilerplate"
+    "app": { "title": "EFISM Service Control" },
+    "a11y": {
+        "skipToContent": "Ir para o conteúdo",
+        "mainNav": "Navegação principal",
+        "openMenu": "Abrir menu",
+        "closeMenu": "Fechar menu"
+    },
+    "seo": {
+        "title": "EFISM Service Control | Chamados, SLA e atendimento em campo em um só lugar",
+        "description": "Abra chamados com protocolo, acompanhe cada etapa na linha do tempo, cumpra seus SLAs e envie técnicos a campo com ordens de serviço, assinatura e PDF."
     },
     "nav": {
-        "features": "Funcionalidades",
-        "pricing": "Planos e Preços",
-        "getStarted": "Começar Agora"
+        "features": "Recursos",
+        "how": "Como funciona",
+        "pricing": "Planos",
+        "faq": "FAQ",
+        "login": "Entrar",
+        "getStarted": "Começar agora"
     },
     "hero": {
-        "title": "Boilerplate SaaS Multi-Tenant de Próxima Geração",
-        "description": "Multi-tenancy com isolamento de esquemas no PostgreSQL, ciclos automáticos de assinatura, gateway de pagamento agnóstico e interfaces Nuxt 3 modernas.",
-        "explorePlans": "Conhecer Planos",
-        "documentation": "Documentação"
+        "title": "Do primeiro pedido à ordem de serviço assinada",
+        "description": "O EFISM Service Control dá à sua central de atendimento e aos técnicos em campo um protocolo, uma linha do tempo e um relógio de SLA para cada chamado.",
+        "primaryCta": "Começar agora",
+        "secondaryCta": "Ver como funciona",
+        "mock": {
+            "aria": "Exemplo de chamado com selo de SLA, linha do tempo e ordem de serviço",
+            "subject": "Impressora fora do ar na matriz",
+            "sla": "SLA: faltam 1h 42min",
+            "order": "Ordem de serviço nº 48 pronta para assinatura",
+            "timeline": {
+                "opened": "Chamado aberto pelo cliente",
+                "openedMeta": "09:12, portal do cliente",
+                "assigned": "Encaminhado para a fila de redes",
+                "assignedMeta": "09:15, primeira resposta em 3 minutos",
+                "serviceOrder": "Convertido em ordem de serviço",
+                "serviceOrderMeta": "09:40, técnico a caminho"
+            }
+        }
+    },
+    "pillars": {
+        "aria": "Onde o EFISM Service Control é usado",
+        "enterprise": { "title": "Enterprise", "description": "Equipes, filas e permissões para cada departamento." },
+        "field": { "title": "Field", "description": "Técnicos com checklist, fotos e assinatura." },
+        "it": { "title": "IT", "description": "Incidentes e solicitações com metas de resposta e solução." }
+    },
+    "features": {
+        "title": "Tudo o que uma operação de atendimento precisa",
+        "subtitle": "Cada chamado carrega seu histórico da primeira mensagem ao relatório final.",
+        "items": {
+            "tickets": {
+                "title": "Chamados com protocolo",
+                "description": "Cada pedido recebe um protocolo único que o cliente usa para acompanhar sem precisar entrar no sistema."
+            },
+            "timeline": {
+                "title": "Linha do tempo unificada",
+                "description": "Mensagens, mudanças de status, notas e registros de atendimento em um histórico único e imutável."
+            },
+            "sla": {
+                "title": "Motor de SLA por tenant",
+                "description": "Defina metas de resposta e solução por prioridade e veja quais chamados estão perto de estourar."
+            },
+            "serviceOrders": {
+                "title": "Ordens de serviço em 1 clique",
+                "description": "Converta um chamado em ordem de serviço para um técnico e mantenha os dois vinculados."
+            },
+            "field": {
+                "title": "Execução em campo",
+                "description": "App móvel que funciona na estrada, com checklist, fotos e assinatura do cliente."
+            },
+            "pdf": {
+                "title": "PDF da ordem de serviço",
+                "description": "Gere um relatório assinado do que foi feito para enviar ao cliente."
+            },
+            "portal": {
+                "title": "Portal do cliente",
+                "description": "O cliente abre chamados e acompanha o andamento sozinho."
+            },
+            "knowledge": {
+                "title": "FAQ e base de conhecimento",
+                "description": "Responda às dúvidas comuns antes que virem chamados."
+            },
+            "tenants": {
+                "title": "Multi-tenant com perfis",
+                "description": "Dados isolados por empresa, com perfis de administrador, agente, técnico e cliente."
+            }
+        }
+    },
+    "how": {
+        "title": "Como um chamado percorre o EFISM",
+        "subtitle": "Cinco etapas do primeiro pedido ao relatório na caixa de entrada do cliente.",
+        "stepLabel": "Etapa {number}",
+        "steps": {
+            "open": { "title": "Abrir", "description": "O cliente abre o chamado e recebe um protocolo." },
+            "queue": {
+                "title": "Fila e SLA",
+                "description": "O chamado entra na fila certa e o relógio do SLA começa a correr."
+            },
+            "handle": {
+                "title": "Atender",
+                "description": "Um agente responde, registra notas e mantém a linha do tempo em dia."
+            },
+            "field": {
+                "title": "Atender em campo",
+                "description": "Quando é preciso uma visita, o técnico recebe uma ordem de serviço."
+            },
+            "close": {
+                "title": "Encerrar com PDF",
+                "description": "A visita termina com assinatura e relatório em PDF."
+            }
+        }
+    },
+    "apps": {
+        "title": "Acesse as aplicações",
+        "subtitle": "Cada perfil tem a sua porta de entrada para o mesmo histórico de atendimento.",
+        "items": {
+            "web": {
+                "title": "Central de atendimento",
+                "description": "Filas, chamados, linha do tempo e ordens de serviço para os agentes.",
+                "cta": "Abrir central"
+            },
+            "portal": {
+                "title": "Portal do cliente",
+                "description": "Abra chamados e acompanhe o andamento.",
+                "cta": "Abrir portal"
+            },
+            "faq": {
+                "title": "FAQ",
+                "description": "Base de conhecimento pública com respostas às dúvidas comuns.",
+                "cta": "Abrir FAQ"
+            },
+            "mobile": {
+                "title": "App do técnico",
+                "description": "Ordens de serviço, checklist, fotos e assinatura em campo.",
+                "cta": "Abrir app do técnico"
+            },
+            "admin": {
+                "title": "Admin",
+                "description": "Tenants, planos e configurações da plataforma.",
+                "cta": "Abrir admin"
+            }
+        }
+    },
+    "pricing": {
+        "title": "Planos para operações de qualquer tamanho",
+        "subtitle": "Comece pequeno e evolua conforme suas equipes crescem.",
+        "onRequest": "Fale conosco",
+        "cta": "Escolher este plano",
+        "note": "Os valores são ilustrativos e podem mudar antes do lançamento.",
+        "plans": {
+            "starter": {
+                "name": "Starter",
+                "description": "Para equipes pequenas que começam a organizar os pedidos.",
+                "features": {
+                    "f1": "Chamados com protocolo",
+                    "f2": "Linha do tempo unificada",
+                    "f3": "Portal do cliente",
+                    "f4": "FAQ e base de conhecimento"
+                }
+            },
+            "professional": {
+                "name": "Professional",
+                "description": "Para equipes que precisam cumprir metas de resposta.",
+                "features": {
+                    "f1": "Tudo do Starter",
+                    "f2": "Motor de SLA",
+                    "f3": "Ordens de serviço",
+                    "f4": "App do técnico e PDF"
+                }
+            },
+            "enterprise": {
+                "name": "Enterprise",
+                "description": "Para várias empresas e departamentos.",
+                "features": {
+                    "f1": "Tudo do Professional",
+                    "f2": "Múltiplos tenants",
+                    "f3": "Perfis personalizados",
+                    "f4": "Suporte prioritário"
+                }
+            }
+        }
+    },
+    "faq": {
+        "title": "Perguntas frequentes",
+        "items": {
+            "what": {
+                "question": "O que é o EFISM Service Control?",
+                "answer": "Uma plataforma para gerenciar chamados, SLAs e ordens de serviço em campo, com portal do cliente e base de conhecimento."
+            },
+            "sla": {
+                "question": "Como funciona o SLA?",
+                "answer": "Cada tenant define metas de resposta e solução por prioridade. O relógio corre desde o momento em que o chamado é aberto."
+            },
+            "field": {
+                "question": "O técnico consegue trabalhar sem conexão?",
+                "answer": "O app do técnico é um PWA feito para o campo, com checklist, fotos e assinatura na ordem de serviço."
+            },
+            "tenants": {
+                "question": "Os dados de cada empresa ficam separados?",
+                "answer": "Sim. Cada empresa tem seu próprio esquema isolado, com usuários e permissões."
+            },
+            "portal": {
+                "question": "Como o cliente acompanha um chamado?",
+                "answer": "Ele entra no portal do cliente ou usa o número do protocolo para ver a situação atual."
+            }
+        }
+    },
+    "cta": {
+        "title": "Pronto para organizar sua central de atendimento?",
+        "description": "Crie sua conta ou leia o FAQ para ver como funciona.",
+        "primary": "Começar agora",
+        "secondary": "Ler o FAQ"
+    },
+    "footer": {
+        "tagline": "Chamados, SLA e atendimento em campo em uma só plataforma.",
+        "apps": "Aplicações",
+        "copyright": "© {year} EFISM Service Control. Todos os direitos reservados."
     }
 }

@@ -1,8 +1,31 @@
+import tailwindcss from '@tailwindcss/vite';
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
-    modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n', 'nuxt-auth-sanctum'],
+    modules: ['@nuxtjs/i18n', 'nuxt-auth-sanctum'],
+    css: ['~~/assets/css/main.css', '~/assets/css/site.css'],
+    vite: {
+        plugins: [tailwindcss()],
+    },
+    runtimeConfig: {
+        public: {
+            webUrl: process.env.NUXT_PUBLIC_WEB_URL || '',
+            faqUrl: process.env.NUXT_PUBLIC_FAQ_URL || '',
+            adminUrl: process.env.NUXT_PUBLIC_ADMIN_URL || '',
+            mobileUrl: process.env.NUXT_PUBLIC_MOBILE_URL || '',
+            apiUrl: process.env.NUXT_PUBLIC_API_URL || '',
+            planStarterPrice: process.env.NUXT_PUBLIC_PLAN_STARTER_PRICE || '',
+            planProfessionalPrice: process.env.NUXT_PUBLIC_PLAN_PROFESSIONAL_PRICE || '',
+            planEnterprisePrice: process.env.NUXT_PUBLIC_PLAN_ENTERPRISE_PRICE || '',
+        },
+    },
+    app: {
+        head: {
+            htmlAttrs: { lang: 'en' },
+        },
+    },
     devServer: {
         port: 1801,
     },

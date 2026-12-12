@@ -27,7 +27,7 @@ Cada item é um arquivo de tarefa em `tasks/doing/` (ou `done/` quando concluíd
 - [ ] 008-01 client-portal
 - [ ] 009-01 faq-knowledge-base-consolidation
 - [ ] 010-01 mvp-end-to-end-validation
-- [ ] 011-01 site-homepage-institucional (`apps/site`, independente do back-end)
+- [x] 011-01 site-homepage-institucional (`apps/site`, independente do back-end)
 
 ---
 

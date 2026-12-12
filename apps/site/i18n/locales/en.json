@@ -1,16 +1,212 @@
 {
-    "app": {
-        "title": "SaaS Boilerplate"
+    "app": { "title": "EFISM Service Control" },
+    "a11y": {
+        "skipToContent": "Skip to content",
+        "mainNav": "Main navigation",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu"
+    },
+    "seo": {
+        "title": "EFISM Service Control | Tickets, SLA and field service in one place",
+        "description": "Open tickets with a protocol, track every step on a timeline, meet your SLAs and send technicians to the field with service orders, signatures and PDF reports."
     },
     "nav": {
         "features": "Features",
-        "pricing": "Pricing",
-        "getStarted": "Get Started"
+        "how": "How it works",
+        "pricing": "Plans",
+        "faq": "FAQ",
+        "login": "Sign in",
+        "getStarted": "Get started"
     },
     "hero": {
-        "title": "Next-Gen Multi-Tenant SaaS Boilerplate",
-        "description": "Scalable PostgreSQL schema tenancy, automated subscription cycles, agnostic payment gateway integration, and Nuxt 3 front-ends.",
-        "explorePlans": "Explore Plans",
-        "documentation": "Documentation"
+        "title": "From the first request to the signed service order",
+        "description": "EFISM Service Control gives your support desk and field technicians one protocol, one timeline and one SLA clock for every ticket.",
+        "primaryCta": "Get started",
+        "secondaryCta": "See how it works",
+        "mock": {
+            "aria": "Example of a ticket with an SLA badge, a timeline and a service order",
+            "subject": "Printer offline at the headquarters",
+            "sla": "SLA: 1h 42m left",
+            "order": "Service order #48 ready for signature",
+            "timeline": {
+                "opened": "Ticket opened by the client",
+                "openedMeta": "09:12, client portal",
+                "assigned": "Assigned to the network queue",
+                "assignedMeta": "09:15, first response in 3 minutes",
+                "serviceOrder": "Converted into a service order",
+                "serviceOrderMeta": "09:40, technician on the way"
+            }
+        }
+    },
+    "pillars": {
+        "aria": "Where EFISM Service Control is used",
+        "enterprise": { "title": "Enterprise", "description": "Teams, queues and permissions for each department." },
+        "field": { "title": "Field", "description": "Technicians with checklists, photos and signatures." },
+        "it": { "title": "IT", "description": "Incidents and requests with response and resolution targets." }
+    },
+    "features": {
+        "title": "Everything a service operation needs",
+        "subtitle": "Each ticket carries its history from the first message to the final report.",
+        "items": {
+            "tickets": {
+                "title": "Tickets with protocol",
+                "description": "Every request gets a unique protocol that clients can use to follow it without logging in."
+            },
+            "timeline": {
+                "title": "Unified timeline",
+                "description": "Messages, status changes, notes and service records in a single, immutable history."
+            },
+            "sla": {
+                "title": "SLA engine per tenant",
+                "description": "Set response and resolution targets by priority and see which tickets are about to breach."
+            },
+            "serviceOrders": {
+                "title": "Service orders in one click",
+                "description": "Turn a ticket into a service order for a technician and keep both linked."
+            },
+            "field": {
+                "title": "Field execution",
+                "description": "A mobile app that works on the road, with checklists, photos and a client signature."
+            },
+            "pdf": {
+                "title": "Service order PDF",
+                "description": "Generate a signed report of the work done to send to the client."
+            },
+            "portal": {
+                "title": "Client portal",
+                "description": "Clients open tickets and follow progress by themselves."
+            },
+            "knowledge": {
+                "title": "FAQ and knowledge base",
+                "description": "Answer common questions before they become tickets."
+            },
+            "tenants": {
+                "title": "Multi-tenant with roles",
+                "description": "Isolated data for each company, with admin, agent, technician and client profiles."
+            }
+        }
+    },
+    "how": {
+        "title": "How a ticket moves through EFISM",
+        "subtitle": "Five steps from the first request to the report in the client's inbox.",
+        "stepLabel": "Step {number}",
+        "steps": {
+            "open": { "title": "Open", "description": "The client opens a ticket and receives a protocol." },
+            "queue": {
+                "title": "Queue and SLA",
+                "description": "The ticket enters the right queue and the SLA clock starts."
+            },
+            "handle": {
+                "title": "Handle",
+                "description": "An agent answers, adds notes and keeps the timeline up to date."
+            },
+            "field": {
+                "title": "Field service",
+                "description": "When a visit is needed, a technician receives a service order."
+            },
+            "close": { "title": "Close with PDF", "description": "The visit ends with a signature and a PDF report." }
+        }
+    },
+    "apps": {
+        "title": "Access the applications",
+        "subtitle": "Each profile has its own entry point to the same service history.",
+        "items": {
+            "web": {
+                "title": "Service desk",
+                "description": "Queues, tickets, timeline and service orders for agents.",
+                "cta": "Open service desk"
+            },
+            "portal": {
+                "title": "Client portal",
+                "description": "Open tickets and follow their progress.",
+                "cta": "Open client portal"
+            },
+            "faq": {
+                "title": "FAQ",
+                "description": "Public knowledge base with answers to common questions.",
+                "cta": "Open FAQ"
+            },
+            "mobile": {
+                "title": "Technician app",
+                "description": "Service orders, checklists, photos and signatures in the field.",
+                "cta": "Open technician app"
+            },
+            "admin": { "title": "Admin", "description": "Tenants, plans and platform settings.", "cta": "Open admin" }
+        }
+    },
+    "pricing": {
+        "title": "Plans for every size of operation",
+        "subtitle": "Start small and move up as your teams grow.",
+        "onRequest": "Talk to us",
+        "cta": "Choose this plan",
+        "note": "Prices are placeholders and may change before launch.",
+        "plans": {
+            "starter": {
+                "name": "Starter",
+                "description": "For small teams starting to organize requests.",
+                "features": {
+                    "f1": "Tickets with protocol",
+                    "f2": "Unified timeline",
+                    "f3": "Client portal",
+                    "f4": "FAQ and knowledge base"
+                }
+            },
+            "professional": {
+                "name": "Professional",
+                "description": "For teams that must meet response targets.",
+                "features": {
+                    "f1": "Everything in Starter",
+                    "f2": "SLA engine",
+                    "f3": "Service orders",
+                    "f4": "Technician app and PDF"
+                }
+            },
+            "enterprise": {
+                "name": "Enterprise",
+                "description": "For several companies and departments.",
+                "features": {
+                    "f1": "Everything in Professional",
+                    "f2": "Multiple tenants",
+                    "f3": "Custom roles",
+                    "f4": "Priority support"
+                }
+            }
+        }
+    },
+    "faq": {
+        "title": "Frequently asked questions",
+        "items": {
+            "what": {
+                "question": "What is EFISM Service Control?",
+                "answer": "A platform to manage tickets, SLAs and field service orders, with a client portal and a knowledge base."
+            },
+            "sla": {
+                "question": "How does the SLA work?",
+                "answer": "Each tenant defines response and resolution targets by priority. The clock runs from the moment the ticket is opened."
+            },
+            "field": {
+                "question": "Can technicians work without a connection?",
+                "answer": "The technician app is a PWA built for field work, with checklists, photos and signatures on the service order."
+            },
+            "tenants": {
+                "question": "Is the data of each company separated?",
+                "answer": "Yes. Each company has its own isolated schema, users and permissions."
+            },
+            "portal": {
+                "question": "How do clients follow a ticket?",
+                "answer": "They sign in to the client portal or use the protocol number to see the current status."
+            }
+        }
+    },
+    "cta": {
+        "title": "Ready to organize your service desk?",
+        "description": "Create your account or read the FAQ to see how it works.",
+        "primary": "Get started",
+        "secondary": "Read the FAQ"
+    },
+    "footer": {
+        "tagline": "Tickets, SLA and field service in one platform.",
+        "apps": "Applications",
+        "copyright": "© {year} EFISM Service Control. All rights reserved."
     }
 }
