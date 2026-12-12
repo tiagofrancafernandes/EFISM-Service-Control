@@ -145,4 +145,12 @@ class Ticket extends Model
     {
         return $this->hasMany(ServiceRecord::class);
     }
+
+    /**
+     * @return HasMany<ServiceOrder, $this>
+     */
+    public function serviceOrders(): HasMany
+    {
+        return $this->hasMany(ServiceOrder::class);
+    }
 }

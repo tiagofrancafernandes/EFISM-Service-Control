@@ -49,7 +49,10 @@ if (!class_exists(TicketProtocolService::class)) {
             return strtoupper(trim($protocol));
         }
 
-        private static function nextNumber(string $scope): int
+        /**
+         * Next gap-free number of any counter scope (also used by the service order codes).
+         */
+        public static function nextNumber(string $scope): int
         {
             $now = now()->utc();
 

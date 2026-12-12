@@ -177,13 +177,29 @@ if (!class_exists(TicketTimelineService::class)) {
         }
 
         /**
-         * Hook for the ticket to service order conversion (task 006-01).
+         * Written when the ticket is converted into a service order.
          *
          * @param array<string, mixed> $metadata e.g. the service order id and code
          */
         public static function recordOsConverted(Ticket $ticket, ?User $actor, array $metadata = []): TicketTimeline
         {
             return static::write($ticket, TimelineEntryType::OS_CONVERTED, $actor, null, $metadata);
+        }
+
+        /**
+         * @param array<string, mixed> $metadata e.g. the service order id and code
+         */
+        public static function recordOsCompleted(Ticket $ticket, ?User $actor, array $metadata = []): TicketTimeline
+        {
+            return static::write($ticket, TimelineEntryType::OS_COMPLETED, $actor, null, $metadata);
+        }
+
+        /**
+         * @param array<string, mixed> $metadata e.g. the service order id, code and cancellation reason
+         */
+        public static function recordOsCancelled(Ticket $ticket, ?User $actor, array $metadata = []): TicketTimeline
+        {
+            return static::write($ticket, TimelineEntryType::OS_CANCELLED, $actor, null, $metadata);
         }
 
         public static function recordServiceRecord(Ticket $ticket, ServiceRecord $record, ?User $actor): TicketTimeline

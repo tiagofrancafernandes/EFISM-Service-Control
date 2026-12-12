@@ -371,6 +371,8 @@ class TicketTimelineTest extends TestCase
         $this->entry($ticket, TimelineEntryType::ASSIGNMENT, ['metadata' => ['to' => ['id' => 1, 'name' => 'SECRET-ASSIGNEE']]]);
         $this->entry($ticket, TimelineEntryType::ATTACHMENT, ['metadata' => ['original_name' => 'photo.pdf']]);
         $this->entry($ticket, TimelineEntryType::OS_CONVERTED, ['metadata' => ['code' => 'SECRET-OS-0001']]);
+        $this->entry($ticket, TimelineEntryType::OS_COMPLETED, ['metadata' => ['code' => 'SECRET-OS-0001']]);
+        $this->entry($ticket, TimelineEntryType::OS_CANCELLED, ['metadata' => ['code' => 'SECRET-OS-0002']]);
         $this->entry($ticket, TimelineEntryType::SERVICE_RECORD, ['content' => 'SECRET-SERVICE']);
         $this->entry($ticket, TimelineEntryType::SLA_BREACH, ['metadata' => ['kind' => 'resolution', 'due_at' => 'SECRET-DUE']]);
     }
@@ -910,6 +912,8 @@ class TicketTimelineTest extends TestCase
             TimelineEntryType::INTERNAL_NOTE,
             TimelineEntryType::ASSIGNMENT,
             TimelineEntryType::OS_CONVERTED,
+            TimelineEntryType::OS_COMPLETED,
+            TimelineEntryType::OS_CANCELLED,
             TimelineEntryType::SERVICE_RECORD,
             TimelineEntryType::SLA_BREACH,
         ];
