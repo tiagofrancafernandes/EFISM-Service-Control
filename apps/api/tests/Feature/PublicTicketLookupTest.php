@@ -83,7 +83,8 @@ class PublicTicketLookupTest extends TestCase
     {
         $response = $this->lookup(['protocol' => $this->ticket->protocol, 'email' => 'requester@customer.test'])->assertOk();
 
-        $payload = $response->json('data');
+        // The public timeline (004-02) is an additional, separately tested key.
+        $payload = array_diff_key($response->json('data'), ['timeline' => true]);
 
         $this->assertEqualsCanonicalizing(
             ['protocol', 'code', 'title', 'status', 'priority', 'category', 'created_at', 'updated_at', 'resolved_at', 'closed_at'],
