@@ -7,13 +7,13 @@ namespace Tests\Feature;
 use App\Models\Tenant;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Tests\Concerns\InteractsWithTenantSchemas;
 use Tests\TestCase;
 
 class DatabaseSeederTest extends TestCase
 {
-    use RefreshDatabase;
+    use InteractsWithTenantSchemas;
 
     public function testDatabaseSeederHappyPathCreatesAdminAndTenants(): void
     {
@@ -71,10 +71,20 @@ class DatabaseSeederTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame(1, User::where('email', 'admin@mail.com')->count());
-        $this->assertSame(1, User::where('email', 'demo@mail.com')->count());
-        $this->assertSame(1, User::where('email', 'paid@mail.com')->count());
-        $this->assertSame(1, User::where('email', 'pending@mail.com')->count());
-        $this->assertSame(1, User::where('email', 'expired@mail.com')->count());
+
+        $tenantAdmins = [
+            'demo_tenant' => 'demo@mail.com',
+            'paid_tenant' => 'paid@mail.com',
+            'pending_tenant' => 'pending@mail.com',
+            'expired_tenant' => 'expired@mail.com',
+        ];
+
+        foreach ($tenantAdmins as $tenantId => $email) {
+            $countInTenant = Tenant::find($tenantId)->run(static fn (): int => User::where('email', $email)->count());
+
+            $this->assertSame(1, $countInTenant);
+            $this->assertSame(0, User::where('email', $email)->count());
+        }
 
         $this->assertSame(1, Tenant::where('id', 'demo_tenant')->count());
         $this->assertSame(1, Tenant::where('id', 'paid_tenant')->count());
@@ -105,6 +115,9 @@ class DatabaseSeederTest extends TestCase
         $this->seed(\Database\Seeders\TenantSeeder::class);
 
         $this->assertSame(4, Tenant::count());
-        $this->assertSame(1, User::where('email', 'demo@mail.com')->count());
+
+        $demoUsers = Tenant::find('demo_tenant')->run(static fn (): int => User::where('email', 'demo@mail.com')->count());
+
+        $this->assertSame(1, $demoUsers);
     }
 }

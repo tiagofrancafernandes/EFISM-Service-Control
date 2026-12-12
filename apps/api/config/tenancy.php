@@ -62,8 +62,13 @@ return [
     /**
      * Database tenancy config. Used by DatabaseTenancyBootstrapper.
      */
+    /**
+     * Create, migrate and seed a PostgreSQL schema whenever a tenant is created (and drop it on delete).
+     */
+    'provision_schema' => (bool) env('TENANCY_PROVISION_SCHEMA', true),
+
     'database' => [
-        'central_connection' => env('DB_CONNECTION', 'central'),
+        'central_connection' => env('DB_CONNECTION', 'pgsql'),
 
         /**
          * Connection used as a "template" for the dynamically created tenant database connection.
@@ -206,7 +211,7 @@ return [
      * Parameters used by the tenants:seed command.
      */
     'seeder_parameters' => [
-        '--class' => 'DatabaseSeeder', // root seeder class
+        '--class' => 'Database\\Seeders\\TenantDatabaseSeeder', // tenant root seeder class
         // '--force' => true, // This needs to be true to seed tenant databases in production
     ],
 ];

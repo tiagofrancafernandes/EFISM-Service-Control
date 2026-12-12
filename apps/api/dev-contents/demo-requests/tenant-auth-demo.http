@@ -1,0 +1,59 @@
+### Tenant Auth - Login (tenant identified by X-Tenant-ID header)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123",
+    "device_name": "web"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Tenant Auth - Login (tenant identified by registered domain/host)
+POST http://demo.localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+### Tenant Auth - Current user, roles and permissions
+GET http://localhost:8000/api/tenant/auth/me
+Accept: application/json
+X-Tenant-ID: demo_tenant
+Authorization: Bearer {{token}}
+
+### Tenant Auth - Logout (revokes the current token)
+POST http://localhost:8000/api/tenant/auth/logout
+Accept: application/json
+X-Tenant-ID: demo_tenant
+Authorization: Bearer {{token}}
+
+### Sad path - Tenant not identified (404 TENANT_NOT_FOUND)
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+### Sad path - Wrong password (422)
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "wrong"
+}

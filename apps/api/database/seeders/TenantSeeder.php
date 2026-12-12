@@ -95,6 +95,18 @@ class TenantSeeder extends Seeder
                 ['domain' => $domain],
             );
 
+            static::seedTenantAdmin($tenant, $userData);
+        }
+    }
+
+    /**
+     * Users live inside the tenant schema (created and seeded with roles when the tenant is created).
+     *
+     * @param array{name: string, email: string} $userData
+     */
+    protected static function seedTenantAdmin(Tenant $tenant, array $userData): void
+    {
+        $tenant->run(static function () use ($userData): void {
             /** @var User $user */
             $user = User::updateOrCreate(
                 ['email' => $userData['email']],
@@ -111,7 +123,7 @@ class TenantSeeder extends Seeder
             );
 
             $user->syncRoles(['tenant-admin']);
-        }
+        });
     }
 
     public static function shouldSeedDemoUsers(): bool

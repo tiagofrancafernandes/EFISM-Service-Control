@@ -1,0 +1,23 @@
+### Mobile Auth - Login with Tenant ID or Domain
+POST http://localhost:8000/api/mobile/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "tenant_identifier": "acme",
+    "email": "tech@acme.com",
+    "password": "password",
+    "device_name": "android-field-app"
+}
+
+### Mobile Auth - Get Current User & Permissions
+GET http://localhost:8000/api/mobile/me
+Accept: application/json
+X-Tenant-ID: acme
+Authorization: Bearer {{token}}
+
+### Mobile Auth - Logout
+POST http://localhost:8000/api/mobile/logout
+Accept: application/json
+X-Tenant-ID: acme
+Authorization: Bearer {{token}}

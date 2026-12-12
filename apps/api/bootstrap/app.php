@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\EnforceSubscriptionAccess;
+use App\Http\Middleware\IdentifyTenant;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -20,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->group(base_path('routes/public.php'));
 
             Route::prefix('api/tenant')
-                ->middleware(['api', 'tenant.subscription'])
+                ->middleware(['api', 'tenant.identify'])
                 ->group(base_path('routes/tenant.php'));
 
             Route::prefix('api/admin')
@@ -36,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(static function (Middleware $middleware): void {
         $middleware->alias([
+            'tenant.identify' => IdentifyTenant::class,
             'tenant.subscription' => EnforceSubscriptionAccess::class,
         ]);
     })

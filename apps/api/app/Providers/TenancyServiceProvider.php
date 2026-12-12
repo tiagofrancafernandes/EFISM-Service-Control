@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use Closure;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Stancl\JobPipeline\JobPipeline;
 use Stancl\Tenancy\Events;
@@ -28,10 +28,13 @@ class TenancyServiceProvider extends ServiceProvider
             // Tenant events
             Events\CreatingTenant::class => [],
             Events\TenantCreated::class => [
-                JobPipeline::make([
-                    Jobs\CreateDatabase::class,
-                    Jobs\MigrateDatabase::class,
-                ])->send(static fn (Events\TenantCreated $event) => $event->tenant)->shouldBeQueued(false),
+                static::schemaListener(
+                    JobPipeline::make([
+                        Jobs\CreateDatabase::class,
+                        Jobs\MigrateDatabase::class,
+                        Jobs\SeedDatabase::class,
+                    ])->send(static fn (Events\TenantCreated $event) => $event->tenant)->shouldBeQueued(false),
+                ),
             ],
             Events\SavingTenant::class => [],
             Events\TenantSaved::class => [],
@@ -39,9 +42,11 @@ class TenancyServiceProvider extends ServiceProvider
             Events\TenantUpdated::class => [],
             Events\DeletingTenant::class => [],
             Events\TenantDeleted::class => [
-                JobPipeline::make([
-                    Jobs\DeleteDatabase::class,
-                ])->send(static fn (Events\TenantDeleted $event) => $event->tenant)->shouldBeQueued(false),
+                static::schemaListener(
+                    JobPipeline::make([
+                        Jobs\DeleteDatabase::class,
+                    ])->send(static fn (Events\TenantDeleted $event) => $event->tenant)->shouldBeQueued(false),
+                ),
             ],
 
             // Domain events
@@ -87,6 +92,23 @@ class TenancyServiceProvider extends ServiceProvider
         ];
     }
 
+    /**
+     * Wrap a schema provisioning pipeline so it can be switched off through
+     * `tenancy.provision_schema` (used by tests that only need the tenant row).
+     */
+    protected static function schemaListener(JobPipeline $pipeline): Closure
+    {
+        $listener = $pipeline->toListener();
+
+        return static function (object $event) use ($listener): void {
+            if (!config('tenancy.provision_schema', true)) {
+                return;
+            }
+
+            $listener($event);
+        };
+    }
+
     public function register(): void
     {
         //
@@ -95,7 +117,6 @@ class TenancyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->bootEvents();
-        $this->mapRoutes();
         $this->makeTenancyMiddlewareHighestPriority();
     }
 
@@ -112,21 +133,10 @@ class TenancyServiceProvider extends ServiceProvider
         }
     }
 
-    protected function mapRoutes(): void
-    {
-        $this->app->booted(static function (): void {
-            if (!file_exists(base_path('routes/tenant.php'))) {
-                return;
-            }
-
-            Route::namespace(static::$controllerNamespace)
-                ->group(base_path('routes/tenant.php'));
-        });
-    }
-
     protected function makeTenancyMiddlewareHighestPriority(): void
     {
         $tenancyMiddleware = [
+            \App\Http\Middleware\IdentifyTenant::class,
             Middleware\PreventAccessFromCentralDomains::class,
             Middleware\InitializeTenancyByDomain::class,
             Middleware\InitializeTenancyBySubdomain::class,
