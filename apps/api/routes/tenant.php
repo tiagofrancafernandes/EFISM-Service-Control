@@ -6,6 +6,8 @@ use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\FaqArticleController;
+use App\Http\Controllers\PublicFaqController;
 use App\Http\Controllers\PublicTicketController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TenantAuthController;
@@ -36,6 +38,13 @@ Route::prefix('auth')->group(static function (): void {
 Route::post('public/tickets/lookup', [PublicTicketController::class, 'lookup'])
     ->middleware('throttle:30,1')
     ->name('tenant.public.tickets.lookup');
+
+// Published FAQ for the portal visitors: read-only, so it stays reachable when the subscription expired.
+Route::prefix('public/faq')->middleware('throttle:60,1')->group(static function (): void {
+    Route::get('categories', [PublicFaqController::class, 'categories'])->name('tenant.public.faq.categories');
+    Route::get('articles', [PublicFaqController::class, 'index'])->name('tenant.public.faq.articles.index');
+    Route::get('articles/{slug}', [PublicFaqController::class, 'show'])->name('tenant.public.faq.articles.show');
+});
 
 Route::middleware('tenant.subscription')->group(static function (): void {
     Route::middleware('auth:sanctum')->apiResource('users', TenantUserController::class)
@@ -70,6 +79,22 @@ Route::middleware('tenant.subscription')->group(static function (): void {
             ->name('tenant.tickets.service-records.index');
         Route::post('tickets/{ticket}/service-records', [TicketServiceRecordController::class, 'store'])
             ->name('tenant.tickets.service-records.store');
+
+        Route::get('faq/articles', [FaqArticleController::class, 'index'])->name('tenant.faq.articles.index');
+        Route::post('faq/articles', [FaqArticleController::class, 'store'])->name('tenant.faq.articles.store');
+        Route::get('faq/articles/{slug}', [FaqArticleController::class, 'show'])->name('tenant.faq.articles.show');
+        Route::put('faq/articles/{article}', [FaqArticleController::class, 'update'])
+            ->whereNumber('article')
+            ->name('tenant.faq.articles.update');
+        Route::delete('faq/articles/{article}', [FaqArticleController::class, 'destroy'])
+            ->whereNumber('article')
+            ->name('tenant.faq.articles.destroy');
+        Route::post('faq/articles/{article}/publish', [FaqArticleController::class, 'publish'])
+            ->whereNumber('article')
+            ->name('tenant.faq.articles.publish');
+        Route::post('faq/articles/{article}/unpublish', [FaqArticleController::class, 'unpublish'])
+            ->whereNumber('article')
+            ->name('tenant.faq.articles.unpublish');
 
         Route::apiResource('attachments', AttachmentController::class)
             ->only(['index', 'store', 'show', 'destroy'])

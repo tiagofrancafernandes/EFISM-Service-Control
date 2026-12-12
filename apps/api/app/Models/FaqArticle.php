@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Database\Factories\FaqArticleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Tags\HasTags;
 
-class KnowledgeBaseArticle extends Model
+class FaqArticle extends Model
 {
+    /** @use HasFactory<FaqArticleFactory> */
     use HasFactory;
     use HasTags;
 
@@ -18,14 +20,14 @@ class KnowledgeBaseArticle extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'tenant_id',
-        'group_id',
-        'author_id',
         'title',
         'slug',
         'summary',
         'content',
+        'category_id',
+        'author_id',
         'is_published',
+        'published_at',
         'views_count',
     ];
 
@@ -35,16 +37,25 @@ class KnowledgeBaseArticle extends Model
     protected function casts(): array
     {
         return [
+            'category_id' => 'integer',
+            'author_id' => 'integer',
             'is_published' => 'boolean',
+            'published_at' => 'datetime',
             'views_count' => 'integer',
         ];
     }
 
-    public function group(): BelongsTo
+    /**
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo
     {
-        return $this->belongsTo(KnowledgeBaseGroup::class, 'group_id');
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');

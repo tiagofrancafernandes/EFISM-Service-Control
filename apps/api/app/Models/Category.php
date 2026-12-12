@@ -47,6 +47,14 @@ class Category extends Model
     }
 
     /**
+     * @return HasMany<FaqArticle, $this>
+     */
+    public function faqArticles(): HasMany
+    {
+        return $this->hasMany(FaqArticle::class, 'category_id');
+    }
+
+    /**
      * @return HasMany<Category, $this>
      */
     public function children(): HasMany

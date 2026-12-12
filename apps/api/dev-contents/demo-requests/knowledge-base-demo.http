@@ -1,43 +1,93 @@
-### Knowledge Base - List / Broad Search Articles
-GET http://localhost:8000/api/knowledge-base/articles?q=senha&only_published=true
-Accept: application/json
-X-Tenant-ID: acme
-
-### Knowledge Base - List Groups
-GET http://localhost:8000/api/knowledge-base/groups
-Accept: application/json
-X-Tenant-ID: acme
-
-### Knowledge Base - Show Article by Slug
-GET http://localhost:8000/api/knowledge-base/articles/como-redefinir-senha
-Accept: application/json
-X-Tenant-ID: acme
-
-### Knowledge Base - Create Group (Authenticated)
-POST http://localhost:8000/api/knowledge-base/groups
+### FAQ - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
 Accept: application/json
 Content-Type: application/json
-Authorization: Bearer {{token}}
-X-Tenant-ID: acme
+X-Tenant-ID: demo_tenant
 
 {
-    "name": "Acesso e Segurança",
-    "description": "Artigos sobre login, senhas e permissões",
-    "icon": "tabler:shield-lock"
+    "email": "demo@mail.com",
+    "password": "power@123"
 }
 
-### Knowledge Base - Create Article with Tags (Authenticated)
-POST http://localhost:8000/api/knowledge-base/articles
+###
+
+@token = {{login.response.body.token}}
+
+### FAQ (public) - Categories that have published articles (no authentication; tenant by X-Tenant-ID or registered domain)
+GET http://localhost:8000/api/tenant/public/faq/categories
+Accept: application/json
+X-Tenant-ID: demo_tenant
+
+### FAQ (public) - List / search published articles (filters: search, category_id, tag, per_page)
+GET http://localhost:8000/api/tenant/public/faq/articles?search=senha&per_page=15
+Accept: application/json
+X-Tenant-ID: demo_tenant
+
+### FAQ (public) - Show a published article by slug (drafts return 404; views are deduplicated per visitor and ignore bots)
+GET http://localhost:8000/api/tenant/public/faq/articles/como-redefinir-sua-senha
+Accept: application/json
+X-Tenant-ID: demo_tenant
+
+### FAQ - List / search (any role with faq.view; only published for agent, technician and client; admin also sees drafts and may use is_published=0|1)
+GET http://localhost:8000/api/tenant/faq/articles?search=senha&category_id=1&tag=acesso&is_published=1&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### FAQ - Show by slug (draft returns 404 unless the user has faq.manage)
+GET http://localhost:8000/api/tenant/faq/articles/como-redefinir-sua-senha
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### FAQ - Create article (admin only; category_id is a tenant category, slug optional, draft unless is_published=true)
+# @name createArticle
+POST http://localhost:8000/api/tenant/faq/articles
 Accept: application/json
 Content-Type: application/json
 Authorization: Bearer {{token}}
-X-Tenant-ID: acme
+X-Tenant-ID: demo_tenant
 
 {
     "title": "Como redefinir sua senha",
-    "group_id": 1,
-    "summary": "Passo a passo para recuperação de acesso",
+    "category_id": 1,
+    "summary": "Passo a passo para recuperacao de acesso",
     "content": "Acesse a tela de login e clique em Esqueci minha senha...",
-    "is_published": true,
-    "tags": ["senha", "acesso", "segurança"]
+    "is_published": false,
+    "tags": ["senha", "acesso"]
 }
+
+###
+
+@articleId = {{createArticle.response.body.data.id}}
+
+### FAQ - Update article (admin only; partial update, tags replace the current set)
+PUT http://localhost:8000/api/tenant/faq/articles/{{articleId}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "title": "Como redefinir sua senha de acesso",
+    "tags": ["senha"]
+}
+
+### FAQ - Publish article (admin only)
+POST http://localhost:8000/api/tenant/faq/articles/{{articleId}}/publish
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### FAQ - Unpublish article (admin only)
+POST http://localhost:8000/api/tenant/faq/articles/{{articleId}}/unpublish
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### FAQ - Delete article (admin only)
+DELETE http://localhost:8000/api/tenant/faq/articles/{{articleId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
