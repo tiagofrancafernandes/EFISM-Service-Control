@@ -237,7 +237,7 @@ describe('TicketActionsPanel', () => {
 
         await wrapper.get('[data-test="convert-confirm"]').trigger('click');
 
-        expect(wrapper.emitted('convert')).toHaveLength(1);
+        expect(wrapper.emitted('convert')).toEqual([[undefined]]);
     });
 
     it('shows the mapped API error', () => {

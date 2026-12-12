@@ -58,6 +58,13 @@ describe('resolveTicketCapabilities', () => {
         expect(capabilities.canViewServiceRecords).toBe(true);
     });
 
+    it('does not offer the conversion for a resolved ticket', () => {
+        expect(
+            resolveTicketCapabilities(ADMIN_PERMISSIONS, { status: 'resolved' }, false).canConvertToServiceOrder
+        ).toBe(false);
+        expect(resolveTicketCapabilities(ADMIN_PERMISSIONS, { status: 'resolved' }, false).canChangeStatus).toBe(true);
+    });
+
     it('disables every write in a read-only subscription but keeps reads', () => {
         const capabilities = resolveTicketCapabilities(ADMIN_PERMISSIONS, open, true);
 

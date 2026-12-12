@@ -205,14 +205,46 @@ describe('ticket detail page', () => {
     it('converts to a service order after confirmation and announces the created order', async () => {
         const { api, wrapper } = await mountPage();
 
-        api.on('POST', `${BASE}/service-order`, jsonResponse(201, { data: { id: 31 } }));
+        api.on('POST', `${BASE}/service-orders`, jsonResponse(201, { data: { id: 31 } }));
 
         await wrapper.get('[data-test="convert"]').trigger('click');
         await wrapper.get('[data-test="convert-confirm"]').trigger('click');
         await flushPromises();
 
-        expect(api.callsTo('POST', `${BASE}/service-order`)).toHaveLength(1);
+        expect(api.callsTo('POST', `${BASE}/service-orders`)).toHaveLength(1);
         expect(wrapper.get('[data-test="converted-notice"]').text()).toContain('#31');
+    });
+
+    it('sends the justification when a second active order is needed and shows the API refusal otherwise', async () => {
+        const { api, wrapper } = await mountPage();
+
+        api.on(
+            'POST',
+            `${BASE}/service-orders`,
+            jsonResponse(422, {
+                message: 'Invalid',
+                errors: { justification: ['An active service order already exists.'] },
+            })
+        );
+
+        await wrapper.get('[data-test="convert"]').trigger('click');
+        await wrapper.get('#convert-justification').setValue('  Follow-up visit  ');
+        await wrapper.get('[data-test="convert-confirm"]').trigger('click');
+        await flushPromises();
+
+        expect(api.callsTo('POST', `${BASE}/service-orders`)[0].body).toEqual({ justification: 'Follow-up visit' });
+        expect(wrapper.text()).toContain('An active service order already exists.');
+        expect(wrapper.find('[data-test="converted-notice"]').exists()).toBe(false);
+    });
+
+    it('hides the conversion for resolved tickets (the API refuses them)', async () => {
+        const { wrapper } = await mountPage({
+            ticket: jsonResponse(200, {
+                data: makeTicket({ status: 'resolved', allowed_transitions: ['in_progress', 'closed'] }),
+            }),
+        });
+
+        expect(wrapper.find('[data-test="convert"]').exists()).toBe(false);
     });
 
     it('adds and removes tags with PUT on the ticket', async () => {
