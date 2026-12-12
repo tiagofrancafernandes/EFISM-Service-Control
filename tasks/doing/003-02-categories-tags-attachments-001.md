@@ -1,7 +1,9 @@
 # Tarefa: Categorias, Tags e Anexos
 
 **Plano Relacionado:** [001-01-efism-service-control-mvp-001](001-01-efism-service-control-mvp-001.md) — Módulo 2
-**Status:** 🔵 Planning
+**Status:** 🟡 Em Andamento
+**Iniciado em:** 2026-12-12
+**Responsável:** Tiago França
 **Prioridade:** `003` | **Sequência:** `02` | **Versão:** `001`
 **Depende de:** 002-01
 
