@@ -10,6 +10,18 @@ export default defineNuxtConfig({
         plugins: [tailwindcss()],
         server: {
             allowedHosts: true,
+            proxy: {
+                '/__open-in-editor': {
+                    target: [
+                        process.env.OPEN_IN_EDITOR_URL || 'http://host.docker.internal:3333',
+                        `?project_root=${encodeURIComponent(process.cwd())}&editor=${process.env.LAUNCH_EDITOR || 'code'}&dry_run=0`,
+                    ].join(''),
+                    changeOrigin: true,
+                },
+            },
+            fs: {
+                strict: false,
+            },
         },
         vue: {
             template: {

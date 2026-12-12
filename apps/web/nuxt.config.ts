@@ -11,6 +11,9 @@ export default defineNuxtConfig({
         plugins: [tailwindcss()],
         server: {
             allowedHosts: true,
+            fs: {
+                strict: false,
+            },
         },
     },
     devServer: {
