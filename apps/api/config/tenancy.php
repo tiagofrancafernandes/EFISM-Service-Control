@@ -19,6 +19,30 @@ return [
     'central_domains' => [
         '127.0.0.1',
         'localhost',
+        // Production
+        'efism.com.br',
+        'admin.efism.com.br',
+        'api.efism.com.br',
+        'site.efism.com.br',
+        'web.efism.com.br',
+        'mobile.efism.com.br',
+        'faq.efism.com.br',
+        // Homologation
+        'hml.efism.com.br',
+        'admin-hml.efism.com.br',
+        'api-hml.efism.com.br',
+        'site-hml.efism.com.br',
+        'web-hml.efism.com.br',
+        'mobile-hml.efism.com.br',
+        'faq-hml.efism.com.br',
+        // Local
+        'local.efism.com.br',
+        'admin-local.efism.com.br',
+        'api-local.efism.com.br',
+        'site-local.efism.com.br',
+        'web-local.efism.com.br',
+        'mobile-local.efism.com.br',
+        'faq-local.efism.com.br',
     ],
 
     /**
