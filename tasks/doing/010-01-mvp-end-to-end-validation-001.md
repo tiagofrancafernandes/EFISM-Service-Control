@@ -1,7 +1,9 @@
 # Tarefa: Validação Ponta a Ponta do MVP
 
 **Plano Relacionado:** [001-01-efism-service-control-mvp-001](001-01-efism-service-control-mvp-001.md) — Critérios de Aceite
-**Status:** 🔵 Planning
+**Status:** ⏳ Na fila (tarefa criada a partir do plano; iniciar na ordem de execução)
+**Iniciado em:** —
+**Responsável:** Tiago França
 **Prioridade:** `010` | **Sequência:** `01` | **Versão:** `001`
 **Depende de:** todas as anteriores
 
@@ -24,3 +26,12 @@ Prova automatizada e documentada do fluxo completo do MVP.
 - [ ] `pnpm test:php`, `pnpm test`, `pnpm lint:php`, `pnpm format` e `pnpm build` passando
 - [ ] Arquivos `*-demo.http` criados/atualizados em `backend/dev-contents/demo-requests/` para toda rota criada/alterada
 - [ ] Commit(s) atômicos em Conventional Commits
+
+## Notas Técnicas
+_Preencher durante a execução (decisões, trade-offs, bloqueios)._
+
+## Progresso
+- Tarefa criada a partir do plano; aguardando início.
+
+## Resultado Final
+_Preenchido ao concluir._

@@ -1,7 +1,9 @@
 # Tarefa: Portal do Cliente
 
 **Plano Relacionado:** [001-01-efism-service-control-mvp-001](001-01-efism-service-control-mvp-001.md) — Módulo 5
-**Status:** 🔵 Planning
+**Status:** ⏳ Na fila (tarefa criada a partir do plano; iniciar na ordem de execução)
+**Iniciado em:** —
+**Responsável:** Tiago França
 **Prioridade:** `008` | **Sequência:** `01` | **Versão:** `001`
 **Depende de:** 004-02, 007-01
 
@@ -25,3 +27,12 @@ Autoatendimento isolado para o perfil `client`: ver apenas seus chamados/OS, aco
 - [ ] `pnpm test:php`, `pnpm test`, `pnpm lint:php`, `pnpm format` e `pnpm build` passando
 - [ ] Arquivos `*-demo.http` criados/atualizados em `backend/dev-contents/demo-requests/` para toda rota criada/alterada
 - [ ] Commit(s) atômicos em Conventional Commits
+
+## Notas Técnicas
+_Preencher durante a execução (decisões, trade-offs, bloqueios)._
+
+## Progresso
+- Tarefa criada a partir do plano; aguardando início.
+
+## Resultado Final
+_Preenchido ao concluir._

@@ -10,6 +10,8 @@
 
 ## 🧾 Tarefas derivadas (acompanhamento)
 
+Cada item é um arquivo de tarefa em `tasks/doing/` (ou `done/` quando concluído); marque o checkbox ao concluir.
+
 - [x] 002-01 tenancy-foundation-schema-isolation (`done/`)
 - [x] 002-02 rbac-roles-permissions-policies (`done/`)
 - [x] 003-01 customers-departments-crud (`done/`)
