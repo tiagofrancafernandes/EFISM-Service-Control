@@ -4,3 +4,19 @@ export { default as UserPreferencesModal } from './components/UserPreferencesMod
 export { useSubscription } from './composables/useSubscription';
 export { useUserPreferences } from './composables/useUserPreferences';
 export { useInfraOps } from './composables/useInfraOps';
+export { useAuthSession, configureAuthSession } from './composables/useAuthSession';
+export type { AuthSessionConfig } from './composables/useAuthSession';
+export { createHttpClient, HttpError } from './http/createHttpClient';
+export type { HttpClient, HttpClientOptions, HttpMethod, HttpRequestOptions } from './http/createHttpClient';
+export { createBrowserAuthStorage, createMemoryAuthStorage, AUTH_STORAGE_KEY } from './auth/tokenStorage';
+export {
+    LOGIN_PATH,
+    canAccessPath,
+    getHomePathForRole,
+    getLayoutForRole,
+    getMenuItemsForRole,
+    isUserRole,
+    resolvePrimaryRole,
+    resolveRouteAccess,
+} from './auth/roles';
+export type * from './auth/types';
