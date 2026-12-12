@@ -33,6 +33,17 @@ enum TenantPermission: string
     case DEPARTMENTS_VIEW_ANY = 'departments.view-any';
     case DEPARTMENTS_MANAGE = 'departments.manage';
 
+    case CATEGORIES_VIEW_ANY = 'categories.view-any';
+    case CATEGORIES_MANAGE = 'categories.manage';
+
+    case TAGS_VIEW_ANY = 'tags.view-any';
+    case TAGS_CREATE = 'tags.create';
+    case TAGS_MANAGE = 'tags.manage';
+
+    case ATTACHMENTS_VIEW = 'attachments.view';
+    case ATTACHMENTS_UPLOAD = 'attachments.upload';
+    case ATTACHMENTS_MANAGE = 'attachments.manage';
+
     case SLA_VIEW = 'sla.view';
     case SLA_MANAGE = 'sla.manage';
 

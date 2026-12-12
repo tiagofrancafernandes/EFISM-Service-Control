@@ -1,0 +1,71 @@
+### Attachments - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Attachments - Upload (multipart). attachable_type is an alias (currently: customer); max 10 MB; images, audio and PDF only
+# @name upload
+POST http://localhost:8000/api/tenant/attachments
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="attachable_type"
+
+customer
+--WebAppBoundary
+Content-Disposition: form-data; name="attachable_id"
+
+1
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="screenshot.png"
+Content-Type: image/png
+
+< ./files/screenshot.png
+--WebAppBoundary--
+
+###
+
+@attachmentId = {{upload.response.body.data.id}}
+
+### Attachments - List the attachments of a record (paginated)
+GET http://localhost:8000/api/tenant/attachments?attachable_type=customer&attachable_id=1&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Attachments - Show metadata
+GET http://localhost:8000/api/tenant/attachments/{{attachmentId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Attachments - Download (streamed through the API; access is checked per request)
+GET http://localhost:8000/api/tenant/attachments/{{attachmentId}}/download
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Attachments - Temporary signed URL (S3 pre-signed, valid for 15 minutes by default)
+GET http://localhost:8000/api/tenant/attachments/{{attachmentId}}/url
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Attachments - Delete (admin, or the uploader; removes the file from storage)
+DELETE http://localhost:8000/api/tenant/attachments/{{attachmentId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant

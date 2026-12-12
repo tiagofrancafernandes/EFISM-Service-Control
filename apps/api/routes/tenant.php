@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\TenantAuthController;
 use App\Http\Controllers\TenantUserController;
 use Illuminate\Http\JsonResponse;
@@ -34,6 +37,18 @@ Route::middleware('tenant.subscription')->group(static function (): void {
         Route::apiResource('departments', DepartmentController::class)->names('tenant.departments');
         Route::put('departments/{department}/users', [DepartmentController::class, 'syncUsers'])
             ->name('tenant.departments.users.sync');
+
+        Route::apiResource('categories', CategoryController::class)->names('tenant.categories');
+        Route::apiResource('tags', TagController::class)->only(['index', 'store', 'destroy'])
+            ->names('tenant.tags');
+
+        Route::apiResource('attachments', AttachmentController::class)
+            ->only(['index', 'store', 'show', 'destroy'])
+            ->names('tenant.attachments');
+        Route::get('attachments/{attachment}/download', [AttachmentController::class, 'download'])
+            ->name('tenant.attachments.download');
+        Route::get('attachments/{attachment}/url', [AttachmentController::class, 'temporaryUrl'])
+            ->name('tenant.attachments.url');
     });
 
     Route::get('/profile', static fn (): JsonResponse => response()->json([

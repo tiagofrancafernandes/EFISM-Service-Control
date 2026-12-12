@@ -7,10 +7,12 @@ namespace Tests\Unit;
 use App\Enums\UserRole;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Policies\CategoryPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\ServiceOrderPolicy;
 use App\Policies\SlaPolicyPolicy;
+use App\Policies\TagPolicy;
 use App\Policies\TicketPolicy;
 use Illuminate\Database\Eloquent\Model;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -71,6 +73,13 @@ class TenantRbacPolicyTest extends TestCase
             'customer.create' => ['admin' => true, 'agent' => false, 'technician' => false, 'client' => false],
             'department.viewAny' => ['admin' => true, 'agent' => true, 'technician' => true, 'client' => false],
             'department.update' => ['admin' => true, 'agent' => false, 'technician' => false, 'client' => false],
+            'category.viewAny' => ['admin' => true, 'agent' => true, 'technician' => true, 'client' => true],
+            'category.create' => ['admin' => true, 'agent' => false, 'technician' => false, 'client' => false],
+            'category.update' => ['admin' => true, 'agent' => false, 'technician' => false, 'client' => false],
+            'category.delete' => ['admin' => true, 'agent' => false, 'technician' => false, 'client' => false],
+            'tag.viewAny' => ['admin' => true, 'agent' => true, 'technician' => true, 'client' => false],
+            'tag.create' => ['admin' => true, 'agent' => true, 'technician' => false, 'client' => false],
+            'tag.delete' => ['admin' => true, 'agent' => false, 'technician' => false, 'client' => false],
             'sla.viewAny' => ['admin' => true, 'agent' => true, 'technician' => false, 'client' => false],
             'sla.update' => ['admin' => true, 'agent' => false, 'technician' => false, 'client' => false],
         ];
@@ -95,6 +104,8 @@ class TenantRbacPolicyTest extends TestCase
             'customer' => new CustomerPolicy(),
             'department' => new DepartmentPolicy(),
             'sla' => new SlaPolicyPolicy(),
+            'category' => new CategoryPolicy(),
+            'tag' => new TagPolicy(),
         };
 
         $arguments = in_array($method, ['viewAny', 'create'], true) ? [] : [$this->model()];

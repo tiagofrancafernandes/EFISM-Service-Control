@@ -1,0 +1,43 @@
+### Tags - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Tags - List (paginated; optional ?search=&per_page=30). admin, agent and technician can read
+GET http://localhost:8000/api/tenant/tags?search=urg
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Tags - Create (admin and agent; names are unique, case-insensitive)
+# @name createTag
+POST http://localhost:8000/api/tenant/tags
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Urgent"
+}
+
+###
+
+@tagId = {{createTag.response.body.data.id}}
+
+### Tags - Delete (admin only)
+DELETE http://localhost:8000/api/tenant/tags/{{tagId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant

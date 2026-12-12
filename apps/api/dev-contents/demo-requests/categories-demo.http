@@ -1,0 +1,75 @@
+### Categories - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Categories - List (paginated; filters: search, is_active, parent_id, root=1, level=1..3, per_page). Every role can read
+GET http://localhost:8000/api/tenant/categories?root=1&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Categories - Create a root category (admin only; level 1)
+# @name createCategory
+POST http://localhost:8000/api/tenant/categories
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Hardware",
+    "description": "Equipment issues"
+}
+
+###
+
+@categoryId = {{createCategory.response.body.data.id}}
+
+### Categories - Create a subcategory (level 2). A 4th level is rejected with 422
+POST http://localhost:8000/api/tenant/categories
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Printers",
+    "parent_id": {{categoryId}}
+}
+
+### Categories - Show
+GET http://localhost:8000/api/tenant/categories/{{categoryId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Categories - Update / move (admin only; descendants levels are recalculated, max depth is enforced)
+PUT http://localhost:8000/api/tenant/categories/{{categoryId}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "IT Hardware",
+    "parent_id": null,
+    "is_active": true
+}
+
+### Categories - Delete (admin only; blocked with 422 when it has subcategories or linked tickets)
+DELETE http://localhost:8000/api/tenant/categories/{{categoryId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant

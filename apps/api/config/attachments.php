@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\Customer;
+
+return [
+    /*
+    | Disk used for uploads. Defaults to the application default disk (S3 / MinIO in this project).
+    */
+    'disk' => env('ATTACHMENTS_DISK', env('FILESYSTEM_DISK', 's3')),
+
+    /*
+    | Maximum accepted file size, in kilobytes.
+    */
+    'max_size_kb' => (int) env('ATTACHMENTS_MAX_SIZE_KB', 10240),
+
+    /*
+    | Lifetime, in minutes, of the temporary signed download URLs.
+    */
+    'url_ttl_minutes' => (int) env('ATTACHMENTS_URL_TTL_MINUTES', 15),
+
+    /*
+    | Accepted MIME types (checked against the file content): screenshots, photos, audio and PDFs.
+    */
+    'allowed_mimetypes' => [
+        'image/jpeg',
+        'image/png',
+        'image/gif',
+        'image/webp',
+        'application/pdf',
+        'audio/mpeg',
+        'audio/mp4',
+        'audio/x-m4a',
+        'audio/wav',
+        'audio/x-wav',
+        'audio/ogg',
+        'audio/webm',
+    ],
+
+    /*
+    | Models that can receive attachments, keyed by the alias exposed by the API (also used as morph alias).
+    | Later tasks register tickets, ticket messages and service orders here.
+    */
+    'attachables' => [
+        'customer' => Customer::class,
+    ],
+];

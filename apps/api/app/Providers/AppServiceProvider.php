@@ -4,12 +4,19 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\Attachment;
+use App\Models\Category;
 use App\Models\Customer;
 use App\Models\Department;
+use App\Policies\AttachmentPolicy;
+use App\Policies\CategoryPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DepartmentPolicy;
+use App\Policies\TagPolicy;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Tags\Tag;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,5 +35,11 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Customer::class, CustomerPolicy::class);
         Gate::policy(Department::class, DepartmentPolicy::class);
+        Gate::policy(Category::class, CategoryPolicy::class);
+        Gate::policy(Tag::class, TagPolicy::class);
+        Gate::policy(Attachment::class, AttachmentPolicy::class);
+
+        // Public aliases of the models that can receive attachments (stored in attachments.attachable_type).
+        Relation::morphMap((array) config('attachments.attachables', []));
     }
 }
