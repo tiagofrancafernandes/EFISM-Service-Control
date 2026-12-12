@@ -52,8 +52,10 @@ describe('role based layouts and menus', () => {
         const links = menuLinks(mountLayout(AgentLayout));
 
         expect(links.Users).toBe('/agent/admin/users');
+        expect(links.Departments).toBe('/agent/admin/departments');
+        expect(links['SLA policies']).toBe('/agent/admin/sla');
         expect(links.Settings).toBe('/agent/admin/settings');
-        expect(Object.keys(links)).toHaveLength(6);
+        expect(Object.keys(links)).toHaveLength(8);
     });
 
     it('technician layout shows only the technician items and no other profile entries', async () => {
@@ -143,5 +145,28 @@ describe('role based layouts and menus', () => {
         await flushPromises();
 
         expect(wrapper.text()).toContain('Read-Only mode');
+    });
+});
+
+describe('agent layout responsiveness', () => {
+    beforeEach(() => {
+        resetSharedState();
+    });
+
+    it('keeps the sidebar closed on small screens until the toggle is pressed, and exposes its state', async () => {
+        await signInAs(['agent']);
+
+        const wrapper = mountLayout(AgentLayout);
+        const toggle = wrapper.get('[data-test="menu-toggle"]');
+        const sidebar = wrapper.get('#agent-sidebar');
+
+        expect(toggle.attributes('aria-expanded')).toBe('false');
+        expect(sidebar.classes()).toContain('-translate-x-full');
+
+        await toggle.trigger('click');
+
+        expect(toggle.attributes('aria-expanded')).toBe('true');
+        expect(sidebar.classes()).toContain('translate-x-0');
+        expect(sidebar.classes()).not.toContain('-translate-x-full');
     });
 });

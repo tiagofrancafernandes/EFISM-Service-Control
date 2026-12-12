@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { navigateToMock, routerState, runtimeConfigState } from './nuxtStubs';
+import { navigateToMock, routeState, routerState, runtimeConfigState } from './nuxtStubs';
 import { useLoginForm } from '../composables/useLoginForm';
 
 /**
@@ -12,3 +12,4 @@ vi.stubGlobal('navigateTo', navigateToMock);
 vi.stubGlobal('useRuntimeConfig', () => runtimeConfigState);
 vi.stubGlobal('useRouter', () => routerState);
 vi.stubGlobal('useLoginForm', useLoginForm);
+vi.stubGlobal('useRoute', () => routeState);
