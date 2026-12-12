@@ -2,9 +2,24 @@
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
-    modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n'],
+    modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n', 'nuxt-auth-sanctum'],
     devServer: {
-        port: 3000,
+        port: 1801,
+    },
+    sanctum: {
+        baseUrl: process.env.NUXT_PUBLIC_SANCTUM_BASE_URL || 'http://localhost:1800',
+        origin: process.env.NUXT_PUBLIC_APP_URL || 'http://localhost:1801',
+        userStateKey: 'sanctum.user.site',
+        endpoints: {
+            csrf: '/sanctum/csrf-cookie',
+            login: '/api/login',
+            logout: '/api/logout',
+            user: '/api/user',
+        },
+        csrf: {
+            cookie: 'XSRF-TOKEN',
+            header: 'X-XSRF-TOKEN',
+        },
     },
     i18n: {
         strategy: 'no_prefix',
