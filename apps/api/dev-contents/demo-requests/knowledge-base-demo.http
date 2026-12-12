@@ -1,0 +1,43 @@
+### Knowledge Base - List / Broad Search Articles
+GET http://localhost:8000/api/knowledge-base/articles?q=senha&only_published=true
+Accept: application/json
+X-Tenant-ID: acme
+
+### Knowledge Base - List Groups
+GET http://localhost:8000/api/knowledge-base/groups
+Accept: application/json
+X-Tenant-ID: acme
+
+### Knowledge Base - Show Article by Slug
+GET http://localhost:8000/api/knowledge-base/articles/como-redefinir-senha
+Accept: application/json
+X-Tenant-ID: acme
+
+### Knowledge Base - Create Group (Authenticated)
+POST http://localhost:8000/api/knowledge-base/groups
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: acme
+
+{
+    "name": "Acesso e Segurança",
+    "description": "Artigos sobre login, senhas e permissões",
+    "icon": "tabler:shield-lock"
+}
+
+### Knowledge Base - Create Article with Tags (Authenticated)
+POST http://localhost:8000/api/knowledge-base/articles
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: acme
+
+{
+    "title": "Como redefinir sua senha",
+    "group_id": 1,
+    "summary": "Passo a passo para recuperação de acesso",
+    "content": "Acesse a tela de login e clique em Esqueci minha senha...",
+    "is_published": true,
+    "tags": ["senha", "acesso", "segurança"]
+}

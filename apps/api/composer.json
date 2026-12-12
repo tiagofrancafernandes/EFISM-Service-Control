@@ -14,6 +14,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "spatie/laravel-permission": "^6.0",
+        "spatie/laravel-tags": "^4.12",
         "stancl/tenancy": "^3.8"
     },
     "require-dev": {
