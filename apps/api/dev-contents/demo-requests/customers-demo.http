@@ -1,0 +1,80 @@
+### Customers - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Customers - List (paginated; optional ?search=&is_active=1&per_page=15). admin and agent can read
+GET http://localhost:8000/api/tenant/customers?search=acme&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Customers - Create (admin only; document is stored as digits and must be unique)
+POST http://localhost:8000/api/tenant/customers
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Acme Industries",
+    "document": "12.345.678/0001-90",
+    "email": "contact@acme.test",
+    "phone": "11999990000",
+    "contact_name": "John Doe",
+    "address_street": "Main Street",
+    "address_number": "100",
+    "address_city": "Sao Paulo",
+    "address_state": "SP",
+    "address_zipcode": "01000-000"
+}
+
+### Customers - Show
+GET http://localhost:8000/api/tenant/customers/1
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Customers - Update
+PUT http://localhost:8000/api/tenant/customers/1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Acme Industries Ltda",
+    "is_active": true
+}
+
+### Customers - Delete (422 when the customer has linked tickets)
+DELETE http://localhost:8000/api/tenant/customers/1
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Users - Create a client linked to a customer
+POST http://localhost:8000/api/tenant/users
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Client User",
+    "email": "client@acme.test",
+    "password": "power@123",
+    "role": "client",
+    "customer_id": 1
+}

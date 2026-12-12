@@ -1,0 +1,85 @@
+### Departments - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Departments - List (admin sees all; agent/technician only their own departments)
+GET http://localhost:8000/api/tenant/departments?search=it&is_active=1&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Departments - Create (admin only; slug is derived from the name when omitted; is_default makes it the default queue)
+POST http://localhost:8000/api/tenant/departments
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "IT Support",
+    "email": "it@acme.test",
+    "is_active": true,
+    "is_default": true
+}
+
+### Departments - Show (includes user_ids)
+GET http://localhost:8000/api/tenant/departments/1
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Departments - Update
+PUT http://localhost:8000/api/tenant/departments/1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "IT",
+    "slug": "it"
+}
+
+### Departments - Replace staff (admin only; clients are rejected)
+PUT http://localhost:8000/api/tenant/departments/1/users
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "user_ids": [2, 3]
+}
+
+### Departments - Delete (422 for the default department or when tickets are linked)
+DELETE http://localhost:8000/api/tenant/departments/1
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Users - Create an agent assigned to departments
+POST http://localhost:8000/api/tenant/users
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Maria Agent",
+    "email": "maria.agent@mail.com",
+    "password": "power@123",
+    "role": "agent",
+    "department_ids": [1]
+}

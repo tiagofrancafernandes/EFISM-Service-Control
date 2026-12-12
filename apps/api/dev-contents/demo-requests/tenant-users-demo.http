@@ -56,3 +56,6 @@ DELETE http://localhost:8000/api/tenant/users/2
 Accept: application/json
 Authorization: Bearer {{token}}
 X-Tenant-ID: demo_tenant
+
+### Tenant Users - Create a client linked to a customer / staff with departments (see customers-demo.http and departments-demo.http)
+# Extra optional fields: "customer_id" (client role only) and "department_ids" (non-client roles only)

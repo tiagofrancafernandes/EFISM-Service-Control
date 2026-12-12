@@ -33,12 +33,12 @@ class TenantUserController extends Controller
     {
         $this->authorize('create', User::class);
 
-        $user = TenantUserService::create([
+        $user = TenantUserService::create(array_merge($request->validated(), [
             'name' => (string) $request->input('name'),
             'email' => (string) $request->input('email'),
             'password' => (string) $request->input('password'),
             'role' => (string) $request->input('role'),
-        ]);
+        ]));
 
         return response()->json(['data' => TenantAuthService::formatUser($user)], 201);
     }

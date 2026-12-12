@@ -33,6 +33,9 @@ class TenantUserRequest extends FormRequest
             ],
             'password' => [$isUpdate ? 'sometimes' : 'required', 'string', 'min:8'],
             'role' => [$isUpdate ? 'sometimes' : 'required', Rule::in(UserRole::values())],
+            'customer_id' => ['sometimes', 'nullable', 'integer', Rule::exists('customers', 'id')],
+            'department_ids' => ['sometimes', 'array'],
+            'department_ids.*' => ['integer', 'distinct', Rule::exists('departments', 'id')],
         ];
     }
 }

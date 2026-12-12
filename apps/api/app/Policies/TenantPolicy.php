@@ -28,4 +28,24 @@ abstract class TenantPolicy
 
         return (int) $ownerId === (int) $user->getKey();
     }
+
+    /**
+     * Department scoping: admins (who manage departments) see every department; any other staff member
+     * only reaches records of the departments they are assigned to. Records without a department are
+     * not scoped.
+     */
+    protected function inDepartmentScope(User $user, Model $model, string $attribute = 'department_id'): bool
+    {
+        if ($this->allows($user, TenantPermission::DEPARTMENTS_MANAGE)) {
+            return true;
+        }
+
+        $departmentId = $model->getAttribute($attribute);
+
+        if ($departmentId === null) {
+            return true;
+        }
+
+        return $user->belongsToDepartment((int) $departmentId);
+    }
 }

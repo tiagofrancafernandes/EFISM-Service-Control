@@ -15,9 +15,26 @@ class DepartmentPolicy extends TenantPolicy
         return $this->allows($user, TenantPermission::DEPARTMENTS_VIEW_ANY);
     }
 
+    /**
+     * Admins read any department; agents and technicians only the departments they belong to.
+     */
     public function view(User $user, Model $department): bool
     {
-        return $this->allows($user, TenantPermission::DEPARTMENTS_VIEW_ANY);
+        if (!$this->allows($user, TenantPermission::DEPARTMENTS_VIEW_ANY)) {
+            return false;
+        }
+
+        if ($this->allows($user, TenantPermission::DEPARTMENTS_MANAGE)) {
+            return true;
+        }
+
+        $departmentId = $department->getKey();
+
+        if ($departmentId === null) {
+            return false;
+        }
+
+        return $user->belongsToDepartment((int) $departmentId);
     }
 
     public function create(User $user): bool

@@ -9,8 +9,8 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Agents and admins see every ticket of the tenant (department scoping arrives with departments, task 003-01).
- * Clients only see the tickets they requested.
+ * Admins see every ticket of the tenant; agents only the tickets of their departments (tickets without a
+ * department are visible to all agents). Clients only see the tickets they requested.
  */
 class TicketPolicy extends TenantPolicy
 {
@@ -23,7 +23,7 @@ class TicketPolicy extends TenantPolicy
     public function view(User $user, Model $ticket): bool
     {
         if ($this->allows($user, TenantPermission::TICKETS_VIEW_ANY)) {
-            return true;
+            return $this->inDepartmentScope($user, $ticket);
         }
 
         return $this->allows($user, TenantPermission::TICKETS_VIEW_OWN)
@@ -37,12 +37,20 @@ class TicketPolicy extends TenantPolicy
 
     public function update(User $user, Model $ticket): bool
     {
-        return $this->allows($user, TenantPermission::TICKETS_UPDATE);
+        if (!$this->allows($user, TenantPermission::TICKETS_UPDATE)) {
+            return false;
+        }
+
+        return $this->inDepartmentScope($user, $ticket);
     }
 
     public function assign(User $user, Model $ticket): bool
     {
-        return $this->allows($user, TenantPermission::TICKETS_ASSIGN);
+        if (!$this->allows($user, TenantPermission::TICKETS_ASSIGN)) {
+            return false;
+        }
+
+        return $this->inDepartmentScope($user, $ticket);
     }
 
     public function replyPublic(User $user, Model $ticket): bool
@@ -61,7 +69,11 @@ class TicketPolicy extends TenantPolicy
 
     public function convertToServiceOrder(User $user, Model $ticket): bool
     {
-        return $this->allows($user, TenantPermission::TICKETS_CONVERT_TO_OS);
+        if (!$this->allows($user, TenantPermission::TICKETS_CONVERT_TO_OS)) {
+            return false;
+        }
+
+        return $this->inDepartmentScope($user, $ticket);
     }
 
     public function delete(User $user, Model $ticket): bool

@@ -46,6 +46,8 @@ if (!class_exists(TenantAuthService::class)) {
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
+                'customer_id' => $user->customer_id,
+                'department_ids' => $user->departments()->pluck('departments.id')->values()->all(),
                 'roles' => $user->getRoleNames()->values()->all(),
                 'permissions' => $user->getAllPermissions()->pluck('name')->values()->all(),
             ];

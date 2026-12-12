@@ -6,6 +6,8 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -39,6 +41,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'customer_id',
         'preferences',
     ];
 
@@ -64,6 +67,31 @@ class User extends Authenticatable
             'password' => 'hashed',
             'preferences' => \Illuminate\Database\Eloquent\Casts\AsCollection::class,
         ];
+    }
+
+    /**
+     * The customer a `client` user belongs to.
+     *
+     * @return BelongsTo<Customer, $this>
+     */
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    /**
+     * Departments (queues) this staff member is assigned to.
+     *
+     * @return BelongsToMany<Department, $this>
+     */
+    public function departments(): BelongsToMany
+    {
+        return $this->belongsToMany(Department::class)->withTimestamps();
+    }
+
+    public function belongsToDepartment(int $departmentId): bool
+    {
+        return $this->departments()->whereKey($departmentId)->exists();
     }
 
     /**

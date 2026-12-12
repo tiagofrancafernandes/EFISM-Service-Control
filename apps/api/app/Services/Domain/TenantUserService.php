@@ -30,10 +30,14 @@ if (!class_exists(TenantUserService::class)) {
         }
 
         /**
-         * @param array{name: string, email: string, password: string, role: string} $data
+         * @param array{name: string, email: string, password: string, role: string, customer_id?: int|null, department_ids?: list<int>} $data
+         *
+         * @throws ValidationException
          */
         public static function create(array $data): User
         {
+            static::guardAssignments((string) $data['role'], $data);
+
             $user = User::query()->create([
                 'name' => $data['name'],
                 'email' => $data['email'],
@@ -43,7 +47,9 @@ if (!class_exists(TenantUserService::class)) {
 
             $user->syncRoles([$data['role']]);
 
-            return $user->load('roles');
+            static::applyAssignments($user, $data);
+
+            return $user->load(['roles', 'departments']);
         }
 
         /**
@@ -57,14 +63,21 @@ if (!class_exists(TenantUserService::class)) {
                 static::guardLastAdmin($user, (string) $data['role']);
             }
 
+            $effectiveRole = array_key_exists('role', $data) ? (string) $data['role'] : (string) $user->getRoleNames()->first();
+
+            static::guardAssignments($effectiveRole, $data);
+
             $user->fill(array_intersect_key($data, array_flip(['name', 'email', 'password'])));
             $user->save();
 
             if (array_key_exists('role', $data)) {
                 $user->syncRoles([(string) $data['role']]);
+                static::resetAssignmentsForRole($user, (string) $data['role'], $data);
             }
 
-            return $user->load('roles');
+            static::applyAssignments($user, $data);
+
+            return $user->load(['roles', 'departments']);
         }
 
         /**
@@ -76,6 +89,66 @@ if (!class_exists(TenantUserService::class)) {
 
             $user->tokens()->delete();
             $user->delete();
+        }
+
+        /**
+         * Customers link `client` users only; departments (queues) belong to staff only.
+         *
+         * @param array<string, mixed> $data
+         *
+         * @throws ValidationException
+         */
+        protected static function guardAssignments(string $role, array $data): void
+        {
+            $isClient = $role === UserRole::CLIENT->value;
+
+            if (!$isClient && ($data['customer_id'] ?? null) !== null) {
+                throw ValidationException::withMessages([
+                    'customer_id' => ['Only users with the client role can be linked to a customer.'],
+                ]);
+            }
+
+            if ($isClient && ($data['department_ids'] ?? []) !== []) {
+                throw ValidationException::withMessages([
+                    'department_ids' => ['Clients cannot be assigned to departments.'],
+                ]);
+            }
+        }
+
+        /**
+         * @param array<string, mixed> $data
+         */
+        protected static function applyAssignments(User $user, array $data): void
+        {
+            if (array_key_exists('customer_id', $data)) {
+                $user->customer_id = $data['customer_id'];
+                $user->save();
+            }
+
+            if (array_key_exists('department_ids', $data)) {
+                DepartmentService::syncDepartmentsOfUser($user, array_map('intval', $data['department_ids']));
+            }
+        }
+
+        /**
+         * Switching roles drops the assignments that are not valid for the new role.
+         *
+         * @param array<string, mixed> $data
+         */
+        protected static function resetAssignmentsForRole(User $user, string $role, array $data): void
+        {
+            if ($role === UserRole::CLIENT->value) {
+                $user->departments()->detach();
+
+                return;
+            }
+
+            if (array_key_exists('customer_id', $data)) {
+                return;
+            }
+
+            $user->customer_id = null;
+            $user->save();
         }
 
         /**
