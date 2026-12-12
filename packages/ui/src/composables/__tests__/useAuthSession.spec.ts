@@ -210,16 +210,14 @@ describe('useAuthSession', () => {
     });
 
     it('hasPermission reflects the user permissions and role resolution handles unknown roles', async () => {
-        const fetchImpl = vi
-            .fn()
-            .mockResolvedValue(
-                jsonResponse(200, {
-                    token: 't',
-                    token_type: 'Bearer',
-                    tenant,
-                    user: makeUser(['weird'], ['tickets.view-any']),
-                })
-            );
+        const fetchImpl = vi.fn().mockResolvedValue(
+            jsonResponse(200, {
+                token: 't',
+                token_type: 'Bearer',
+                tenant,
+                user: makeUser(['weird'], ['tickets.view-any']),
+            })
+        );
         const { session } = setup(fetchImpl);
 
         await session.login({ email: 'a@b.c', password: 'x' });
