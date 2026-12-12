@@ -57,7 +57,10 @@
         "settings": "Settings",
         "myServiceOrders": "My service orders",
         "myTickets": "My tickets",
-        "faq": "Help center"
+        "faq": "Help center",
+        "departments": "Departments",
+        "sla": "SLA policies",
+        "toggle": "Open or close the menu"
     },
     "home": {
         "agent": {
@@ -71,6 +74,319 @@
         "client": {
             "title": "My tickets",
             "subtitle": "Follow your requests."
+        }
+    },
+    "common": {
+        "close": "Close",
+        "cancel": "Cancel",
+        "save": "Save",
+        "delete": "Delete",
+        "new": "New",
+        "search": "Search",
+        "loading": "Loading…",
+        "empty": "Nothing to show here yet.",
+        "status": "Status",
+        "actions": "Actions",
+        "active": "Active",
+        "inactive": "Inactive",
+        "default": "Default",
+        "select": "Select…",
+        "editItem": "Edit {name}",
+        "deleteItem": "Delete {name}",
+        "deleteTitle": "Confirm deletion"
+    },
+    "pagination": {
+        "label": "Pagination",
+        "summary": "Showing {from}-{to} of {total}",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {current} of {last}"
+    },
+    "errors": {
+        "unauthorized": "Your session expired. Sign in again.",
+        "forbidden": "You do not have permission to do this.",
+        "readOnly": "The workspace is read-only. Renew the subscription to make changes.",
+        "notFound": "We could not find what you were looking for.",
+        "validation": "Some data is invalid. Review the highlighted fields.",
+        "conflict": "This item changed in the meantime. The latest data was reloaded; try again.",
+        "network": "Could not reach the server. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again."
+    },
+    "validation": {
+        "required": "This field is required.",
+        "email": "Enter a valid e-mail address.",
+        "slug": "Use lowercase letters, numbers and single hyphens.",
+        "document": "Enter 11 (CPF) or 14 (CNPJ) digits.",
+        "state": "Use the 2-letter state code.",
+        "passwordMin": "Use at least 8 characters.",
+        "customerForClient": "Select the customer of this client user.",
+        "slaMinutes": "Enter a whole number of minutes between 1 and 525600.",
+        "slaOrder": "The first response target cannot exceed the resolution target.",
+        "contentRequired": "Write a message before sending.",
+        "contentTooLong": "The message is too long (max. 10,000 characters).",
+        "channelRequired": "Select the service channel.",
+        "minutesRange": "Enter between 1 and 1,440 minutes.",
+        "summaryRequired": "Describe what was done."
+    },
+    "ticket": {
+        "status": {
+            "open": "Open",
+            "in_progress": "In progress",
+            "waiting_client": "Waiting for client",
+            "waiting_part": "Waiting for part",
+            "resolved": "Resolved",
+            "closed": "Closed"
+        },
+        "priority": {
+            "low": "Low",
+            "medium": "Medium",
+            "high": "High",
+            "critical": "Critical"
+        }
+    },
+    "tickets": {
+        "filters": {
+            "label": "Ticket filters",
+            "search": "Search",
+            "searchPlaceholder": "Protocol, code or title",
+            "status": "Status",
+            "priority": "Priority",
+            "department": "Queue",
+            "assignee": "Assignee",
+            "all": "All",
+            "mine": "Assigned to me",
+            "unassigned": "Unassigned",
+            "tags": "Tags",
+            "tagsPlaceholder": "Type a tag and press Enter",
+            "removeTag": "Remove tag {tag}",
+            "clear": "Clear filters"
+        },
+        "list": {
+            "heading": "Tickets",
+            "subtitle": "Work the queue of your team.",
+            "caption": "Tickets of the queue",
+            "protocol": "Protocol",
+            "title": "Ticket",
+            "status": "Status",
+            "priority": "Priority",
+            "assignee": "Assignee",
+            "sla": "SLA",
+            "created": "Opened",
+            "unassigned": "Unassigned",
+            "empty": "There are no tickets yet.",
+            "emptyFiltered": "No ticket matches these filters."
+        },
+        "detail": {
+            "back": "Back to tickets",
+            "customer": "Customer",
+            "requester": "Requester",
+            "department": "Queue",
+            "created": "Opened"
+        }
+    },
+    "sla": {
+        "state": {
+            "none": "No SLA",
+            "ok": "On track",
+            "warning": "At risk",
+            "breached": "Breached",
+            "paused": "Paused"
+        },
+        "remaining": "{time} left",
+        "overdueBy": "{time} overdue",
+        "admin": {
+            "title": "SLA policies",
+            "subtitle": "Response and resolution targets, in business minutes.",
+            "new": "New policy",
+            "edit": "Edit policy",
+            "import": "Import templates",
+            "importTitle": "Import SLA templates",
+            "importHint": "Pick the ready-made policies to add. Targets already follow your business day.",
+            "importConfirm": "Import selected",
+            "templateTargets": "First response {first} · Resolution {resolution}",
+            "makeDefault": "Make {name} the default policy",
+            "anyPriority": "Any priority",
+            "deleteMessage": "Delete the SLA policy \"{name}\"? Tickets already using it keep their deadlines.",
+            "fields": {
+                "name": "Name",
+                "criteria": "Criteria",
+                "priority": "Priority",
+                "firstResponse": "First response",
+                "resolution": "Resolution",
+                "firstResponseMinutes": "First response (minutes)",
+                "resolutionMinutes": "Resolution (minutes)",
+                "isDefault": "Default policy"
+            }
+        }
+    },
+    "timeline": {
+        "heading": "Timeline",
+        "label": "Ticket history",
+        "empty": "No activity yet.",
+        "system": "System",
+        "internal": "Internal",
+        "loadMore": "Load more",
+        "statusChange": "{author} changed the status from {from} to {to}",
+        "assigned": "{author} assigned the ticket to {assignee}",
+        "unassigned": "{author} removed the assignee",
+        "type": {
+            "public_reply": "Public reply",
+            "internal_note": "Internal note",
+            "status_change": "Status change",
+            "assignment": "Assignment",
+            "attachment": "{author} added an attachment",
+            "os_converted": "{author} converted the ticket into a service order",
+            "os_completed": "The service order was completed",
+            "os_cancelled": "The service order was cancelled",
+            "service_record": "{author} registered a service",
+            "sla_breach": "The SLA was breached"
+        }
+    },
+    "composer": {
+        "modeLabel": "Message type",
+        "mode": {
+            "public": "Public reply",
+            "internal": "Internal note"
+        },
+        "internalHint": "Only staff can see internal notes. The requester will not be notified.",
+        "contentLabel": {
+            "public": "Reply to the requester",
+            "internal": "Internal note"
+        },
+        "placeholder": {
+            "public": "Write your reply…",
+            "internal": "Write a note for the team…"
+        },
+        "send": {
+            "public": "Send reply",
+            "internal": "Add note"
+        },
+        "attach": "Attach files (max. {max})",
+        "removeFile": "Remove {name}",
+        "unavailable": "You cannot reply to this ticket."
+    },
+    "actions": {
+        "heading": "Actions",
+        "changeStatus": "Change status",
+        "selectStatus": "Select the new status",
+        "apply": "Apply",
+        "assignee": "Assignee",
+        "unassigned": "Unassigned",
+        "assignToMe": "Assign to me",
+        "unassign": "Remove assignee",
+        "convert": "Convert to service order",
+        "convertTitle": "Convert to service order",
+        "convertBody": "A service order will be created from ticket {protocol} with its customer, address and history.",
+        "convertConfirm": "Convert",
+        "converted": "Service order #{id} created from this ticket."
+    },
+    "tags": {
+        "heading": "Tags",
+        "empty": "No tags.",
+        "add": "Add tag",
+        "placeholder": "New tag",
+        "remove": "Remove tag {tag}"
+    },
+    "attachments": {
+        "heading": "Attachments",
+        "empty": "No attachments.",
+        "upload": "Upload file",
+        "remove": "Remove {name}"
+    },
+    "serviceRecords": {
+        "heading": "Service records",
+        "empty": "No service registered yet.",
+        "total": "Total: {time}",
+        "channelLabel": "Channel",
+        "selectChannel": "Select the channel",
+        "minutesLabel": "Minutes spent",
+        "summaryLabel": "What was done",
+        "save": "Register service",
+        "channel": {
+            "phone": "Phone",
+            "email": "E-mail",
+            "in_person": "In person",
+            "chat": "Chat"
+        }
+    },
+    "customers": {
+        "title": "Customers",
+        "subtitle": "Companies and people served by your team.",
+        "new": "New customer",
+        "edit": "Edit customer",
+        "deleteMessage": "Delete the customer \"{name}\"?",
+        "hints": {
+            "document": "Digits only: CPF (11) or CNPJ (14)."
+        },
+        "fields": {
+            "name": "Name",
+            "document": "Document",
+            "contact": "Contact",
+            "email": "E-mail",
+            "phone": "Phone",
+            "street": "Street",
+            "number": "Number",
+            "district": "District",
+            "city": "City",
+            "state": "State",
+            "zipcode": "ZIP code"
+        }
+    },
+    "departments": {
+        "title": "Departments",
+        "subtitle": "Queues that receive and organise tickets.",
+        "new": "New department",
+        "edit": "Edit department",
+        "deleteMessage": "Delete the department \"{name}\"?",
+        "hints": {
+            "slug": "Identifier used in URLs, e.g. technical-support."
+        },
+        "fields": {
+            "name": "Name",
+            "slug": "Identifier",
+            "email": "E-mail",
+            "isDefault": "Default department"
+        }
+    },
+    "users": {
+        "title": "Users",
+        "subtitle": "Staff and client accounts of this workspace.",
+        "new": "New user",
+        "edit": "Edit user",
+        "deleteMessage": "Delete the user \"{name}\"?",
+        "hints": {
+            "password": "At least 8 characters.",
+            "passwordEdit": "Leave empty to keep the current password."
+        },
+        "fields": {
+            "name": "Name",
+            "email": "E-mail",
+            "password": "Password",
+            "role": "Role",
+            "customer": "Customer",
+            "departments": "Departments"
+        }
+    },
+    "settings": {
+        "title": "Settings",
+        "subtitle": "Manage your workspace.",
+        "sections": {
+            "users": {
+                "title": "Users",
+                "description": "Create staff and client accounts."
+            },
+            "departments": {
+                "title": "Departments",
+                "description": "Organise the ticket queues."
+            },
+            "sla": {
+                "title": "SLA policies",
+                "description": "Targets, templates and the default policy."
+            },
+            "customers": {
+                "title": "Customers",
+                "description": "Companies and contacts."
+            }
         }
     }
 }

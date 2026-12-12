@@ -57,7 +57,10 @@
         "settings": "Configurações",
         "myServiceOrders": "Minhas ordens de serviço",
         "myTickets": "Meus chamados",
-        "faq": "Central de ajuda"
+        "faq": "Central de ajuda",
+        "departments": "Departamentos",
+        "sla": "Políticas de SLA",
+        "toggle": "Abrir ou fechar o menu"
     },
     "home": {
         "agent": {
@@ -71,6 +74,319 @@
         "client": {
             "title": "Meus chamados",
             "subtitle": "Acompanhe suas solicitações."
+        }
+    },
+    "common": {
+        "close": "Fechar",
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "delete": "Excluir",
+        "new": "Novo",
+        "search": "Buscar",
+        "loading": "Carregando…",
+        "empty": "Nada para mostrar por aqui ainda.",
+        "status": "Situação",
+        "actions": "Ações",
+        "active": "Ativo",
+        "inactive": "Inativo",
+        "default": "Padrão",
+        "select": "Selecione…",
+        "editItem": "Editar {name}",
+        "deleteItem": "Excluir {name}",
+        "deleteTitle": "Confirmar exclusão"
+    },
+    "pagination": {
+        "label": "Paginação",
+        "summary": "Mostrando {from}-{to} de {total}",
+        "previous": "Anterior",
+        "next": "Próxima",
+        "page": "Página {current} de {last}"
+    },
+    "errors": {
+        "unauthorized": "Sua sessão expirou. Entre novamente.",
+        "forbidden": "Você não tem permissão para fazer isto.",
+        "readOnly": "O espaço de trabalho está somente leitura. Renove a assinatura para fazer alterações.",
+        "notFound": "Não encontramos o que você procurava.",
+        "validation": "Há dados inválidos. Revise os campos destacados.",
+        "conflict": "Este item mudou nesse meio tempo. Os dados mais recentes foram recarregados; tente de novo.",
+        "network": "Não foi possível falar com o servidor. Verifique a conexão e tente de novo.",
+        "unknown": "Algo deu errado. Tente novamente."
+    },
+    "validation": {
+        "required": "Este campo é obrigatório.",
+        "email": "Informe um e-mail válido.",
+        "slug": "Use letras minúsculas, números e hifens simples.",
+        "document": "Informe 11 (CPF) ou 14 (CNPJ) dígitos.",
+        "state": "Use a sigla do estado com 2 letras.",
+        "passwordMin": "Use ao menos 8 caracteres.",
+        "customerForClient": "Selecione o cliente deste usuário.",
+        "slaMinutes": "Informe um número inteiro de minutos entre 1 e 525600.",
+        "slaOrder": "A meta de primeira resposta não pode exceder a meta de resolução.",
+        "contentRequired": "Escreva uma mensagem antes de enviar.",
+        "contentTooLong": "A mensagem é muito longa (máx. 10.000 caracteres).",
+        "channelRequired": "Selecione o canal do atendimento.",
+        "minutesRange": "Informe entre 1 e 1.440 minutos.",
+        "summaryRequired": "Descreva o que foi feito."
+    },
+    "ticket": {
+        "status": {
+            "open": "Aberto",
+            "in_progress": "Em andamento",
+            "waiting_client": "Aguardando cliente",
+            "waiting_part": "Aguardando peça",
+            "resolved": "Resolvido",
+            "closed": "Fechado"
+        },
+        "priority": {
+            "low": "Baixa",
+            "medium": "Média",
+            "high": "Alta",
+            "critical": "Crítica"
+        }
+    },
+    "tickets": {
+        "filters": {
+            "label": "Filtros de chamados",
+            "search": "Buscar",
+            "searchPlaceholder": "Protocolo, código ou título",
+            "status": "Situação",
+            "priority": "Prioridade",
+            "department": "Fila",
+            "assignee": "Responsável",
+            "all": "Todos",
+            "mine": "Atribuídos a mim",
+            "unassigned": "Sem responsável",
+            "tags": "Tags",
+            "tagsPlaceholder": "Digite uma tag e tecle Enter",
+            "removeTag": "Remover tag {tag}",
+            "clear": "Limpar filtros"
+        },
+        "list": {
+            "heading": "Chamados",
+            "subtitle": "Trabalhe a fila da sua equipe.",
+            "caption": "Chamados da fila",
+            "protocol": "Protocolo",
+            "title": "Chamado",
+            "status": "Situação",
+            "priority": "Prioridade",
+            "assignee": "Responsável",
+            "sla": "SLA",
+            "created": "Aberto em",
+            "unassigned": "Sem responsável",
+            "empty": "Ainda não há chamados.",
+            "emptyFiltered": "Nenhum chamado corresponde a estes filtros."
+        },
+        "detail": {
+            "back": "Voltar aos chamados",
+            "customer": "Cliente",
+            "requester": "Solicitante",
+            "department": "Fila",
+            "created": "Aberto em"
+        }
+    },
+    "sla": {
+        "state": {
+            "none": "Sem SLA",
+            "ok": "No prazo",
+            "warning": "Em risco",
+            "breached": "Estourado",
+            "paused": "Pausado"
+        },
+        "remaining": "faltam {time}",
+        "overdueBy": "atrasado {time}",
+        "admin": {
+            "title": "Políticas de SLA",
+            "subtitle": "Metas de resposta e resolução, em minutos úteis.",
+            "new": "Nova política",
+            "edit": "Editar política",
+            "import": "Importar modelos",
+            "importTitle": "Importar modelos de SLA",
+            "importHint": "Escolha as políticas prontas a adicionar. As metas já seguem o seu dia útil.",
+            "importConfirm": "Importar selecionados",
+            "templateTargets": "Primeira resposta {first} · Resolução {resolution}",
+            "makeDefault": "Tornar {name} a política padrão",
+            "anyPriority": "Qualquer prioridade",
+            "deleteMessage": "Excluir a política de SLA \"{name}\"? Chamados que já a usam mantêm seus prazos.",
+            "fields": {
+                "name": "Nome",
+                "criteria": "Critério",
+                "priority": "Prioridade",
+                "firstResponse": "Primeira resposta",
+                "resolution": "Resolução",
+                "firstResponseMinutes": "Primeira resposta (minutos)",
+                "resolutionMinutes": "Resolução (minutos)",
+                "isDefault": "Política padrão"
+            }
+        }
+    },
+    "timeline": {
+        "heading": "Linha do tempo",
+        "label": "Histórico do chamado",
+        "empty": "Nenhuma atividade ainda.",
+        "system": "Sistema",
+        "internal": "Interna",
+        "loadMore": "Carregar mais",
+        "statusChange": "{author} alterou a situação de {from} para {to}",
+        "assigned": "{author} atribuiu o chamado a {assignee}",
+        "unassigned": "{author} removeu o responsável",
+        "type": {
+            "public_reply": "Resposta pública",
+            "internal_note": "Nota interna",
+            "status_change": "Mudança de situação",
+            "assignment": "Atribuição",
+            "attachment": "{author} adicionou um anexo",
+            "os_converted": "{author} converteu o chamado em ordem de serviço",
+            "os_completed": "A ordem de serviço foi concluída",
+            "os_cancelled": "A ordem de serviço foi cancelada",
+            "service_record": "{author} registrou um atendimento",
+            "sla_breach": "O SLA foi estourado"
+        }
+    },
+    "composer": {
+        "modeLabel": "Tipo de mensagem",
+        "mode": {
+            "public": "Resposta pública",
+            "internal": "Nota interna"
+        },
+        "internalHint": "Somente a equipe vê notas internas. O solicitante não será notificado.",
+        "contentLabel": {
+            "public": "Resposta ao solicitante",
+            "internal": "Nota interna"
+        },
+        "placeholder": {
+            "public": "Escreva sua resposta…",
+            "internal": "Escreva uma nota para a equipe…"
+        },
+        "send": {
+            "public": "Enviar resposta",
+            "internal": "Adicionar nota"
+        },
+        "attach": "Anexar arquivos (máx. {max})",
+        "removeFile": "Remover {name}",
+        "unavailable": "Você não pode responder a este chamado."
+    },
+    "actions": {
+        "heading": "Ações",
+        "changeStatus": "Alterar situação",
+        "selectStatus": "Selecione a nova situação",
+        "apply": "Aplicar",
+        "assignee": "Responsável",
+        "unassigned": "Sem responsável",
+        "assignToMe": "Atribuir a mim",
+        "unassign": "Remover responsável",
+        "convert": "Converter em OS",
+        "convertTitle": "Converter em ordem de serviço",
+        "convertBody": "Uma ordem de serviço será criada a partir do chamado {protocol}, com cliente, endereço e histórico.",
+        "convertConfirm": "Converter",
+        "converted": "Ordem de serviço #{id} criada a partir deste chamado."
+    },
+    "tags": {
+        "heading": "Tags",
+        "empty": "Sem tags.",
+        "add": "Adicionar tag",
+        "placeholder": "Nova tag",
+        "remove": "Remover tag {tag}"
+    },
+    "attachments": {
+        "heading": "Anexos",
+        "empty": "Sem anexos.",
+        "upload": "Enviar arquivo",
+        "remove": "Remover {name}"
+    },
+    "serviceRecords": {
+        "heading": "Registros de atendimento",
+        "empty": "Nenhum atendimento registrado.",
+        "total": "Total: {time}",
+        "channelLabel": "Canal",
+        "selectChannel": "Selecione o canal",
+        "minutesLabel": "Minutos gastos",
+        "summaryLabel": "O que foi feito",
+        "save": "Registrar atendimento",
+        "channel": {
+            "phone": "Telefone",
+            "email": "E-mail",
+            "in_person": "Presencial",
+            "chat": "Chat"
+        }
+    },
+    "customers": {
+        "title": "Clientes",
+        "subtitle": "Empresas e pessoas atendidas pela sua equipe.",
+        "new": "Novo cliente",
+        "edit": "Editar cliente",
+        "deleteMessage": "Excluir o cliente \"{name}\"?",
+        "hints": {
+            "document": "Somente dígitos: CPF (11) ou CNPJ (14)."
+        },
+        "fields": {
+            "name": "Nome",
+            "document": "Documento",
+            "contact": "Contato",
+            "email": "E-mail",
+            "phone": "Telefone",
+            "street": "Rua",
+            "number": "Número",
+            "district": "Bairro",
+            "city": "Cidade",
+            "state": "UF",
+            "zipcode": "CEP"
+        }
+    },
+    "departments": {
+        "title": "Departamentos",
+        "subtitle": "Filas que recebem e organizam os chamados.",
+        "new": "Novo departamento",
+        "edit": "Editar departamento",
+        "deleteMessage": "Excluir o departamento \"{name}\"?",
+        "hints": {
+            "slug": "Identificador usado em URLs, ex.: suporte-tecnico."
+        },
+        "fields": {
+            "name": "Nome",
+            "slug": "Identificador",
+            "email": "E-mail",
+            "isDefault": "Departamento padrão"
+        }
+    },
+    "users": {
+        "title": "Usuários",
+        "subtitle": "Contas da equipe e de clientes deste espaço de trabalho.",
+        "new": "Novo usuário",
+        "edit": "Editar usuário",
+        "deleteMessage": "Excluir o usuário \"{name}\"?",
+        "hints": {
+            "password": "Ao menos 8 caracteres.",
+            "passwordEdit": "Deixe em branco para manter a senha atual."
+        },
+        "fields": {
+            "name": "Nome",
+            "email": "E-mail",
+            "password": "Senha",
+            "role": "Perfil",
+            "customer": "Cliente",
+            "departments": "Departamentos"
+        }
+    },
+    "settings": {
+        "title": "Configurações",
+        "subtitle": "Gerencie o seu espaço de trabalho.",
+        "sections": {
+            "users": {
+                "title": "Usuários",
+                "description": "Crie contas da equipe e de clientes."
+            },
+            "departments": {
+                "title": "Departamentos",
+                "description": "Organize as filas de chamados."
+            },
+            "sla": {
+                "title": "Políticas de SLA",
+                "description": "Metas, modelos e a política padrão."
+            },
+            "customers": {
+                "title": "Clientes",
+                "description": "Empresas e contatos."
+            }
         }
     }
 }
