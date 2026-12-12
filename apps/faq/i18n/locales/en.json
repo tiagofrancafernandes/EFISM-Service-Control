@@ -1,0 +1,81 @@
+{
+    "app": {
+        "title": "Help center",
+        "tagline": "Answers, guides and how-tos"
+    },
+    "a11y": {
+        "skipToContent": "Skip to content",
+        "mainNav": "Main navigation",
+        "breadcrumb": "Breadcrumb",
+        "categories": "Categories",
+        "searchResults": "Search results"
+    },
+    "seo": {
+        "title": "Help center {'|'} Answers and guides",
+        "description": "Search the help center for answers, step-by-step guides and troubleshooting tips. Can't find what you need? Open a ticket.",
+        "categoryTitle": "{category} {'|'} Help center",
+        "categoryDescription": "Articles in the {category} category.",
+        "articleFallbackDescription": "Read this article in the help center.",
+        "notFoundTitle": "Article not found {'|'} Help center"
+    },
+    "nav": {
+        "home": "Help center",
+        "openTicket": "Open a ticket",
+        "portal": "Customer portal"
+    },
+    "home": {
+        "title": "How can we help?",
+        "subtitle": "Search the articles or browse by category.",
+        "browseCategories": "Browse by category",
+        "latest": "Latest articles",
+        "allArticles": "All articles"
+    },
+    "search": {
+        "label": "Search articles",
+        "placeholder": "Search by title, content or tag",
+        "clear": "Clear search",
+        "results": "Results for \"{query}\"",
+        "count": "{count} article found | {count} articles found",
+        "noResultsTitle": "No articles match \"{query}\"",
+        "noResultsHint": "Check the spelling, try fewer words or browse the categories."
+    },
+    "category": {
+        "all": "All",
+        "articles": "{count} article | {count} articles",
+        "title": "Category: {name}",
+        "unknown": "Category",
+        "back": "All categories",
+        "empty": "No articles in this category yet",
+        "emptyHint": "Check back soon or search the whole help center."
+    },
+    "article": {
+        "updatedAt": "Updated on {date}",
+        "views": "{count} view | {count} views",
+        "backToList": "Back to the help center",
+        "notFoundTitle": "Article not found",
+        "notFoundHint": "It may have been removed or is not available. Search for another article.",
+        "uncategorized": "General",
+        "tags": "Tags"
+    },
+    "cta": {
+        "title": "Still need help?",
+        "description": "Open a ticket and our team will get back to you.",
+        "button": "Open a ticket"
+    },
+    "state": {
+        "loading": "Loading...",
+        "retry": "Try again",
+        "emptyTitle": "Nothing here yet",
+        "emptyHint": "No articles have been published.",
+        "errorTitle": "We could not load the help center",
+        "errorHint": "Check your connection and try again.",
+        "tenantNotFoundTitle": "Help center not found",
+        "tenantNotFoundHint": "This address is not linked to any company. Check the link you used.",
+        "validationHint": "The search is not valid. Change the terms and try again.",
+        "serverHint": "The service is unavailable right now. Try again in a few minutes.",
+        "networkHint": "We could not reach the server. Check your connection."
+    },
+    "footer": {
+        "rights": "All rights reserved."
+    }
+}

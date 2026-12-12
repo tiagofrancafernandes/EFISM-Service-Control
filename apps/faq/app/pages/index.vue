@@ -1,179 +1,132 @@
 <script setup lang="ts">
-import 'iconify-icon';
+import { onMounted } from 'vue';
+import { useI18n } from 'vue-i18n';
+import ArticleRow from '../components/ArticleRow.vue';
+import CategoryList from '../components/CategoryList.vue';
+import ErrorState from '../components/ErrorState.vue';
+import SearchBox from '../components/SearchBox.vue';
+import StateBlock from '../components/StateBlock.vue';
+import TicketCta from '../components/TicketCta.vue';
+import { useFaqApi } from '../composables/useFaqApi';
+import { useFaqSearch } from '../composables/useFaqSearch';
+import { useFaqSeo } from '../composables/useFaqSeo';
+import { useRemote } from '../composables/useRemote';
 
-interface KbGroup {
-    id: number;
-    name: string;
-    slug: string;
-    description: string | null;
-    icon: string | null;
-    articles_count?: number;
-}
+const { t } = useI18n();
+const api = useFaqApi();
 
-interface KbTag {
-    name: Record<string, string> | string;
-}
-
-interface KbArticle {
-    id: number;
-    title: string;
-    slug: string;
-    summary: string | null;
-    content: string;
-    group?: KbGroup | null;
-    tags?: KbTag[];
-}
-
-const config = useRuntimeConfig();
-const searchQuery = ref('');
-const selectedGroupId = ref<number | null>(null);
-const selectedTag = ref('');
-const tenantId = ref('');
-
-const { data: groupsData } = await useFetch<{ data: KbGroup[] }>(
-    () => `${config.public.apiBase}/knowledge-base/groups`,
-    {
-        headers: computed(() => (tenantId.value ? { 'X-Tenant-ID': tenantId.value } : {})),
-        watch: [tenantId],
-    }
-);
-
-const {
-    data: articlesData,
-    pending,
-    refresh,
-} = await useFetch<{ data: KbArticle[] }>(() => `${config.public.apiBase}/knowledge-base/articles`, {
-    query: computed(() => ({
-        q: searchQuery.value || undefined,
-        group_id: selectedGroupId.value || undefined,
-        tag: selectedTag.value || undefined,
-        only_published: true,
-    })),
-    headers: computed(() => (tenantId.value ? { 'X-Tenant-ID': tenantId.value } : {})),
-    watch: [searchQuery, selectedGroupId, selectedTag, tenantId],
+useFaqSeo({
+    title: () => t('seo.title'),
+    description: () => t('seo.description'),
 });
 
-const getTagLabel = (tag: KbTag): string => {
-    if (typeof tag.name === 'string') {
-        return tag.name;
-    }
-    return tag.name.pt || tag.name.en || Object.values(tag.name)[0] || '';
-};
+const search = useFaqSearch(api);
+const categories = useRemote(() => api.listCategories());
+const latest = useRemote(() => api.listArticles({ perPage: 6 }));
+
+onMounted(() => {
+    void categories.load();
+    void latest.load();
+});
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-50 text-slate-900">
-        <header class="border-b border-slate-200 bg-white">
-            <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-                <div class="flex items-center gap-2.5">
-                    <iconify-icon icon="tabler:book-2" class="h-7 w-7 text-indigo-600"></iconify-icon>
-                    <div>
-                        <h1 class="text-lg font-semibold tracking-tight">EFISM Base de Conhecimento</h1>
-                        <p class="text-xs text-slate-500">Central de ajuda, tutoriais e documentação</p>
-                    </div>
+    <div>
+        <section class="bg-ink-grid text-white" data-test="hero">
+            <div class="mx-auto max-w-5xl px-5 pt-12 pb-14 sm:pt-16 sm:pb-20">
+                <h1 class="max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">{{ $t('home.title') }}</h1>
+                <p class="mt-3 max-w-xl text-base text-slate-200">{{ $t('home.subtitle') }}</p>
+                <div class="mt-8 max-w-2xl">
+                    <SearchBox v-model="search.query.value" />
                 </div>
-                <input
-                    v-model="tenantId"
-                    type="text"
-                    placeholder="Tenant ID (opcional)"
-                    class="w-44 rounded-lg border border-slate-200 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none"
-                />
             </div>
-        </header>
+        </section>
 
-        <main class="mx-auto max-w-5xl px-4 py-8">
-            <div class="mb-8 rounded-2xl bg-indigo-600 p-6 text-white shadow-sm">
-                <h2 class="mb-2 text-xl font-semibold">Como podemos ajudar?</h2>
-                <div class="relative">
-                    <iconify-icon
-                        icon="tabler:search"
-                        class="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
-                    ></iconify-icon>
-                    <input
-                        v-model="searchQuery"
-                        type="search"
-                        placeholder="Pesquise por título, conteúdo, grupo ou tag..."
-                        class="w-full rounded-xl bg-white py-3 pl-11 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+        <div class="mx-auto max-w-5xl px-5 py-10 sm:py-12">
+            <section v-if="search.isSearching.value" :aria-label="$t('a11y.searchResults')" data-test="search-results">
+                <h2 class="text-xl font-semibold">
+                    {{ $t('search.results', { query: search.debouncedQuery.value }) }}
+                </h2>
+
+                <div class="mt-5" aria-live="polite">
+                    <StateBlock v-if="search.status.value === 'loading'" variant="loading" />
+
+                    <ErrorState
+                        v-else-if="search.status.value === 'error' && search.error.value"
+                        :error="search.error.value"
+                        @retry="search.retry"
                     />
+
+                    <StateBlock
+                        v-else-if="search.status.value === 'success' && search.results.value.length === 0"
+                        variant="empty"
+                        :title="$t('search.noResultsTitle', { query: search.debouncedQuery.value })"
+                        :hint="$t('search.noResultsHint')"
+                    />
+
+                    <template v-else-if="search.status.value === 'success'">
+                        <p class="mb-3 text-sm text-slate-700" data-test="search-count">
+                            {{ $t('search.count', { count: search.total.value }, search.total.value) }}
+                        </p>
+                        <ul class="space-y-3">
+                            <ArticleRow v-for="article in search.results.value" :key="article.id" :article="article" />
+                        </ul>
+                    </template>
                 </div>
+            </section>
+
+            <div v-else class="grid gap-10 lg:grid-cols-[18rem_1fr]">
+                <section aria-labelledby="categories-title" data-test="categories-section">
+                    <h2 id="categories-title" class="mb-4 text-lg font-semibold">{{ $t('home.browseCategories') }}</h2>
+
+                    <StateBlock v-if="categories.status.value === 'loading'" variant="loading" />
+
+                    <ErrorState
+                        v-else-if="categories.status.value === 'error' && categories.error.value"
+                        :error="categories.error.value"
+                        @retry="categories.load"
+                    />
+
+                    <StateBlock
+                        v-else-if="categories.status.value === 'success' && !categories.data.value?.length"
+                        variant="empty"
+                        :title="$t('state.emptyTitle')"
+                        :hint="$t('state.emptyHint')"
+                    />
+
+                    <CategoryList
+                        v-else-if="categories.status.value === 'success' && categories.data.value"
+                        :categories="categories.data.value"
+                    />
+                </section>
+
+                <section aria-labelledby="latest-title" data-test="latest-section">
+                    <h2 id="latest-title" class="mb-4 text-lg font-semibold">{{ $t('home.latest') }}</h2>
+
+                    <StateBlock v-if="latest.status.value === 'loading'" variant="loading" />
+
+                    <ErrorState
+                        v-else-if="latest.status.value === 'error' && latest.error.value"
+                        :error="latest.error.value"
+                        @retry="latest.load"
+                    />
+
+                    <StateBlock
+                        v-else-if="latest.status.value === 'success' && !latest.data.value?.data.length"
+                        variant="empty"
+                        :title="$t('state.emptyTitle')"
+                        :hint="$t('state.emptyHint')"
+                    />
+
+                    <ul v-else-if="latest.status.value === 'success' && latest.data.value" class="space-y-3">
+                        <ArticleRow v-for="article in latest.data.value.data" :key="article.id" :article="article" />
+                    </ul>
+                </section>
             </div>
 
-            <div v-if="groupsData?.data?.length" class="mb-8 flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    class="rounded-full px-3.5 py-1.5 text-sm font-medium transition"
-                    :class="
-                        selectedGroupId === null
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'
-                    "
-                    @click="selectedGroupId = null"
-                >
-                    Todos os grupos
-                </button>
-                <button
-                    v-for="group in groupsData.data"
-                    :key="group.id"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition"
-                    :class="
-                        selectedGroupId === group.id
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'
-                    "
-                    @click="selectedGroupId = group.id"
-                >
-                    <iconify-icon :icon="group.icon || 'tabler:folder'" class="h-4 w-4"></iconify-icon>
-                    {{ group.name }}
-                </button>
+            <div class="mt-12">
+                <TicketCta />
             </div>
-
-            <div v-if="pending" class="py-12 text-center text-sm text-slate-500">Carregando artigos...</div>
-
-            <div
-                v-else-if="!articlesData?.data?.length"
-                class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center"
-            >
-                <iconify-icon icon="tabler:file-search" class="mx-auto mb-2 h-10 w-10 text-slate-400"></iconify-icon>
-                <p class="text-sm font-medium text-slate-700">Nenhum artigo encontrado</p>
-                <p class="mt-1 text-xs text-slate-500">Tente buscar por outro termo ou limpar os filtros.</p>
-            </div>
-
-            <div v-else class="grid gap-4 md:grid-cols-2">
-                <article
-                    v-for="article in articlesData.data"
-                    :key="article.id"
-                    class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-sm"
-                >
-                    <div class="mb-2 flex items-center justify-between gap-2">
-                        <span
-                            v-if="article.group"
-                            class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600"
-                        >
-                            <iconify-icon
-                                :icon="article.group.icon || 'tabler:folder'"
-                                class="h-3.5 w-3.5"
-                            ></iconify-icon>
-                            {{ article.group.name }}
-                        </span>
-                    </div>
-                    <h3 class="text-base font-semibold text-slate-900">{{ article.title }}</h3>
-                    <p v-if="article.summary" class="mt-1.5 line-clamp-2 text-sm text-slate-600">
-                        {{ article.summary }}
-                    </p>
-                    <div v-if="article.tags?.length" class="mt-3 flex flex-wrap gap-1.5">
-                        <button
-                            v-for="(tag, idx) in article.tags"
-                            :key="idx"
-                            type="button"
-                            class="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600 hover:bg-indigo-50 hover:text-indigo-700"
-                            @click="selectedTag = getTagLabel(tag)"
-                        >
-                            #{{ getTagLabel(tag) }}
-                        </button>
-                    </div>
-                </article>
-            </div>
-        </main>
+        </div>
     </div>
 </template>

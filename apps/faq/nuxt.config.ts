@@ -3,7 +3,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
-    modules: ['nuxt-auth-sanctum', '@nuxt/icon'],
+    modules: ['@nuxtjs/i18n', 'nuxt-auth-sanctum', '@nuxt/icon'],
+    ssr: false,
     devServer: {
         port: 1805,
     },
@@ -25,6 +26,13 @@ export default defineNuxtConfig({
     css: ['~/assets/css/main.css'],
     vite: {
         plugins: [tailwindcss()],
+        vue: {
+            template: {
+                compilerOptions: {
+                    isCustomElement: (tag: string) => tag === 'iconify-icon',
+                },
+            },
+        },
         server: {
             allowedHosts: true,
         },
@@ -32,6 +40,29 @@ export default defineNuxtConfig({
     runtimeConfig: {
         public: {
             apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:1800/api',
+            // Optional: when empty the tenant is resolved by the API from the request host (registered domain).
+            tenantId: process.env.NUXT_PUBLIC_TENANT_ID || '',
+            // Customer portal (apps/web) used by the "open a ticket" links.
+            webUrl: process.env.NUXT_PUBLIC_WEB_URL || '',
         },
+    },
+    i18n: {
+        strategy: 'no_prefix',
+        defaultLocale: 'pt-BR',
+        detectBrowserLanguage: false,
+        lazy: true,
+        langDir: 'locales',
+        locales: [
+            {
+                code: 'pt-BR',
+                name: 'Português (BR)',
+                file: 'pt-BR.json',
+            },
+            {
+                code: 'en',
+                name: 'English (US)',
+                file: 'en.json',
+            },
+        ],
     },
 });

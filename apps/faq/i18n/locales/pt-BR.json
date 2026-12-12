@@ -1,0 +1,81 @@
+{
+    "app": {
+        "title": "Central de ajuda",
+        "tagline": "Respostas, guias e tutoriais"
+    },
+    "a11y": {
+        "skipToContent": "Ir para o conteúdo",
+        "mainNav": "Navegação principal",
+        "breadcrumb": "Trilha de navegação",
+        "categories": "Categorias",
+        "searchResults": "Resultados da busca"
+    },
+    "seo": {
+        "title": "Central de ajuda {'|'} Respostas e guias",
+        "description": "Pesquise na central de ajuda por respostas, guias passo a passo e dicas de solução de problemas. Não achou? Abra um chamado.",
+        "categoryTitle": "{category} {'|'} Central de ajuda",
+        "categoryDescription": "Artigos da categoria {category}.",
+        "articleFallbackDescription": "Leia este artigo na central de ajuda.",
+        "notFoundTitle": "Artigo não encontrado {'|'} Central de ajuda"
+    },
+    "nav": {
+        "home": "Central de ajuda",
+        "openTicket": "Abrir chamado",
+        "portal": "Portal do cliente"
+    },
+    "home": {
+        "title": "Como podemos ajudar?",
+        "subtitle": "Pesquise nos artigos ou navegue por categoria.",
+        "browseCategories": "Navegue por categoria",
+        "latest": "Artigos recentes",
+        "allArticles": "Todos os artigos"
+    },
+    "search": {
+        "label": "Pesquisar artigos",
+        "placeholder": "Busque por título, conteúdo ou tag",
+        "clear": "Limpar busca",
+        "results": "Resultados para \"{query}\"",
+        "count": "{count} artigo encontrado | {count} artigos encontrados",
+        "noResultsTitle": "Nenhum artigo corresponde a \"{query}\"",
+        "noResultsHint": "Confira a grafia, use menos palavras ou navegue pelas categorias."
+    },
+    "category": {
+        "all": "Todos",
+        "articles": "{count} artigo | {count} artigos",
+        "title": "Categoria: {name}",
+        "unknown": "Categoria",
+        "back": "Todas as categorias",
+        "empty": "Ainda não há artigos nesta categoria",
+        "emptyHint": "Volte em breve ou pesquise em toda a central de ajuda."
+    },
+    "article": {
+        "updatedAt": "Atualizado em {date}",
+        "views": "{count} visualização | {count} visualizações",
+        "backToList": "Voltar para a central de ajuda",
+        "notFoundTitle": "Artigo não encontrado",
+        "notFoundHint": "Ele pode ter sido removido ou não estar disponível. Pesquise outro artigo.",
+        "uncategorized": "Geral",
+        "tags": "Tags"
+    },
+    "cta": {
+        "title": "Ainda precisa de ajuda?",
+        "description": "Abra um chamado e nossa equipe retorna para você.",
+        "button": "Abrir chamado"
+    },
+    "state": {
+        "loading": "Carregando...",
+        "retry": "Tentar novamente",
+        "emptyTitle": "Nada por aqui ainda",
+        "emptyHint": "Nenhum artigo foi publicado.",
+        "errorTitle": "Não foi possível carregar a central de ajuda",
+        "errorHint": "Verifique sua conexão e tente novamente.",
+        "tenantNotFoundTitle": "Central de ajuda não encontrada",
+        "tenantNotFoundHint": "Este endereço não está vinculado a nenhuma empresa. Confira o link usado.",
+        "validationHint": "A busca não é válida. Altere os termos e tente novamente.",
+        "serverHint": "O serviço está indisponível no momento. Tente novamente em alguns minutos.",
+        "networkHint": "Não foi possível acessar o servidor. Verifique sua conexão."
+    },
+    "footer": {
+        "rights": "Todos os direitos reservados."
+    }
+}
