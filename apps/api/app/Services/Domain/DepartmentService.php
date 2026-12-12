@@ -6,10 +6,10 @@ namespace App\Services\Domain;
 
 use App\Enums\UserRole;
 use App\Models\Department;
+use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 if (!class_exists(DepartmentService::class)) {
@@ -240,20 +240,9 @@ if (!class_exists(DepartmentService::class)) {
             $query->update(['is_default' => false]);
         }
 
-        /**
-         * The tickets table is created by a later task (004-01); until then nothing can be linked.
-         */
         public static function hasLinkedTickets(Department $department): bool
         {
-            if (!Schema::hasTable('tickets')) {
-                return false;
-            }
-
-            if (!Schema::hasColumn('tickets', 'department_id')) {
-                return false;
-            }
-
-            return DB::table('tickets')->where('department_id', $department->getKey())->exists();
+            return Ticket::query()->where('department_id', $department->getKey())->exists();
         }
     }
 }

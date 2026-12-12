@@ -6,6 +6,7 @@ namespace Tests\Unit;
 
 use App\Enums\UserRole;
 use App\Models\Tenant;
+use App\Models\Ticket;
 use App\Models\User;
 use App\Policies\CategoryPolicy;
 use App\Policies\CustomerPolicy;
@@ -43,6 +44,14 @@ class TenantRbacPolicyTest extends TestCase
         });
 
         tenancy()->initialize($this->tenant);
+    }
+
+    /**
+     * @param array<string, mixed> $attributes
+     */
+    private function ticket(array $attributes = []): Ticket
+    {
+        return (new Ticket())->forceFill($attributes);
     }
 
     private function model(array $attributes = []): Model
@@ -108,7 +117,8 @@ class TenantRbacPolicyTest extends TestCase
             'tag' => new TagPolicy(),
         };
 
-        $arguments = in_array($method, ['viewAny', 'create'], true) ? [] : [$this->model()];
+        $subject = $resource === 'ticket' ? $this->ticket() : $this->model();
+        $arguments = in_array($method, ['viewAny', 'create'], true) ? [] : [$subject];
 
         $this->assertSame($allowed, $policy->{$method}($this->users[$role], ...$arguments));
     }
@@ -118,9 +128,9 @@ class TenantRbacPolicyTest extends TestCase
         $policy = new TicketPolicy();
         $client = $this->users['client'];
 
-        $this->assertTrue($policy->view($client, $this->model(['requester_id' => $client->id])));
-        $this->assertFalse($policy->view($client, $this->model(['requester_id' => $client->id + 100])));
-        $this->assertFalse($policy->view($client, $this->model(['requester_id' => null])));
+        $this->assertTrue($policy->view($client, $this->ticket(['requester_id' => $client->id])));
+        $this->assertFalse($policy->view($client, $this->ticket(['requester_id' => $client->id + 100])));
+        $this->assertFalse($policy->view($client, $this->ticket(['requester_id' => null])));
         $this->assertTrue($policy->viewAny($client));
     }
 
@@ -129,16 +139,16 @@ class TenantRbacPolicyTest extends TestCase
         $policy = new TicketPolicy();
         $client = $this->users['client'];
 
-        $this->assertTrue($policy->replyPublic($client, $this->model(['requester_id' => $client->id])));
-        $this->assertFalse($policy->replyPublic($client, $this->model(['requester_id' => $client->id + 100])));
-        $this->assertTrue($policy->replyPublic($this->users['agent'], $this->model(['requester_id' => 999])));
-        $this->assertFalse($policy->replyPublic($this->users['technician'], $this->model(['requester_id' => 999])));
+        $this->assertTrue($policy->replyPublic($client, $this->ticket(['requester_id' => $client->id])));
+        $this->assertFalse($policy->replyPublic($client, $this->ticket(['requester_id' => $client->id + 100])));
+        $this->assertTrue($policy->replyPublic($this->users['agent'], $this->ticket(['requester_id' => 999])));
+        $this->assertFalse($policy->replyPublic($this->users['technician'], $this->ticket(['requester_id' => 999])));
     }
 
     public function testAgentAndAdminSeeAnyTicket(): void
     {
         $policy = new TicketPolicy();
-        $ticket = $this->model(['requester_id' => 999]);
+        $ticket = $this->ticket(['requester_id' => 999]);
 
         $this->assertTrue($policy->view($this->users['admin'], $ticket));
         $this->assertTrue($policy->view($this->users['agent'], $ticket));

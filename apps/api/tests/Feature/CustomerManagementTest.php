@@ -8,8 +8,7 @@ use App\Enums\TenantStatus;
 use App\Enums\UserRole;
 use App\Models\Customer;
 use App\Models\Tenant;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use App\Models\Ticket;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\InteractsWithTenantSchemas;
 use Tests\Concerns\MakesTenantApiRequests;
@@ -220,12 +219,7 @@ class CustomerManagementTest extends TestCase
         $customerId = $this->tenant->run(static fn (): int => Customer::factory()->create()->id);
 
         $this->tenant->run(static function () use ($customerId): void {
-            Schema::create('tickets', static function ($table): void {
-                $table->id();
-                $table->unsignedBigInteger('customer_id')->nullable();
-            });
-
-            DB::table('tickets')->insert(['customer_id' => $customerId]);
+            Ticket::factory()->create(['customer_id' => $customerId]);
         });
 
         $this->api('DELETE', 'customers/' . $customerId, $token)
@@ -233,7 +227,7 @@ class CustomerManagementTest extends TestCase
             ->assertJsonValidationErrors(['customer']);
 
         $this->tenant->run(static function () use ($customerId): void {
-            DB::table('tickets')->delete();
+            Ticket::query()->delete();
         });
 
         $this->api('DELETE', 'customers/' . $customerId, $token)->assertOk();

@@ -8,11 +8,13 @@ use App\Models\Attachment;
 use App\Models\Category;
 use App\Models\Customer;
 use App\Models\Department;
+use App\Models\Ticket;
 use App\Policies\AttachmentPolicy;
 use App\Policies\CategoryPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\TagPolicy;
+use App\Policies\TicketPolicy;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -38,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Category::class, CategoryPolicy::class);
         Gate::policy(Tag::class, TagPolicy::class);
         Gate::policy(Attachment::class, AttachmentPolicy::class);
+        Gate::policy(Ticket::class, TicketPolicy::class);
 
         // Public aliases of the models that can receive attachments (stored in attachments.attachable_type).
         Relation::morphMap((array) config('attachments.attachables', []));

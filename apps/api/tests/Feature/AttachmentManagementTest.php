@@ -176,7 +176,7 @@ class AttachmentManagementTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['file']);
 
-        $this->api('POST', 'attachments', $token, $this->uploadPayload($customer, ['attachable_type' => 'ticket']))
+        $this->api('POST', 'attachments', $token, $this->uploadPayload($customer, ['attachable_type' => 'unknown_model']))
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['attachable_type']);
 

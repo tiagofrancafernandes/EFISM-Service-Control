@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Customer;
+use App\Models\Ticket;
 
 return [
     /*
@@ -40,9 +41,10 @@ return [
 
     /*
     | Models that can receive attachments, keyed by the alias exposed by the API (also used as morph alias).
-    | Later tasks register tickets, ticket messages and service orders here.
+    | Later tasks register ticket messages and service orders here.
     */
     'attachables' => [
         'customer' => Customer::class,
+        'ticket' => Ticket::class,
     ],
 ];

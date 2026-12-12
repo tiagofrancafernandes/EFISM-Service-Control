@@ -7,10 +7,10 @@ namespace Tests\Unit;
 use App\Enums\UserRole;
 use App\Models\Department;
 use App\Models\Tenant;
+use App\Models\Ticket;
 use App\Models\User;
 use App\Policies\DepartmentPolicy;
 use App\Policies\TicketPolicy;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Tests\Concerns\InteractsWithTenantSchemas;
 use Tests\TestCase;
@@ -51,11 +51,9 @@ class DepartmentScopingPolicyTest extends TestCase
         tenancy()->initialize($this->tenant);
     }
 
-    private function ticket(?int $departmentId): Model
+    private function ticket(?int $departmentId): Ticket
     {
-        return (new class() extends Model {
-            protected $guarded = [];
-        })->forceFill(['department_id' => $departmentId]);
+        return (new Ticket())->forceFill(['department_id' => $departmentId]);
     }
 
     public function testPoliciesAreRegisteredForModels(): void

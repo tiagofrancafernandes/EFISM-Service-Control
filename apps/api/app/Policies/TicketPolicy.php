@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Enums\TenantPermission;
+use App\Models\Ticket;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
 
 /**
  * Admins see every ticket of the tenant; agents only the tickets of their departments (tickets without a
@@ -20,7 +20,7 @@ class TicketPolicy extends TenantPolicy
             || $this->allows($user, TenantPermission::TICKETS_VIEW_OWN);
     }
 
-    public function view(User $user, Model $ticket): bool
+    public function view(User $user, Ticket $ticket): bool
     {
         if ($this->allows($user, TenantPermission::TICKETS_VIEW_ANY)) {
             return $this->inDepartmentScope($user, $ticket);
@@ -35,7 +35,7 @@ class TicketPolicy extends TenantPolicy
         return $this->allows($user, TenantPermission::TICKETS_CREATE);
     }
 
-    public function update(User $user, Model $ticket): bool
+    public function update(User $user, Ticket $ticket): bool
     {
         if (!$this->allows($user, TenantPermission::TICKETS_UPDATE)) {
             return false;
@@ -44,7 +44,7 @@ class TicketPolicy extends TenantPolicy
         return $this->inDepartmentScope($user, $ticket);
     }
 
-    public function assign(User $user, Model $ticket): bool
+    public function assign(User $user, Ticket $ticket): bool
     {
         if (!$this->allows($user, TenantPermission::TICKETS_ASSIGN)) {
             return false;
@@ -53,7 +53,7 @@ class TicketPolicy extends TenantPolicy
         return $this->inDepartmentScope($user, $ticket);
     }
 
-    public function replyPublic(User $user, Model $ticket): bool
+    public function replyPublic(User $user, Ticket $ticket): bool
     {
         if (!$this->allows($user, TenantPermission::TICKETS_REPLY_PUBLIC)) {
             return false;
@@ -62,12 +62,12 @@ class TicketPolicy extends TenantPolicy
         return $this->view($user, $ticket);
     }
 
-    public function replyInternal(User $user, Model $ticket): bool
+    public function replyInternal(User $user, Ticket $ticket): bool
     {
         return $this->allows($user, TenantPermission::TICKETS_REPLY_INTERNAL);
     }
 
-    public function convertToServiceOrder(User $user, Model $ticket): bool
+    public function convertToServiceOrder(User $user, Ticket $ticket): bool
     {
         if (!$this->allows($user, TenantPermission::TICKETS_CONVERT_TO_OS)) {
             return false;
@@ -76,7 +76,7 @@ class TicketPolicy extends TenantPolicy
         return $this->inDepartmentScope($user, $ticket);
     }
 
-    public function delete(User $user, Model $ticket): bool
+    public function delete(User $user, Ticket $ticket): bool
     {
         return $this->allows($user, TenantPermission::TICKETS_DELETE);
     }

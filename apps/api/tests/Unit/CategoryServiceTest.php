@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Models\Category;
+use App\Models\Ticket;
 use App\Models\Tenant;
 use App\Services\Domain\CategoryService;
 use Illuminate\Validation\ValidationException;
@@ -115,10 +116,14 @@ class CategoryServiceTest extends TestCase
         CategoryService::delete($root);
     }
 
-    public function testHasLinkedTicketsIsFalseWithoutTicketsTableHappyPath(): void
+    public function testHasLinkedTicketsReflectsTicketsOfTheCategory(): void
     {
         $root = Category::factory()->create();
 
         $this->assertFalse(CategoryService::hasLinkedTickets($root));
+
+        Ticket::factory()->create(['category_id' => $root->id]);
+
+        $this->assertTrue(CategoryService::hasLinkedTickets($root));
     }
 }

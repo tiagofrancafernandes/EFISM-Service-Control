@@ -6,9 +6,11 @@ use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\PublicTicketController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TenantAuthController;
 use App\Http\Controllers\TenantUserController;
+use App\Http\Controllers\TicketController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +30,11 @@ Route::prefix('auth')->group(static function (): void {
     });
 });
 
+// Read-only public lookup for the requester: stays reachable even when the subscription expired.
+Route::post('public/tickets/lookup', [PublicTicketController::class, 'lookup'])
+    ->middleware('throttle:30,1')
+    ->name('tenant.public.tickets.lookup');
+
 Route::middleware('tenant.subscription')->group(static function (): void {
     Route::middleware('auth:sanctum')->apiResource('users', TenantUserController::class)
         ->names('tenant.users');
@@ -41,6 +48,12 @@ Route::middleware('tenant.subscription')->group(static function (): void {
         Route::apiResource('categories', CategoryController::class)->names('tenant.categories');
         Route::apiResource('tags', TagController::class)->only(['index', 'store', 'destroy'])
             ->names('tenant.tags');
+
+        Route::apiResource('tickets', TicketController::class)->names('tenant.tickets');
+        Route::post('tickets/{ticket}/status', [TicketController::class, 'changeStatus'])
+            ->name('tenant.tickets.status');
+        Route::put('tickets/{ticket}/assignee', [TicketController::class, 'assign'])
+            ->name('tenant.tickets.assignee');
 
         Route::apiResource('attachments', AttachmentController::class)
             ->only(['index', 'store', 'show', 'destroy'])

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Services\Domain;
 
 use App\Models\Category;
+use App\Models\Ticket;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 if (!class_exists(CategoryService::class)) {
@@ -148,20 +148,9 @@ if (!class_exists(CategoryService::class)) {
             return (int) $deepest - $category->level + 1;
         }
 
-        /**
-         * The tickets table is created by a later task (004-01); until then nothing can be linked.
-         */
         public static function hasLinkedTickets(Category $category): bool
         {
-            if (!Schema::hasTable('tickets')) {
-                return false;
-            }
-
-            if (!Schema::hasColumn('tickets', 'category_id')) {
-                return false;
-            }
-
-            return DB::table('tickets')->where('category_id', $category->getKey())->exists();
+            return Ticket::query()->where('category_id', $category->getKey())->exists();
         }
 
         private static function findParent(mixed $parentId): ?Category

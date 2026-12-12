@@ -9,10 +9,9 @@ use App\Enums\UserRole;
 use App\Models\Customer;
 use App\Models\Department;
 use App\Models\Tenant;
+use App\Models\Ticket;
 use App\Models\User;
 use App\Services\Domain\DepartmentService;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\InteractsWithTenantSchemas;
 use Tests\Concerns\MakesTenantApiRequests;
@@ -228,12 +227,7 @@ class DepartmentManagementTest extends TestCase
         $departmentId = $this->tenant->run(static fn (): int => Department::factory()->create()->id);
 
         $this->tenant->run(static function () use ($departmentId): void {
-            Schema::create('tickets', static function ($table): void {
-                $table->id();
-                $table->unsignedBigInteger('department_id')->nullable();
-            });
-
-            DB::table('tickets')->insert(['department_id' => $departmentId]);
+            Ticket::factory()->create(['department_id' => $departmentId]);
         });
 
         $this->api('DELETE', 'departments/' . $departmentId, $token)
@@ -241,7 +235,7 @@ class DepartmentManagementTest extends TestCase
             ->assertJsonValidationErrors(['department']);
 
         $this->tenant->run(static function (): void {
-            DB::table('tickets')->delete();
+            Ticket::query()->delete();
         });
 
         $this->api('DELETE', 'departments/' . $departmentId, $token)->assertOk();

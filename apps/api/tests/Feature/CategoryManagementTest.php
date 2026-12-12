@@ -8,8 +8,7 @@ use App\Enums\TenantStatus;
 use App\Enums\UserRole;
 use App\Models\Category;
 use App\Models\Tenant;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use App\Models\Ticket;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\InteractsWithTenantSchemas;
 use Tests\Concerns\MakesTenantApiRequests;
@@ -215,12 +214,7 @@ class CategoryManagementTest extends TestCase
         $categoryId = $this->tenant->run(static fn (): int => Category::factory()->create()->id);
 
         $this->tenant->run(static function () use ($categoryId): void {
-            Schema::create('tickets', static function ($table): void {
-                $table->id();
-                $table->unsignedBigInteger('category_id')->nullable();
-            });
-
-            DB::table('tickets')->insert(['category_id' => $categoryId]);
+            Ticket::factory()->create(['category_id' => $categoryId]);
         });
 
         $this->api('DELETE', 'categories/' . $categoryId, $token)
@@ -228,7 +222,7 @@ class CategoryManagementTest extends TestCase
             ->assertJsonValidationErrors(['category']);
 
         $this->tenant->run(static function (): void {
-            DB::table('tickets')->delete();
+            Ticket::query()->delete();
         });
 
         $this->api('DELETE', 'categories/' . $categoryId, $token)->assertOk();

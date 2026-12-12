@@ -1,0 +1,139 @@
+### Tickets - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Tickets - Open a ticket (staff must inform customer_id; clients open for their own customer and as themselves)
+# Protocol (2026-000001) and code (TKT-0001) are generated per tenant. The response carries public_token for the requester.
+# @name createTicket
+POST http://localhost:8000/api/tenant/tickets
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "title": "Printer is down",
+    "description": "The office printer does not turn on.",
+    "customer_id": 1,
+    "priority": "high",
+    "department_id": null,
+    "category_id": null,
+    "requester_id": null,
+    "assignee_id": null,
+    "tags": ["#urgente", "#garantia"]
+}
+
+###
+
+@ticketId = {{createTicket.response.body.data.id}}
+@protocol = {{createTicket.response.body.data.protocol}}
+@publicToken = {{createTicket.response.body.data.public_token}}
+
+### Tickets - List (filters: status, priority, department_id = queue (all accept comma lists or arrays), assignee_id, mine=1, unassigned=1, customer_id, category_id, requester_id, tag, search (protocol/code/title), created_from, created_to, sort (created_at|updated_at|priority|status, prefix - for desc), per_page)
+GET http://localhost:8000/api/tenant/tickets?status=open,in_progress&priority=high&unassigned=1&tag=%23urgente&search=printer&sort=-created_at&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Tickets - Show
+GET http://localhost:8000/api/tenant/tickets/{{ticketId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Tickets - Update (closed tickets cannot be edited; changing department may unassign the assignee)
+PUT http://localhost:8000/api/tenant/tickets/{{ticketId}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "title": "Printer is down (floor 2)",
+    "priority": "critical",
+    "tags": ["#urgente"]
+}
+
+### Tickets - Change status (open -> in_progress | waiting_client | waiting_part | resolved | closed; invalid transitions return 422)
+POST http://localhost:8000/api/tenant/tickets/{{ticketId}}/status
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "status": "in_progress"
+}
+
+### Tickets - Assign / reassign (assignee_id null unassigns; the assignee must belong to the ticket department)
+PUT http://localhost:8000/api/tenant/tickets/{{ticketId}}/assignee
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "assignee_id": 1
+}
+
+### Tickets - Delete (admin only)
+DELETE http://localhost:8000/api/tenant/tickets/{{ticketId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Tickets - Public lookup by protocol + requester e-mail (no authentication; 404 for unknown protocol or wrong proof)
+POST http://localhost:8000/api/tenant/public/tickets/lookup
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "protocol": "{{protocol}}",
+    "email": "requester@customer.test"
+}
+
+### Tickets - Public lookup by protocol + secret token returned at opening
+POST http://localhost:8000/api/tenant/public/tickets/lookup
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "protocol": "{{protocol}}",
+    "token": "{{publicToken}}"
+}
+
+### Tickets - Attach a file to a ticket (attachable_type = ticket)
+POST http://localhost:8000/api/tenant/attachments
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: multipart/form-data; boundary=ticketboundary
+
+--ticketboundary
+Content-Disposition: form-data; name="attachable_type"
+
+ticket
+--ticketboundary
+Content-Disposition: form-data; name="attachable_id"
+
+{{ticketId}}
+--ticketboundary
+Content-Disposition: form-data; name="file"; filename="print.png"
+Content-Type: image/png
+
+< ./sample.png
+--ticketboundary--
