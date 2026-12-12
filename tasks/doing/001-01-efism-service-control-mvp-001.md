@@ -21,7 +21,7 @@ Cada item é um arquivo de tarefa em `tasks/doing/` (ou `done/` quando concluíd
 - [ ] 005-01 sla-engine-policies
 - [ ] 006-01 service-orders-ticket-conversion
 - [ ] 006-02 service-order-field-execution-pdf
-- [ ] 007-01 web-auth-role-based-shell
+- [x] 007-01 web-auth-role-based-shell
 - [ ] 007-02 web-agent-ticket-screens
 - [ ] 007-03 technician-pwa-field-execution
 - [ ] 008-01 client-portal
