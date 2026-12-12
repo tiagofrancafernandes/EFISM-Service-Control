@@ -1,0 +1,96 @@
+### Service orders - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+@ticketId = 1
+@orderId = 1
+@technicianId = 2
+
+### Convert ticket to service order (1 click). Inherits customer, address, description and history; writes `os_converted` on the ticket timeline.
+# Optional: technician_id (must have the technician role), scheduled_for (future date, needs technician_id).
+# 422 when the ticket already has an active order unless `justification` is sent; 422 for resolved/closed tickets.
+POST http://localhost:8000/api/tenant/tickets/{{ticketId}}/service-orders
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{
+    "technician_id": {{technicianId}},
+    "scheduled_for": "2027-01-20T14:00:00Z"
+}
+
+### Convert again with a justification (second active order for the same ticket)
+POST http://localhost:8000/api/tenant/tickets/{{ticketId}}/service-orders
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{
+    "justification": "Follow-up visit to replace the faulty access point."
+}
+
+### List service orders (technicians only receive the orders assigned to them, clients only their own, agents their departments)
+# Filters: status (single or comma list), ticket_id, customer_id, technician_id, scheduled_from, scheduled_to, search, per_page
+GET http://localhost:8000/api/tenant/service-orders?status=pending,scheduled&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Show service order
+GET http://localhost:8000/api/tenant/service-orders/{{orderId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Assign a technician and (optionally) schedule the visit (only while pending or scheduled)
+PUT http://localhost:8000/api/tenant/service-orders/{{orderId}}/schedule
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{
+    "technician_id": {{technicianId}},
+    "scheduled_for": "2027-01-21T09:30:00Z"
+}
+
+### Start the order (assigned technician only; moves an open/waiting ticket to in_progress)
+POST http://localhost:8000/api/tenant/service-orders/{{orderId}}/start
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Complete the order (assigned technician only; resolves the ticket when it was the last active order)
+POST http://localhost:8000/api/tenant/service-orders/{{orderId}}/complete
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{
+    "technical_report": "Replaced the access point and validated coverage."
+}
+
+### Cancel the order (admin or agent; reason is required)
+POST http://localhost:8000/api/tenant/service-orders/{{orderId}}/cancel
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{
+    "reason": "Customer solved the issue by phone."
+}

@@ -9,6 +9,7 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FaqArticleController;
 use App\Http\Controllers\PublicFaqController;
 use App\Http\Controllers\PublicTicketController;
+use App\Http\Controllers\ServiceOrderController;
 use App\Http\Controllers\SlaBusinessHoursController;
 use App\Http\Controllers\SlaPolicyController;
 use App\Http\Controllers\SlaTemplateController;
@@ -82,6 +83,25 @@ Route::middleware('tenant.subscription')->group(static function (): void {
             ->name('tenant.tickets.service-records.index');
         Route::post('tickets/{ticket}/service-records', [TicketServiceRecordController::class, 'store'])
             ->name('tenant.tickets.service-records.store');
+
+        Route::post('tickets/{ticket}/service-orders', [ServiceOrderController::class, 'convert'])
+            ->name('tenant.tickets.service-orders.store');
+        Route::get('service-orders', [ServiceOrderController::class, 'index'])->name('tenant.service-orders.index');
+        Route::get('service-orders/{service_order}', [ServiceOrderController::class, 'show'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.show');
+        Route::put('service-orders/{service_order}/schedule', [ServiceOrderController::class, 'schedule'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.schedule');
+        Route::post('service-orders/{service_order}/start', [ServiceOrderController::class, 'start'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.start');
+        Route::post('service-orders/{service_order}/complete', [ServiceOrderController::class, 'complete'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.complete');
+        Route::post('service-orders/{service_order}/cancel', [ServiceOrderController::class, 'cancel'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.cancel');
 
         Route::get('faq/articles', [FaqArticleController::class, 'index'])->name('tenant.faq.articles.index');
         Route::post('faq/articles', [FaqArticleController::class, 'store'])->name('tenant.faq.articles.store');

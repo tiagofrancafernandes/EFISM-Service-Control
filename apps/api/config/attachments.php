@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Customer;
+use App\Models\ServiceOrder;
 use App\Models\Ticket;
 use App\Models\TicketTimeline;
 
@@ -43,11 +44,12 @@ return [
     /*
     | Models that can receive attachments, keyed by the alias exposed by the API (also used as morph alias).
     | `ticket_timeline` holds the files sent with a reply or note (read-only through the attachments API).
-    | Later tasks register service orders here.
+    | `service_order` receives the before/after photos of the field execution (task 006-02).
     */
     'attachables' => [
         'customer' => Customer::class,
         'ticket' => Ticket::class,
         'ticket_timeline' => TicketTimeline::class,
+        'service_order' => ServiceOrder::class,
     ],
 ];

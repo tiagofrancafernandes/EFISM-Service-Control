@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Enums\TenantPermission;
+use App\Models\ServiceOrder;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
 
 /**
- * Technicians only see and execute the orders assigned to them; clients only see their own.
+ * Admins see every order; agents the orders of their departments (orders without department are visible to
+ * all agents). Technicians only see and execute the orders assigned to them; clients only see their own.
  */
 class ServiceOrderPolicy extends TenantPolicy
 {
@@ -20,10 +21,10 @@ class ServiceOrderPolicy extends TenantPolicy
             || $this->allows($user, TenantPermission::SERVICE_ORDERS_VIEW_OWN);
     }
 
-    public function view(User $user, Model $serviceOrder): bool
+    public function view(User $user, ServiceOrder $serviceOrder): bool
     {
         if ($this->allows($user, TenantPermission::SERVICE_ORDERS_VIEW_ANY)) {
-            return true;
+            return $this->inDepartmentScope($user, $serviceOrder);
         }
 
         if ($this->allows($user, TenantPermission::SERVICE_ORDERS_VIEW_ASSIGNED)
@@ -40,19 +41,27 @@ class ServiceOrderPolicy extends TenantPolicy
         return $this->allows($user, TenantPermission::SERVICE_ORDERS_CREATE);
     }
 
-    public function assign(User $user, Model $serviceOrder): bool
+    public function assign(User $user, ServiceOrder $serviceOrder): bool
     {
-        return $this->allows($user, TenantPermission::SERVICE_ORDERS_ASSIGN);
+        if (!$this->allows($user, TenantPermission::SERVICE_ORDERS_ASSIGN)) {
+            return false;
+        }
+
+        return $this->inDepartmentScope($user, $serviceOrder);
     }
 
-    public function execute(User $user, Model $serviceOrder): bool
+    public function execute(User $user, ServiceOrder $serviceOrder): bool
     {
         return $this->allows($user, TenantPermission::SERVICE_ORDERS_EXECUTE)
             && $this->owns($user, $serviceOrder, 'technician_id');
     }
 
-    public function cancel(User $user, Model $serviceOrder): bool
+    public function cancel(User $user, ServiceOrder $serviceOrder): bool
     {
-        return $this->allows($user, TenantPermission::SERVICE_ORDERS_CANCEL);
+        if (!$this->allows($user, TenantPermission::SERVICE_ORDERS_CANCEL)) {
+            return false;
+        }
+
+        return $this->inDepartmentScope($user, $serviceOrder);
     }
 }

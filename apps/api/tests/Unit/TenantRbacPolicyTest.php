@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Enums\UserRole;
+use App\Models\ServiceOrder;
 use App\Models\SlaPolicy;
 use App\Models\Tenant;
 use App\Models\Ticket;
@@ -53,6 +54,14 @@ class TenantRbacPolicyTest extends TestCase
     private function ticket(array $attributes = []): Ticket
     {
         return (new Ticket())->forceFill($attributes);
+    }
+
+    /**
+     * @param array<string, mixed> $attributes
+     */
+    private function serviceOrder(array $attributes = []): ServiceOrder
+    {
+        return (new ServiceOrder())->forceFill($attributes);
     }
 
     private function model(array $attributes = []): Model
@@ -121,6 +130,7 @@ class TenantRbacPolicyTest extends TestCase
         $subject = match ($resource) {
             'ticket' => $this->ticket(),
             'sla' => new SlaPolicy(),
+            'serviceOrder' => $this->serviceOrder(),
             default => $this->model(),
         };
         $arguments = in_array($method, ['viewAny', 'create'], true) ? [] : [$subject];
@@ -164,8 +174,8 @@ class TenantRbacPolicyTest extends TestCase
     {
         $policy = new ServiceOrderPolicy();
         $technician = $this->users['technician'];
-        $assigned = $this->model(['technician_id' => $technician->id]);
-        $other = $this->model(['technician_id' => $technician->id + 100]);
+        $assigned = $this->serviceOrder(['technician_id' => $technician->id]);
+        $other = $this->serviceOrder(['technician_id' => $technician->id + 100]);
 
         $this->assertTrue($policy->view($technician, $assigned));
         $this->assertTrue($policy->execute($technician, $assigned));
@@ -177,10 +187,10 @@ class TenantRbacPolicyTest extends TestCase
     {
         $policy = new ServiceOrderPolicy();
         $client = $this->users['client'];
-        $own = $this->model(['requester_id' => $client->id, 'technician_id' => $client->id]);
+        $own = $this->serviceOrder(['requester_id' => $client->id, 'technician_id' => $client->id]);
 
         $this->assertTrue($policy->view($client, $own));
-        $this->assertFalse($policy->view($client, $this->model(['requester_id' => $client->id + 100])));
+        $this->assertFalse($policy->view($client, $this->serviceOrder(['requester_id' => $client->id + 100])));
         $this->assertFalse($policy->execute($client, $own));
     }
 
@@ -189,8 +199,8 @@ class TenantRbacPolicyTest extends TestCase
         $policy = new ServiceOrderPolicy();
         $agent = $this->users['agent'];
 
-        $this->assertTrue($policy->view($agent, $this->model(['technician_id' => 999])));
-        $this->assertFalse($policy->execute($agent, $this->model(['technician_id' => $agent->id])));
+        $this->assertTrue($policy->view($agent, $this->serviceOrder(['technician_id' => 999])));
+        $this->assertFalse($policy->execute($agent, $this->serviceOrder(['technician_id' => $agent->id])));
     }
 
     public function testEveryRoleHasExactlyItsPermissionsAndNothingElse(): void
