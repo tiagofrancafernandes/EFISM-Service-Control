@@ -2,11 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AppHealthCheckController;
 use App\Http\Controllers\KnowledgeBaseController;
 use App\Http\Controllers\MobileAuthController;
 use App\Http\Controllers\UserPreferencesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::match(['get', 'post'], '/', AppHealthCheckController::class)->name('api.health.root');
+Route::match(['get', 'post'], '/up', AppHealthCheckController::class)->name('api.health.up');
+Route::match(['get', 'post'], '/health', AppHealthCheckController::class)->name('api.health.check');
+Route::match(['get', 'post'], '/ping', [AppHealthCheckController::class, 'ping'])->name('api.health.ping');
 
 // Public Knowledge Base endpoints (tenant-scoped via X-Tenant-ID or ?tenant_id=)
 Route::prefix('knowledge-base')->group(static function (): void {

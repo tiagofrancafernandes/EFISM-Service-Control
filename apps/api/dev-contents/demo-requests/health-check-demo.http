@@ -1,0 +1,47 @@
+### App Health Check - Web Root (GET)
+GET http://localhost:1800/
+Accept: application/json
+
+### App Health Check - Web /up (GET)
+GET http://localhost:1800/up
+Accept: application/json
+
+### App Health Check - Web /health (GET)
+GET http://localhost:1800/health
+Accept: application/json
+
+### App Health Check - API Root (GET)
+GET http://localhost:1800/api/
+Accept: application/json
+
+### App Health Check - API Root (POST)
+POST http://localhost:1800/api/
+Accept: application/json
+
+### App Health Check - API /up (GET)
+GET http://localhost:1800/api/up
+Accept: application/json
+
+### App Health Check - API /up (POST)
+POST http://localhost:1800/api/up
+Accept: application/json
+
+### App Health Check - API /health (GET)
+GET http://localhost:1800/api/health
+Accept: application/json
+
+### App Health Check - API /health (POST)
+POST http://localhost:1800/api/health
+Accept: application/json
+
+### App Health Check - Web /ping (GET)
+GET http://localhost:1800/ping
+Accept: application/json
+
+### App Health Check - API /ping (GET)
+GET http://localhost:1800/api/ping
+Accept: application/json
+
+### App Health Check - API /ping (POST)
+POST http://localhost:1800/api/ping
+Accept: application/json
