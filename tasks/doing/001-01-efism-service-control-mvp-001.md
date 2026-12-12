@@ -25,7 +25,7 @@ Cada item é um arquivo de tarefa em `tasks/doing/` (ou `done/` quando concluíd
 - [x] 007-02 web-agent-ticket-screens
 - [ ] 007-03 technician-pwa-field-execution
 - [x] 007-04 web-tests-pages-middleware
-- [ ] 008-01 client-portal
+- [x] 008-01 client-portal
 - [x] 009-01 faq-knowledge-base-consolidation
 - [ ] 010-01 mvp-end-to-end-validation
 - [x] 011-01 site-homepage-institucional (`apps/site`, independente do back-end)
