@@ -8,7 +8,8 @@
         "dev": "nuxt dev --port 1803",
         "generate": "nuxt generate",
         "preview": "nuxt preview",
-        "postinstall": "nuxt prepare"
+        "postinstall": "nuxt prepare",
+        "test": "vitest run"
     },
     "dependencies": {
         "@saas/ui": "workspace:*",
@@ -19,8 +20,13 @@
         "@nuxtjs/i18n": "^10.6.0",
         "@nuxtjs/tailwindcss": "^6.13.1",
         "@saas/config": "workspace:*",
+        "@vitejs/plugin-vue": "^6.1.1",
+        "@vue/test-utils": "^2.6.0",
+        "happy-dom": "^20.14.5",
         "nuxt": "^3.16.0",
+        "vitest": "^5.0.1",
         "vue": "^3.5.13",
+        "vue-i18n": "^11.4.12",
         "vue-router": "^4.5.0"
     }
 }
