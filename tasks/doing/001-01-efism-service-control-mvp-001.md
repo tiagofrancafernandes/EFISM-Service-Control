@@ -15,7 +15,7 @@ Cada item é um arquivo de tarefa em `tasks/doing/` (ou `done/` quando concluíd
 - [x] 002-01 tenancy-foundation-schema-isolation (`done/`)
 - [x] 002-02 rbac-roles-permissions-policies (`done/`)
 - [x] 003-01 customers-departments-crud (`done/`)
-- [ ] 003-02 categories-tags-attachments
+- [x] 003-02 categories-tags-attachments
 - [ ] 004-01 tickets-core-protocol
 - [ ] 004-02 ticket-timeline-service-records
 - [ ] 005-01 sla-engine-policies
