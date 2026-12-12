@@ -1,10 +1,30 @@
-0# 📋 Plano Mestre: EFISM Service Control — V1.0 (MVP) & Roadmap
+# 📋 Plano Mestre: EFISM Service Control — V1.0 (MVP) & Roadmap
 
-**Status:** 🔵 Planning
+**Status:** 🟡 Em Andamento (épico — tarefas listadas abaixo)
 **Prioridade:** `001`
 **Sequência:** `01`
 **Versão:** `001`
 **Objetivo:** Estruturar e implementar o núcleo operacional (MVP V1.0) do **EFISM Service Control**, um SaaS multi-tenant de suporte, atendimento, Ordens de Serviço (OS), SLA, tickets e ITSM, unificando os pilares **Enterprise, Field & IT** em um núcleo único de registro.
+
+---
+
+## 🧾 Tarefas derivadas (acompanhamento)
+
+- [x] 002-01 tenancy-foundation-schema-isolation (`done/`)
+- [x] 002-02 rbac-roles-permissions-policies (`done/`)
+- [ ] 003-01 customers-departments-crud
+- [ ] 003-02 categories-tags-attachments
+- [ ] 004-01 tickets-core-protocol
+- [ ] 004-02 ticket-timeline-service-records
+- [ ] 005-01 sla-engine-policies
+- [ ] 006-01 service-orders-ticket-conversion
+- [ ] 006-02 service-order-field-execution-pdf
+- [ ] 007-01 web-auth-role-based-shell
+- [ ] 007-02 web-agent-ticket-screens
+- [ ] 007-03 technician-pwa-field-execution
+- [ ] 008-01 client-portal
+- [ ] 009-01 faq-knowledge-base-consolidation
+- [ ] 010-01 mvp-end-to-end-validation
 
 ---
 
@@ -42,7 +62,7 @@ Todas as entregas deste plano devem seguir estritamente `AGENTS.md` e `UNIVERSAL
 ## 📦 Escopo da Versão 1.0 (MVP) — O Núcleo Operacional
 
 ### Módulo 1: Autenticação, Multi-Tenancy & RBAC Básico
-- [ ] Configurar/validar perfis essenciais via `spatie/laravel-permission`:
+- [x] Configurar/validar perfis essenciais via `spatie/laravel-permission`:
   - `admin` (Administrador: configura filas, SLAs, usuários e visualiza tudo)
   - `agent` (Atendente: gerencia chamados, responde timeline, converte em OS)
   - `technician` (Técnico de Campo: visualiza e executa OS atribuídas)

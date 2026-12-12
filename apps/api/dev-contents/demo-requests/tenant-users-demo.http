@@ -1,0 +1,58 @@
+### Tenant Users - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Tenant Users - List (optional ?role=admin|agent|technician|client)
+GET http://localhost:8000/api/tenant/users?role=agent
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Tenant Users - Create
+POST http://localhost:8000/api/tenant/users
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Maria Agent",
+    "email": "maria.agent@mail.com",
+    "password": "power@123",
+    "role": "agent"
+}
+
+### Tenant Users - Show
+GET http://localhost:8000/api/tenant/users/2
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### Tenant Users - Update (change role)
+PUT http://localhost:8000/api/tenant/users/2
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "role": "technician"
+}
+
+### Tenant Users - Delete
+DELETE http://localhost:8000/api/tenant/users/2
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant

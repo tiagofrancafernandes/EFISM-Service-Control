@@ -11,6 +11,7 @@
 `customers` (empresas/clientes atendidos) e `departments` (filas: TI, Manutenção, Financeiro) são base de todo chamado e OS.
 
 ## Escopo de Trabalho
+- [ ] Pivô `department_user` e escopo do `agent` por departamento nas policies (herdado da 002-02); registrar `Gate::policy()` de `CustomerPolicy`/`DepartmentPolicy`
 - [ ] Migrations tenant: `customers` (nome, documento, contatos, endereço), `departments` (nome, slug, ativo, e-mail), pivot `department_user`
 - [ ] Models, Form Requests, Resources e controllers; listagem paginada com busca
 - [ ] Vínculo usuário `client` ↔ `customer`

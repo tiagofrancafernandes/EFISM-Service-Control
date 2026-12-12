@@ -39,7 +39,7 @@ class TenantIsolationTest extends TestCase
 
         $roles = $tenant->run(static fn (): array => Role::query()->pluck('name')->sort()->values()->all());
 
-        $this->assertSame(['tenant-admin', 'tenant-user'], $roles);
+        $this->assertSame(['admin', 'agent', 'client', 'technician'], $roles);
     }
 
     public function testUsersOfOneTenantAreInvisibleToAnotherTenantHappyPath(): void

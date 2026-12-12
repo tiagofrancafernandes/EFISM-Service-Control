@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\SubscriptionPlan;
+use App\Enums\UserRole;
 use App\Enums\TenantStatus;
 use App\Models\Tenant;
 use App\Models\User;
@@ -122,7 +123,7 @@ class TenantSeeder extends Seeder
                 ],
             );
 
-            $user->syncRoles(['tenant-admin']);
+            $user->syncRoles([UserRole::ADMIN->value]);
         });
     }
 

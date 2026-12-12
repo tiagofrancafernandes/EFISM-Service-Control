@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\TenantAuthController;
+use App\Http\Controllers\TenantUserController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,9 @@ Route::prefix('auth')->group(static function (): void {
 });
 
 Route::middleware('tenant.subscription')->group(static function (): void {
+    Route::middleware('auth:sanctum')->apiResource('users', TenantUserController::class)
+        ->names('tenant.users');
+
     Route::get('/profile', static fn (): JsonResponse => response()->json([
         'message' => 'Tenant profile endpoint',
     ]));
