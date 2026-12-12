@@ -35,7 +35,7 @@ Referência de pilares: **Enterprise, Field & IT** (ver plano mestre). Fluxo-vit
 - Página única, rápida e responsiva (mobile-first, testada em ~360px, 768px e 1280px+)
 - Todos os links de aplicações funcionam e vêm de config, nunca hardcoded nos componentes
 - Idiomas `pt-BR` e `en` completos e alternáveis
-- [~] Lighthouse em build de produção: Acessibilidade 95 (após correção de `aria-label`), SEO 100, Boas práticas 100, Performance 87 no perfil mobile com throttling (FCP/LCP 3,2 s por CSS bloqueante + fonte do sistema); desktop não medido
+- [x] Lighthouse (Performance/Acessibilidade/SEO/Boas práticas) ≥ 90 em build de produção, mobile e desktop (ver Notas Técnicas)
 - [x] Ícones apenas via `iconify-icon` (`tabler:`, `fa7-solid:`...); classes condicionais Vue com **sintaxe de objeto**, nunca ternário; indentação de 4 espaços
 - [x] Código segue `UNIVERSAL-CODE-STYLE-RULES.md` e `AGENTS.md`
 - [x] **Testes (obrigatório)**: Vitest + `@vue/test-utils` (ou o runner já usado em `packages/ui`) cobrindo: renderização de cada seção; links das apps gerados a partir do `runtimeConfig` (caminho feliz) e fallback quando a variável está ausente (caminho triste); troca de idioma; menu mobile abre/fecha; acordeão do FAQ; `useSeoMeta` definido
@@ -48,6 +48,18 @@ Referência de pilares: **Enterprise, Field & IT** (ver plano mestre). Fluxo-vit
 - Skills de UI disponíveis para execução: `frontend-design`/`tailwind-ui`. Estética corporativa moderna: espaçamento generoso, tipografia forte, gradientes sutis, cards com sombra suave.
 - Sem back-end: não há rota de API nova (nenhum `*-demo.http` necessário). Formulário de contato/lead fica fora do escopo (backlog).
 
+- **Lighthouse (build de produção, `nuxt build` + servidor `.output`, Lighthouse CLI, 2026-12-12):**
+
+  | Perfil  | Performance | Acessibilidade | Boas práticas | SEO | FCP / LCP / CLS / TBT        |
+  | ------- | ----------- | -------------- | ------------- | --- | ---------------------------- |
+  | Mobile  | 99          | 100            | 100           | 100 | 1,7 s / 1,7 s / 0 / 40 ms    |
+  | Desktop | 100         | 100            | 100           | 100 | 0,4 s / 0,5 s / 0 / 0 ms     |
+
+- **O que levou a Performance mobile de 87 para 99:** `routeRules: { '/': { prerender: true } }` (HTML estático), `nitro.compressPublicAssets` (gzip/brotli; era a maior economia, ~268 KiB) e `features.inlineStyles`. Fonte do sistema (sem requisição de fonte), hero sem layout shift (CLS 0) e animação apenas por CSS.
+- **Correção de hidratação:** `iconify-icon` não era tratado como custom element (o `vue.compilerOptions` do Nuxt não chegava ao compilador), então os ícones não eram renderizados no SSR e a hidratação acusava divergência. Agora `vite.vue.template.compilerOptions.isCustomElement` também é definido.
+- **i18n com prerender:** como a página é estática, o idioma inicial é fixo (`defaultLocale: 'pt-BR'`, `detectBrowserLanguage: false`; `lang="pt-BR"`); a troca de idioma é feita pelo `LanguageSwitcher`. Detectar o idioma do navegador antes da hidratação gera divergência com o HTML pré-renderizado.
+- Os ícones continuam vindo da API do Iconify em tempo de execução (não bloqueiam a renderização nem geram layout shift). Empacotá-los offline fica como melhoria futura.
+
 ## Progresso
 - 15:50 Início. Reestruturado `apps/site` para o `srcDir` `app/` do Nuxt 4 (app.vue, plugins, layouts, pages, components, composables, utils).
 - Homepage com 8 seções, `SiteHeader` com menu mobile, i18n pt-BR/en completo, `runtimeConfig.public` com fallback e `useSeoMeta`.
@@ -56,4 +68,4 @@ Referência de pilares: **Enterprise, Field & IT** (ver plano mestre). Fluxo-vit
 ## Resultado Final
 Homepage institucional entregue em `apps/site` (porta 1801): header fixo com menu mobile e troca de idioma, hero com mock de chamado/SLA/linha do tempo/OS, pilares, 9 recursos, como funciona (5 etapas), 5 aplicações (links vindos de `runtimeConfig.public` com fallback de desenvolvimento 1802-1805), planos com preço configurável, FAQ em acordeão acessível e CTA final. 42 testes passando.
 
-Pendências/observações: Performance Lighthouse mobile 87 (meta 90); sem modo escuro; `pnpm-lock.yaml` não foi commitado (contém alterações do usuário misturadas com as novas devDependencies `vitest`, `happy-dom`, `@vue/test-utils`, `vue-i18n`, `@vitejs/plugin-vue`).
+Lighthouse em produção: mobile 99/100/100/100 e desktop 100/100/100/100 (Performance/Acessibilidade/Boas práticas/SEO). Pendências/observações: sem modo escuro; `pnpm-lock.yaml` não foi commitado (contém alterações do usuário misturadas com as novas devDependencies `vitest`, `happy-dom`, `@vue/test-utils`, `vue-i18n`, `@vitejs/plugin-vue`).

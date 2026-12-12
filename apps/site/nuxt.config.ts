@@ -8,6 +8,13 @@ export default defineNuxtConfig({
     css: ['~~/assets/css/main.css', '~/assets/css/site.css'],
     vite: {
         plugins: [tailwindcss()],
+        vue: {
+            template: {
+                compilerOptions: {
+                    isCustomElement: (tag: string) => tag === 'iconify-icon',
+                },
+            },
+        },
     },
     runtimeConfig: {
         public: {
@@ -23,7 +30,7 @@ export default defineNuxtConfig({
     },
     app: {
         head: {
-            htmlAttrs: { lang: 'en' },
+            htmlAttrs: { lang: 'pt-BR' },
         },
     },
     routeRules: {
@@ -55,7 +62,8 @@ export default defineNuxtConfig({
     },
     i18n: {
         strategy: 'no_prefix',
-        defaultLocale: 'en',
+        defaultLocale: 'pt-BR',
+        detectBrowserLanguage: false,
         lazy: true,
         langDir: 'locales',
         locales: [
