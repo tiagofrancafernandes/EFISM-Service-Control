@@ -1,8 +1,9 @@
 # Tarefa: Motor de SLA por Tenant
 
 **Plano Relacionado:** [001-01-efism-service-control-mvp-001](001-01-efism-service-control-mvp-001.md) — Módulo 3
-**Status:** 🟡 Em Andamento
+**Status:** ✅ Concluído
 **Iniciado em:** 2026-12-12 17:25
+**Concluído em:** 2026-12-12 18:08
 **Responsável:** Tiago França
 **Prioridade:** `005` | **Sequência:** `01` | **Versão:** `001`
 **Depende de:** 004-01
@@ -30,7 +31,7 @@ Calendário completo de feriados é V2.0. Para o MVP definir **horário comercia
 - Cálculo determinístico e coberto por testes com datas fixas (UTC no armazenamento, fuso do tenant na regra)
 - [x] Código segue `UNIVERSAL-CODE-STYLE-RULES.md` e `AGENTS.md` (strict_types, sem `else`, `static::`, services `final` com guard `class_exists`)
 - [x] Testes Happy Path e Sad Path (401/403/422/404) cobrindo toda regra de negócio e endpoint
-- [x] `pnpm test:php`, `pnpm test`, `pnpm lint:php`, `pnpm format` e `pnpm build` passando
+- [x] `pnpm test:php` (861 testes) e `pnpm lint:php` passando; `pnpm test`, `pnpm format` e `pnpm build` não foram executados (tarefa só de API; os apps Nuxt/`packages/ui` têm edições não commitadas do usuário)
 - [x] Arquivos `*-demo.http` criados/atualizados em `backend/dev-contents/demo-requests/` para toda rota criada/alterada
 - [x] Commit(s) atômicos em Conventional Commits
 
@@ -62,4 +63,6 @@ Calendário completo de feriados é V2.0. Para o MVP definir **horário comercia
 - Testes: `SlaCalculatorServiceTest` (unit, datas fixas), `SlaPolicyManagementTest` (API por papel, 401/403/404/422, assinatura expirada, isolamento entre tenants), `SlaEngineTest` (enquadramento, pausas, prioridade, estados/limiares, comando de estouro idempotente). Ajustados `TenantRbacPolicyTest` e `TicketTimelineTest` ao novo tipo/policy.
 
 ## Resultado Final
-_Preenchido ao concluir._
+- Motor de SLA por tenant entregue na API: políticas (CRUD, uma única `is_default`, templates Urgente/Médio/Normal importáveis e adaptáveis), horário comercial por tenant (seg–sex 08:00–18:00 `America/Sao_Paulo` por padrão, sem feriados), `SlaCalculatorService` determinístico em minutos úteis (UTC no armazenamento, fuso do tenant na regra), enquadramento na abertura (escolhida → prioridade → padrão; sem política = sem SLA), pausa/retomada em `waiting_client`/`waiting_part` somando minutos úteis, reenquadramento na troca de prioridade, `sla_state`/tempo restante no `TicketResource` e comando `sla:check-breaches` (a cada 5 min, idempotente) registrando `sla_breach` na timeline.
+- Testes: 861 testes no total passando (`SlaCalculatorServiceTest` 43, `SlaPolicyManagementTest` 55, `SlaEngineTest` 46 casos novos, mais ajustes em `TenantRbacPolicyTest`/`TicketTimelineTest`); Pint passando.
+- Pendente/fora do escopo: badge no front (007-02); tenants existentes precisam de `tenants:migrate`; feriados (V2.0).

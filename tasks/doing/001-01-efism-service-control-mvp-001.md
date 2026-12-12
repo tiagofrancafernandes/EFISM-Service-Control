@@ -18,7 +18,7 @@ Cada item é um arquivo de tarefa em `tasks/doing/` (ou `done/` quando concluíd
 - [x] 003-02 categories-tags-attachments
 - [x] 004-01 tickets-core-protocol
 - [x] 004-02 ticket-timeline-service-records
-- [ ] 005-01 sla-engine-policies
+- [x] 005-01 sla-engine-policies
 - [ ] 006-01 service-orders-ticket-conversion
 - [ ] 006-02 service-order-field-execution-pdf
 - [x] 007-01 web-auth-role-based-shell
