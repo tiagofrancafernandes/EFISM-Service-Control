@@ -52,8 +52,8 @@ async function openAttachment(id: number): Promise<void> {
     }
 }
 
-async function onConvert(): Promise<void> {
-    const converted = await detail.convertToServiceOrder();
+async function onConvert(justification: string | undefined): Promise<void> {
+    const converted = await detail.convertToServiceOrder(justification);
 
     if (converted) {
         await timeline.load();

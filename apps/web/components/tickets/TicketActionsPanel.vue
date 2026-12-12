@@ -21,11 +21,12 @@ const props = defineProps<Props>();
 const emit = defineEmits<{
     (e: 'changeStatus', status: TicketStatus): void;
     (e: 'assign', assigneeId: number | null): void;
-    (e: 'convert'): void;
+    (e: 'convert', justification: string | undefined): void;
 }>();
 
 const nextStatus = ref('');
 const isConvertOpen = ref(false);
+const justification = ref('');
 
 function applyStatus(): void {
     if (nextStatus.value === '') {
@@ -44,9 +45,12 @@ function onAssignSelect(event: Event): void {
 }
 
 function confirmConvert(): void {
-    isConvertOpen.value = false;
+    const text = justification.value.trim();
 
-    emit('convert');
+    isConvertOpen.value = false;
+    justification.value = '';
+
+    emit('convert', text === '' ? undefined : text);
 }
 </script>
 
@@ -141,6 +145,19 @@ function confirmConvert(): void {
             <p class="text-sm text-slate-700 dark:text-slate-200">
                 {{ $t('actions.convertBody', { protocol: props.ticket.protocol }) }}
             </p>
+            <div class="mt-3 space-y-1">
+                <label for="convert-justification" class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                    {{ $t('actions.justification') }}
+                </label>
+                <textarea
+                    id="convert-justification"
+                    v-model="justification"
+                    rows="3"
+                    maxlength="2000"
+                    class="app-input"
+                    :placeholder="$t('actions.justificationHint')"
+                ></textarea>
+            </div>
             <div class="mt-4 flex justify-end gap-2">
                 <BaseButton variant="outline" @click="isConvertOpen = false">{{ $t('common.cancel') }}</BaseButton>
                 <BaseButton data-test="convert-confirm" icon="tabler:tool" @click="confirmConvert">

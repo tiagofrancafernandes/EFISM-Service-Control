@@ -25,6 +25,7 @@ export function resolveTicketCapabilities(
 ): TicketCapabilities {
     const has = (permission: string): boolean => permissions.includes(permission);
     const isEditable = ticket !== null && ticket.status !== 'closed' && !isReadOnly;
+    const isConvertible = isEditable && ticket.status !== 'resolved';
     const canWrite = ticket !== null && !isReadOnly;
 
     return {
@@ -36,7 +37,7 @@ export function resolveTicketCapabilities(
         canUpload: canWrite && has('attachments.upload'),
         canViewServiceRecords: has('service-records.view'),
         canCreateServiceRecord: canWrite && has('service-records.create'),
-        canConvertToServiceOrder: isEditable && has('tickets.convert-to-os'),
+        canConvertToServiceOrder: isConvertible && has('tickets.convert-to-os'),
         canPickAnyAssignee: has('users.manage'),
     };
 }

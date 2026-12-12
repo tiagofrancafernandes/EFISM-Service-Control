@@ -278,7 +278,9 @@
         "convertTitle": "Converter em ordem de serviço",
         "convertBody": "Uma ordem de serviço será criada a partir do chamado {protocol}, com cliente, endereço e histórico.",
         "convertConfirm": "Converter",
-        "converted": "Ordem de serviço #{id} criada a partir deste chamado."
+        "converted": "Ordem de serviço #{id} criada a partir deste chamado.",
+        "justification": "Justificativa (opcional)",
+        "justificationHint": "Necessária apenas quando o chamado já tem uma ordem de serviço ativa."
     },
     "tags": {
         "heading": "Tags",

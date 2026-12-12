@@ -278,7 +278,9 @@
         "convertTitle": "Convert to service order",
         "convertBody": "A service order will be created from ticket {protocol} with its customer, address and history.",
         "convertConfirm": "Convert",
-        "converted": "Service order #{id} created from this ticket."
+        "converted": "Service order #{id} created from this ticket.",
+        "justification": "Justification (optional)",
+        "justificationHint": "Only needed when the ticket already has an active service order."
     },
     "tags": {
         "heading": "Tags",

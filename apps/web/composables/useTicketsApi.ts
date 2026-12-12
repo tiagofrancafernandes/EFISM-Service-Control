@@ -111,11 +111,11 @@ export function createTicketsApi(http: HttpClient) {
         },
 
         /**
-         * Conversion endpoint of the service order module (006-01). Isolated here so the contract is adjusted in
-         * a single place.
+         * Service order conversion (006-01). `justification` is only needed when the ticket already has an active
+         * order; resolved and closed tickets are rejected with 422.
          */
         convertToServiceOrder: (id: number, justification?: string) =>
-            http.post<{ data: { id: number } }>(`${BASE}/tickets/${id}/service-order`, { justification }),
+            http.post<{ data: { id: number } }>(`${BASE}/tickets/${id}/service-orders`, { justification }),
     };
 }
 
