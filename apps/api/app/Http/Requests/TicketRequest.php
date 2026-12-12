@@ -42,6 +42,7 @@ class TicketRequest extends FormRequest
         $rules['customer_id'] = ['sometimes', 'integer', Rule::exists('customers', 'id')->where('is_active', true)];
         $rules['requester_id'] = ['sometimes', 'nullable', 'integer', Rule::exists('users', 'id')];
         $rules['assignee_id'] = ['sometimes', 'nullable', 'integer', Rule::exists('users', 'id')];
+        $rules['sla_policy_id'] = ['sometimes', 'nullable', 'integer', Rule::exists('sla_policies', 'id')->where('is_active', true)];
 
         return $rules;
     }

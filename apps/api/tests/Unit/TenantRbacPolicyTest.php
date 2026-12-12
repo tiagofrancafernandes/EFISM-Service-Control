@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Enums\UserRole;
+use App\Models\SlaPolicy;
 use App\Models\Tenant;
 use App\Models\Ticket;
 use App\Models\User;
@@ -117,7 +118,11 @@ class TenantRbacPolicyTest extends TestCase
             'tag' => new TagPolicy(),
         };
 
-        $subject = $resource === 'ticket' ? $this->ticket() : $this->model();
+        $subject = match ($resource) {
+            'ticket' => $this->ticket(),
+            'sla' => new SlaPolicy(),
+            default => $this->model(),
+        };
         $arguments = in_array($method, ['viewAny', 'create'], true) ? [] : [$subject];
 
         $this->assertSame($allowed, $policy->{$method}($this->users[$role], ...$arguments));

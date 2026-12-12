@@ -11,3 +11,4 @@ Artisan::command('inspire', function (): void {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('subscriptions:check-cycles')->daily();
+Schedule::command('sla:check-breaches')->everyFiveMinutes()->withoutOverlapping();

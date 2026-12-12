@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Enums\TenantPermission;
+use App\Models\SlaPolicy;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
 
 class SlaPolicyPolicy extends TenantPolicy
 {
@@ -15,7 +15,7 @@ class SlaPolicyPolicy extends TenantPolicy
         return $this->allows($user, TenantPermission::SLA_VIEW);
     }
 
-    public function view(User $user, Model $slaPolicy): bool
+    public function view(User $user, SlaPolicy $slaPolicy): bool
     {
         return $this->allows($user, TenantPermission::SLA_VIEW);
     }
@@ -25,12 +25,37 @@ class SlaPolicyPolicy extends TenantPolicy
         return $this->allows($user, TenantPermission::SLA_MANAGE);
     }
 
-    public function update(User $user, Model $slaPolicy): bool
+    public function update(User $user, SlaPolicy $slaPolicy): bool
     {
         return $this->allows($user, TenantPermission::SLA_MANAGE);
     }
 
-    public function delete(User $user, Model $slaPolicy): bool
+    public function delete(User $user, SlaPolicy $slaPolicy): bool
+    {
+        return $this->allows($user, TenantPermission::SLA_MANAGE);
+    }
+
+    public function setDefault(User $user, SlaPolicy $slaPolicy): bool
+    {
+        return $this->allows($user, TenantPermission::SLA_MANAGE);
+    }
+
+    public function viewTemplates(User $user): bool
+    {
+        return $this->allows($user, TenantPermission::SLA_VIEW);
+    }
+
+    public function importTemplates(User $user): bool
+    {
+        return $this->allows($user, TenantPermission::SLA_MANAGE);
+    }
+
+    public function viewBusinessHours(User $user): bool
+    {
+        return $this->allows($user, TenantPermission::SLA_VIEW);
+    }
+
+    public function updateBusinessHours(User $user): bool
     {
         return $this->allows($user, TenantPermission::SLA_MANAGE);
     }

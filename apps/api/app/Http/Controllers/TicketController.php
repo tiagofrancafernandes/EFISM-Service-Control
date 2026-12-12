@@ -23,7 +23,7 @@ class TicketController extends Controller
 {
     use AuthorizesRequests;
 
-    private const RELATIONS = ['department', 'category', 'customer', 'requester', 'assignee', 'tags'];
+    private const RELATIONS = ['department', 'category', 'customer', 'requester', 'assignee', 'tags', 'slaPolicy'];
 
     public function index(Request $request): AnonymousResourceCollection
     {

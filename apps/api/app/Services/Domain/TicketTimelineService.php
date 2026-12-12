@@ -12,6 +12,7 @@ use App\Models\ServiceRecord;
 use App\Models\Ticket;
 use App\Models\TicketTimeline;
 use App\Models\User;
+use Carbon\CarbonInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -143,6 +144,17 @@ if (!class_exists(TicketTimelineService::class)) {
             return static::write($ticket, TimelineEntryType::STATUS_CHANGE, $actor, null, [
                 'from' => $from->value,
                 'to' => $to->value,
+            ]);
+        }
+
+        /**
+         * Written by the `sla:check-breaches` command (no author); `$kind` is first_response or resolution.
+         */
+        public static function recordSlaBreach(Ticket $ticket, string $kind, CarbonInterface $dueAt): TicketTimeline
+        {
+            return static::write($ticket, TimelineEntryType::SLA_BREACH, null, null, [
+                'kind' => $kind,
+                'due_at' => $dueAt->copy()->utc()->toIso8601String(),
             ]);
         }
 

@@ -9,6 +9,9 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\FaqArticleController;
 use App\Http\Controllers\PublicFaqController;
 use App\Http\Controllers\PublicTicketController;
+use App\Http\Controllers\SlaBusinessHoursController;
+use App\Http\Controllers\SlaPolicyController;
+use App\Http\Controllers\SlaTemplateController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TenantAuthController;
 use App\Http\Controllers\TenantUserController;
@@ -95,6 +98,15 @@ Route::middleware('tenant.subscription')->group(static function (): void {
         Route::post('faq/articles/{article}/unpublish', [FaqArticleController::class, 'unpublish'])
             ->whereNumber('article')
             ->name('tenant.faq.articles.unpublish');
+
+        Route::apiResource('sla-policies', SlaPolicyController::class)->names('tenant.sla-policies');
+        Route::post('sla-policies/{sla_policy}/default', [SlaPolicyController::class, 'setDefault'])
+            ->name('tenant.sla-policies.default');
+        Route::get('sla/templates', [SlaTemplateController::class, 'index'])->name('tenant.sla.templates.index');
+        Route::post('sla/templates/import', [SlaTemplateController::class, 'import'])->name('tenant.sla.templates.import');
+        Route::get('sla/business-hours', [SlaBusinessHoursController::class, 'show'])->name('tenant.sla.business-hours.show');
+        Route::put('sla/business-hours', [SlaBusinessHoursController::class, 'update'])
+            ->name('tenant.sla.business-hours.update');
 
         Route::apiResource('attachments', AttachmentController::class)
             ->only(['index', 'store', 'show', 'destroy'])

@@ -372,6 +372,7 @@ class TicketTimelineTest extends TestCase
         $this->entry($ticket, TimelineEntryType::ATTACHMENT, ['metadata' => ['original_name' => 'photo.pdf']]);
         $this->entry($ticket, TimelineEntryType::OS_CONVERTED, ['metadata' => ['code' => 'SECRET-OS-0001']]);
         $this->entry($ticket, TimelineEntryType::SERVICE_RECORD, ['content' => 'SECRET-SERVICE']);
+        $this->entry($ticket, TimelineEntryType::SLA_BREACH, ['metadata' => ['kind' => 'resolution', 'due_at' => 'SECRET-DUE']]);
     }
 
     public function testClientNeverSeesInternalEntriesInTheListHappyPath(): void
@@ -910,6 +911,7 @@ class TicketTimelineTest extends TestCase
             TimelineEntryType::ASSIGNMENT,
             TimelineEntryType::OS_CONVERTED,
             TimelineEntryType::SERVICE_RECORD,
+            TimelineEntryType::SLA_BREACH,
         ];
 
         foreach (TimelineEntryType::cases() as $type) {

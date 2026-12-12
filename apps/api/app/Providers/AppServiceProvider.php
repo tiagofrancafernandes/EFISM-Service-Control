@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Customer;
 use App\Models\Department;
 use App\Models\FaqArticle;
+use App\Models\SlaPolicy;
 use App\Models\Ticket;
 use App\Models\TicketTimeline;
 use App\Policies\AttachmentPolicy;
@@ -16,6 +17,7 @@ use App\Policies\CategoryPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\FaqArticlePolicy;
+use App\Policies\SlaPolicyPolicy;
 use App\Policies\TagPolicy;
 use App\Policies\TicketPolicy;
 use App\Policies\TicketTimelinePolicy;
@@ -45,6 +47,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Tag::class, TagPolicy::class);
         Gate::policy(FaqArticle::class, FaqArticlePolicy::class);
         Gate::policy(Attachment::class, AttachmentPolicy::class);
+        Gate::policy(SlaPolicy::class, SlaPolicyPolicy::class);
         Gate::policy(Ticket::class, TicketPolicy::class);
         Gate::policy(TicketTimeline::class, TicketTimelinePolicy::class);
 

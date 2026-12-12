@@ -40,6 +40,10 @@ class Ticket extends Model
         'sla_first_response_due_at',
         'sla_resolution_due_at',
         'sla_paused_at',
+        'sla_policy_id',
+        'sla_paused_minutes',
+        'sla_first_response_breached_at',
+        'sla_resolution_breached_at',
         'first_responded_at',
         'resolved_at',
         'closed_at',
@@ -68,6 +72,10 @@ class Ticket extends Model
             'sla_first_response_due_at' => 'datetime',
             'sla_resolution_due_at' => 'datetime',
             'sla_paused_at' => 'datetime',
+            'sla_policy_id' => 'integer',
+            'sla_paused_minutes' => 'integer',
+            'sla_first_response_breached_at' => 'datetime',
+            'sla_resolution_breached_at' => 'datetime',
             'first_responded_at' => 'datetime',
             'resolved_at' => 'datetime',
             'closed_at' => 'datetime',
@@ -112,6 +120,14 @@ class Ticket extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assignee_id');
+    }
+
+    /**
+     * @return BelongsTo<SlaPolicy, $this>
+     */
+    public function slaPolicy(): BelongsTo
+    {
+        return $this->belongsTo(SlaPolicy::class, 'sla_policy_id');
     }
 
     /**

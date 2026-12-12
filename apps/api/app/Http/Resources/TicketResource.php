@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Models\Ticket;
+use App\Services\Domain\SlaSettingsService;
+use App\Services\Domain\SlaStateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,6 +20,8 @@ class TicketResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $sla = SlaStateService::evaluate($this->resource, SlaSettingsService::businessHours(), now()->utc());
+
         return [
             'id' => $this->id,
             'protocol' => $this->protocol,
@@ -45,6 +49,10 @@ class TicketResource extends JsonResource
             'sla_first_response_due_at' => $this->sla_first_response_due_at?->toIso8601String(),
             'sla_resolution_due_at' => $this->sla_resolution_due_at?->toIso8601String(),
             'sla_paused_at' => $this->sla_paused_at?->toIso8601String(),
+            'sla_policy_id' => $this->sla_policy_id,
+            'sla_state' => $sla->state->value,
+            'sla_remaining_minutes' => $sla->resolutionRemainingMinutes,
+            'sla_first_response_remaining_minutes' => $sla->firstResponseRemainingMinutes,
             'first_responded_at' => $this->first_responded_at?->toIso8601String(),
             'resolved_at' => $this->resolved_at?->toIso8601String(),
             'closed_at' => $this->closed_at?->toIso8601String(),

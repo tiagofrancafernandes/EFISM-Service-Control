@@ -1,0 +1,157 @@
+### SLA - Login as admin (token reused below)
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "demo@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### SLA - Business hours of the tenant (sla.view: admin, agent). Defaults to Mon-Fri 08:00-18:00 America/Sao_Paulo until configured (is_configured=false)
+GET http://localhost:8000/api/tenant/sla/business-hours
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### SLA - Configure the business hours (sla.manage: admin). working_days are ISO week days (1=Monday..7=Sunday); instants are stored in UTC and evaluated in this timezone. Holidays are out of the MVP
+PUT http://localhost:8000/api/tenant/sla/business-hours
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "timezone": "America/Sao_Paulo",
+    "working_days": [1, 2, 3, 4, 5],
+    "start_time": "08:00",
+    "end_time": "18:00",
+    "warning_threshold_percent": 80
+}
+
+### SLA - Template catalog (Urgent / Medium / Normal), already converted to the business day of the tenant (D+1 = 1 business day)
+GET http://localhost:8000/api/tenant/sla/templates
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### SLA - Import templates (admin). Targets, name and default flag can be adapted; the first policy of a tenant becomes the default. A name that already exists returns 422
+POST http://localhost:8000/api/tenant/sla/templates/import
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "templates": [
+        { "key": "urgent" },
+        { "key": "medium", "first_response_minutes": 180 },
+        { "key": "normal", "name": "Normal (default)", "is_default": true }
+    ]
+}
+
+### SLA - List policies (default first; filters: search, is_active, priority, per_page)
+GET http://localhost:8000/api/tenant/sla-policies?is_active=1&per_page=15
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### SLA - Create a policy (admin). Minutes are business minutes; priority links the policy to a ticket priority (low, medium, high, critical)
+# @name createPolicy
+POST http://localhost:8000/api/tenant/sla-policies
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "name": "Gold support",
+    "criteria": "Customers with a premium contract",
+    "priority": "high",
+    "first_response_minutes": 60,
+    "resolution_minutes": 480
+}
+
+###
+
+@policyId = {{createPolicy.response.body.data.id}}
+
+### SLA - Show a policy
+GET http://localhost:8000/api/tenant/sla-policies/{{policyId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### SLA - Update a policy (admin). The default policy cannot be unset or deactivated: mark another one as default instead
+PUT http://localhost:8000/api/tenant/sla-policies/{{policyId}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "resolution_minutes": 600
+}
+
+### SLA - Make a policy the tenant default (admin). Exactly one default exists per tenant; inactive policies cannot be the default
+POST http://localhost:8000/api/tenant/sla-policies/{{policyId}}/default
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### SLA - Delete a policy (admin). The default policy cannot be deleted; tickets keep their deadlines
+DELETE http://localhost:8000/api/tenant/sla-policies/{{policyId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### SLA - Open a ticket choosing the policy (staff only). Without sla_policy_id the policy of the priority, else the tenant default, frames the ticket
+# The ticket response exposes sla_policy_id, sla_first_response_due_at, sla_resolution_due_at, sla_paused_at,
+# sla_state (none|ok|warning|breached|paused), sla_remaining_minutes and sla_first_response_remaining_minutes (business minutes, negative when overdue)
+POST http://localhost:8000/api/tenant/tickets
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "title": "ERP is down",
+    "description": "Nobody can issue invoices.",
+    "customer_id": 1,
+    "priority": "critical",
+    "sla_policy_id": 1
+}
+
+### SLA - Pause the clock: waiting_client / waiting_part pause it, any other status resumes it adding the paused business time to the deadlines
+POST http://localhost:8000/api/tenant/tickets/1/status
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "status": "waiting_client"
+}
+
+### SLA - Change the priority: the ticket moves to the policy of the new priority (else the default) and the deadlines are recomputed from the opening date
+PUT http://localhost:8000/api/tenant/tickets/1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+{
+    "priority": "critical"
+}
+
+### SLA - Breaches are logged by the scheduled command (every 5 minutes) as internal "sla_breach" timeline entries
+GET http://localhost:8000/api/tenant/tickets/1/timeline?type=sla_breach
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant

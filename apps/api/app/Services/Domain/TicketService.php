@@ -40,7 +40,7 @@ if (!class_exists(TicketService::class)) {
         public static function paginate(User $viewer, array $filters, int $perPage = self::DEFAULT_PER_PAGE): LengthAwarePaginator
         {
             $query = static::visibleTo($viewer)
-                ->with(['department', 'category', 'customer', 'requester', 'assignee', 'tags']);
+                ->with(['department', 'category', 'customer', 'requester', 'assignee', 'tags', 'slaPolicy']);
 
             static::applyFilters($query, $viewer, $filters);
             static::applySorting($query, (string) ($filters['sort'] ?? '-created_at'));
@@ -71,7 +71,7 @@ if (!class_exists(TicketService::class)) {
 
         /**
          * @param array<string, mixed> $data title, description, customer_id, priority, department_id, category_id,
-         *                                   requester_id, assignee_id, tags
+         *                                   requester_id, assignee_id, sla_policy_id, tags
          *
          * @throws AuthorizationException
          * @throws ValidationException
@@ -97,6 +97,7 @@ if (!class_exists(TicketService::class)) {
                     'category_id' => $data['category_id'] ?? null,
                     'customer_id' => $data['customer_id'],
                     'requester_id' => $data['requester_id'] ?? null,
+                    'sla_policy_id' => $data['sla_policy_id'] ?? null,
                 ]);
 
                 static::syncTags($ticket, $data['tags'] ?? null);
@@ -142,12 +143,19 @@ if (!class_exists(TicketService::class)) {
                     'department_id',
                     'category_id',
                 ])));
+
+                $changesPriority = $ticket->isDirty('priority');
+
                 $ticket->save();
 
                 static::syncTags($ticket, $data['tags'] ?? null);
 
                 if ($changesDepartment) {
                     static::dropAssigneeOutsideDepartment($ticket, $actor);
+                }
+
+                if ($changesPriority) {
+                    SlaEnrollmentService::reevaluate($ticket);
                 }
             });
 
@@ -319,8 +327,8 @@ if (!class_exists(TicketService::class)) {
                 throw new AuthorizationException('You can only open tickets for your own customer.');
             }
 
-            if (!empty($data['assignee_id']) || !empty($data['tags'])) {
-                throw new AuthorizationException('Only staff can assign or tag tickets.');
+            if (!empty($data['assignee_id']) || !empty($data['tags']) || !empty($data['sla_policy_id'])) {
+                throw new AuthorizationException('Only staff can assign, tag or choose the SLA of tickets.');
             }
 
             if (isset($data['requester_id']) && (int) $data['requester_id'] !== (int) $actor->getKey()) {
