@@ -2,6 +2,7 @@
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
+    ssr: false,
     modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n', 'nuxt-auth-sanctum'],
     devServer: {
         port: 1803,
@@ -11,7 +12,7 @@ export default defineNuxtConfig({
         origin: process.env.NUXT_PUBLIC_APP_URL || 'http://localhost:1803',
         userStateKey: 'sanctum.user.web',
         globalMiddleware: {
-            enabled: true,
+            enabled: false,
         },
         redirect: {
             onAuthOnly: '/login',

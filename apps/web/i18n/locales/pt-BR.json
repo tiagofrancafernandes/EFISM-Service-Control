@@ -1,6 +1,7 @@
 {
     "app": {
-        "title": "Painel do Tenant"
+        "title": "Painel do Tenant",
+        "portalTitle": "Portal do Cliente"
     },
     "banners": {
         "graceWarningDefault": "Aviso de assinatura: pagamento pendente. Período de tolerância ativo.",
@@ -22,5 +23,54 @@
         "currentMode": "Modo Atual:",
         "modeReadOnly": "Somente Leitura (Bloqueado)",
         "modeFullAccess": "Acesso Completo (Leitura/Escrita)"
+    },
+    "auth": {
+        "title": "Entrar",
+        "subtitle": "Acesse seu espaço de atendimento",
+        "tenant": "Workspace",
+        "tenantHint": "Deixe em branco ao usar o endereço da sua empresa.",
+        "email": "E-mail",
+        "password": "Senha",
+        "submit": "Entrar",
+        "logout": "Sair",
+        "errors": {
+            "emailRequired": "Informe seu e-mail.",
+            "passwordRequired": "Informe sua senha.",
+            "invalidCredentials": "As credenciais informadas estão incorretas.",
+            "tenantNotFound": "Workspace não encontrado.",
+            "unexpected": "Algo deu errado. Tente novamente."
+        }
+    },
+    "roles": {
+        "admin": "Administrador",
+        "agent": "Atendente",
+        "technician": "Técnico",
+        "client": "Cliente"
+    },
+    "menu": {
+        "label": "Menu principal",
+        "dashboard": "Painel",
+        "tickets": "Chamados",
+        "serviceOrders": "Ordens de serviço",
+        "customers": "Clientes",
+        "users": "Usuários",
+        "settings": "Configurações",
+        "myServiceOrders": "Minhas ordens de serviço",
+        "myTickets": "Meus chamados",
+        "faq": "Central de ajuda"
+    },
+    "home": {
+        "agent": {
+            "title": "Central de atendimento",
+            "subtitle": "Chamados e ordens de serviço da sua equipe."
+        },
+        "technician": {
+            "title": "Minhas ordens de serviço",
+            "subtitle": "Ordens atribuídas a você."
+        },
+        "client": {
+            "title": "Meus chamados",
+            "subtitle": "Acompanhe suas solicitações."
+        }
     }
 }

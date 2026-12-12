@@ -1,6 +1,7 @@
 {
     "app": {
-        "title": "Tenant App"
+        "title": "Tenant App",
+        "portalTitle": "Customer Portal"
     },
     "banners": {
         "graceWarningDefault": "Subscription warning: payment pending. Grace period active.",
@@ -22,5 +23,54 @@
         "currentMode": "Current Mode:",
         "modeReadOnly": "Read-Only (Locked)",
         "modeFullAccess": "Full Access (Read/Write)"
+    },
+    "auth": {
+        "title": "Sign in",
+        "subtitle": "Access your service workspace",
+        "tenant": "Workspace",
+        "tenantHint": "Leave empty when using your company address.",
+        "email": "E-mail",
+        "password": "Password",
+        "submit": "Sign in",
+        "logout": "Sign out",
+        "errors": {
+            "emailRequired": "Enter your e-mail.",
+            "passwordRequired": "Enter your password.",
+            "invalidCredentials": "The provided credentials are incorrect.",
+            "tenantNotFound": "Workspace not found.",
+            "unexpected": "Something went wrong. Try again."
+        }
+    },
+    "roles": {
+        "admin": "Administrator",
+        "agent": "Agent",
+        "technician": "Technician",
+        "client": "Customer"
+    },
+    "menu": {
+        "label": "Main menu",
+        "dashboard": "Dashboard",
+        "tickets": "Tickets",
+        "serviceOrders": "Service orders",
+        "customers": "Customers",
+        "users": "Users",
+        "settings": "Settings",
+        "myServiceOrders": "My service orders",
+        "myTickets": "My tickets",
+        "faq": "Help center"
+    },
+    "home": {
+        "agent": {
+            "title": "Service desk",
+            "subtitle": "Tickets and service orders of your team."
+        },
+        "technician": {
+            "title": "My service orders",
+            "subtitle": "Orders assigned to you."
+        },
+        "client": {
+            "title": "My tickets",
+            "subtitle": "Follow your requests."
+        }
     }
 }
