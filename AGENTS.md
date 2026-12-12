@@ -82,7 +82,7 @@ Automated testing is **strictly mandatory** across the monorepo, particularly fo
 
 Every line of code generated must comply with [project-definition.md](project-definition.md) and [UNIVERSAL-CODE-STYLE-RULES.md](UNIVERSAL-CODE-STYLE-RULES.md):
 
-### 1. Back-End (PHP 8.3+ / Laravel 11)
+### 1. Back-End (PHP 8.3+ / Laravel 13)
 - **Language:** Code, variables, methods, comments, and documentation must be written **100% in English**.
 - **Strict Types:** `declare(strict_types=1);` is **mandatory** at the very top of **every PHP file**. Strict types for all arguments and return values.
 - **Domain Services & Architecture:**

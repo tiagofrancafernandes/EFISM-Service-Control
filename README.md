@@ -13,7 +13,7 @@ Enterprise-grade, scalable **Multi-Tenant SaaS Boilerplate** template designed f
 ```text
 boilerplate-saas-multi-tenant/
 ├── apps/
-│   ├── api/                          # Laravel 11 (Central Backend API)
+│   ├── api/                          # Laravel 13 (Central Backend API)
 │   │   ├── app/
 │   │   │   ├── Contracts/            # PaymentGatewayInterface, etc.
 │   │   │   ├── DTOs/                 # Strict typed DTOs (PaymentCustomerDTO, etc.)
@@ -90,7 +90,7 @@ pnpm dev:api    # http://localhost:8000 (Laravel API)
 
 Every contribution strictly follows the project standards defined in [project-definition.md](project-definition.md) and [UNIVERSAL-CODE-STYLE-RULES.md](UNIVERSAL-CODE-STYLE-RULES.md):
 
-1. **Back-end (PHP / Laravel 11):**
+1. **Back-end (PHP / Laravel 13):**
    - **Strict Typing:** `declare(strict_types=1);` on top of every PHP file with explicit types for all parameters and return values.
    - **PSR-12 Compliance:** Continuously validated and fixed via `apps/api/vendor/bin/pint`.
    - **Domain Services:** Declared as `final class` with static methods, wrapped in existence checks (`if (!class_exists(...))`).

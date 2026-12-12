@@ -1,0 +1,73 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+Multi-tenant SaaS boilerplate: a pnpm + Turborepo monorepo with a Laravel 13 API (`apps/api`) and three Nuxt apps (`apps/site`, `apps/web`, `apps/admin`) sharing `packages/ui` and `packages/config`. `backend/` is a symlink to `apps/api` (the `.http` demo path in the docs uses `backend/dev-contents/...`).
+
+Authoritative rules live in [AGENTS.md](AGENTS.md) (also mirrored in [GEMINI.md](GEMINI.md)), [UNIVERSAL-CODE-STYLE-RULES.md](UNIVERSAL-CODE-STYLE-RULES.md) and [tasks/README.md](tasks/README.md). Read them before non-trivial work. `project-definition.md`, referenced by AGENTS.md, does not currently exist in the repo.
+
+## Commands
+
+Run from the repo root unless noted. Requires PHP >= 8.3, PostgreSQL >= 15, Redis >= 7, Node >= 20, pnpm 11.
+
+```bash
+pnpm install && (cd apps/api && composer install)
+cp apps/api/.env.example apps/api/.env && (cd apps/api && php artisan key:generate && php artisan migrate)
+
+pnpm dev            # all Nuxt apps via turbo (site :3000, web :3001, admin :3002)
+pnpm dev:api        # php artisan serve (:8000)
+pnpm build          # turbo build of the Nuxt apps
+pnpm lint           # turbo lint (prettier --check in packages)
+
+pnpm test           # test:php + test:ui
+pnpm test:php       # cd apps/api && php artisan test
+pnpm test:ui        # vitest in packages/ui
+pnpm lint:php       # pint --test
+pnpm format:php     # pint (fix)
+pnpm format         # prettier --write . && pint
+```
+
+Single tests:
+
+```bash
+cd apps/api && php artisan test --filter=TenantSubscriptionMiddlewareTest
+cd apps/api && php artisan test tests/Unit/SubscriptionAccessTest.php
+pnpm --filter=@saas/ui exec vitest run <path-or-name>
+```
+
+`phpunit.xml` does not force SQLite (the lines are commented out), so tests hit the database configured in `apps/api/.env`.
+
+`pnpm pm2:*` scripts manage all apps via `ecosystem.config.cjs`, which uses the Nitro `.output` build if present and falls back to `npm run dev`.
+
+## API architecture (apps/api)
+
+- **Route groups** are registered in `bootstrap/app.php` (not `RouteServiceProvider`), each with its own prefix and middleware:
+  - `routes/public.php` → `/api/public` (no auth)
+  - `routes/tenant.php` → `/api/tenant` + `tenant.subscription` middleware (`EnforceSubscriptionAccess`)
+  - `routes/admin.php` → `/api/admin` (Sanctum)
+  - `routes/infra.php` → mounted under both `/api/infra` and `/infra` (scheduler/queue/artisan webhook-style endpoints backed by `Services/Domain/Infra*Service`)
+  - `routes/api.php` → default `/api` (Sanctum user + preferences)
+- **Multi-tenancy**: `stancl/tenancy` with PostgreSQL schema isolation (`config/tenancy.php`, `Providers/TenancyServiceProvider.php`). Tenant creation runs `CreateDatabase` + `MigrateDatabase` synchronously. Roles/permissions via `spatie/laravel-permission`; auth via Sanctum.
+- **Subscriptions**: access is driven only by `paid_until` / `trial_ends_at` on `Tenant` (`config/subscription.php`: trial days, grace period days, default gateway). `EnforceSubscriptionAccess` returns 403 on write methods when expired and adds the `X-Subscription-Warning` header during grace. `SubscriptionAccessService` holds the rules; `SubscriptionCycleSyncService` + the `subscriptions:check-cycles` command (scheduled daily in `routes/console.php`) sync state.
+- **Payments**: `Contracts/PaymentGatewayInterface` with `Stripe`/`Asaas` adapters in `Services/Payment/Adapters`, selected by `PaymentManager::resolve()`; data moves through typed DTOs in `app/DTOs`.
+- **Enums**: status columns are `VARCHAR(50)`/`SMALLINT` (never native PG ENUM), cast to backed enums in `app/Enums` via model `$casts`.
+
+## Code conventions that differ from Laravel defaults
+
+- Every PHP file starts with `declare(strict_types=1);`; full parameter/return types.
+- Domain services are `final class` with static methods wrapped in `if (!class_exists(X::class)) { ... }` (see `PaymentManager`, `Services/Domain/*`).
+- No `else`, max one level of `if` nesting, explicit braces, early returns, blank lines between logical blocks. Use `static::` not `self::`. No `@` suppression.
+- Use `$request->input('email')`, not `$request->email`.
+- Code, comments and docs in English; 4-space indentation (Pint for PHP, Prettier for the rest).
+- Any new/changed route needs a `*-demo.http` file in `apps/api/dev-contents/demo-requests/`.
+- Every business rule, service, policy and endpoint needs tests covering happy and sad paths (401/403, validation, expired trial/subscription, etc.).
+
+## Frontend
+
+Nuxt apps use Vue 3 Composition API + TypeScript + Tailwind v4. Icons only via `iconify-icon` (`collection:name`). Subscription read-only/grace state is handled by `useSubscription()` from `@saas/ui` plus a global HTTP interceptor reacting to 403 and `X-Subscription-Warning`. For conditional Vue classes use object syntax, never ternaries.
+
+## Task workflow
+
+Work is tracked in `tasks/` (`plans/` → `doing/` → `done/`, plus `paused/`, `drafts/`); only one task may be in `doing/`. Plan files are named `NNN-sequence-title-MMM.md`. Before moving a task to `done/`, `pnpm test:php`, `pnpm test`, `pnpm lint:php`, `pnpm format` and `pnpm build` must pass, then commit with Conventional Commits. Commit messages must not mention Claude.
