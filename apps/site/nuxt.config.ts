@@ -4,21 +4,12 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
-    modules: ['@nuxtjs/i18n', 'nuxt-auth-sanctum', '@nuxt/icon'],
+    modules: ['@nuxtjs/i18n', 'nuxt-auth-sanctum', '@nuxt/icon', '@saas/config/nuxt/devtools-open-in-editor'],
     css: ['~~/assets/css/main.css', '~/assets/css/site.css'],
     vite: {
         plugins: [tailwindcss()],
         server: {
             allowedHosts: true,
-            proxy: {
-                '/__open-in-editor': {
-                    target: [
-                        process.env.OPEN_IN_EDITOR_URL || 'http://host.docker.internal:3333',
-                        `?project_root=${encodeURIComponent(process.cwd())}&editor=${process.env.LAUNCH_EDITOR || 'code'}&dry_run=0`,
-                    ].join(''),
-                    changeOrigin: true,
-                },
-            },
             fs: {
                 strict: false,
             },

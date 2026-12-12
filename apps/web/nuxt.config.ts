@@ -5,7 +5,7 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
     ssr: false,
-    modules: ['@nuxtjs/i18n', 'nuxt-auth-sanctum', '@nuxt/icon'],
+    modules: ['@nuxtjs/i18n', 'nuxt-auth-sanctum', '@nuxt/icon', '@saas/config/nuxt/devtools-open-in-editor'],
     css: ['~/assets/css/main.css'],
     vite: {
         plugins: [tailwindcss()],

@@ -20,6 +20,7 @@
     },
     "devDependencies": {
         "@nuxtjs/i18n": "^10.6.0",
+        "@saas/config": "workspace:*",
         "@tailwindcss/vite": "^4.0.0",
         "@vitejs/plugin-vue": "^6.1.1",
         "@vue/test-utils": "^2.6.0",
