@@ -1,4 +1,4 @@
-name: boilerplate-saas
+name: efism-service-control
 
 services:
     # ==============================================================================
@@ -6,7 +6,7 @@ services:
     # ==============================================================================
     postgres:
         image: postgres:16-alpine
-        container_name: saas_postgres
+        container_name: efism_postgres
         restart: unless-stopped
         environment:
             POSTGRES_DB: ${DB_DATABASE:-dev_boilerplate_saas}
@@ -30,7 +30,7 @@ services:
     # ==============================================================================
     redis:
         image: redis:7-alpine
-        container_name: saas_redis
+        container_name: efism_redis
         restart: unless-stopped
         ports:
             - '${REDIS_PORT:-1020}:6379'
@@ -49,7 +49,7 @@ services:
     # ==============================================================================
     minio:
         image: minio/minio:latest
-        container_name: saas_minio
+        container_name: efism_minio
         restart: unless-stopped
         command: server /data --console-address ":9002"
         environment:
@@ -66,7 +66,7 @@ services:
     # Helper service to initialize the default S3 bucket
     minio-init-bucket:
         image: minio/mc:latest
-        container_name: saas_minio_init
+        container_name: efism_minio_init
         depends_on:
             - minio
         entrypoint: >
@@ -88,7 +88,7 @@ services:
     # ==============================================================================
     # mailpit:
     #   image: axllent/mailpit:latest
-    #   container_name: saas_mailpit
+    #   container_name: efism_mailpit
     #   restart: unless-stopped
     #   ports:
     #     - "1025:1025" # SMTP port (MAIL_PORT=1025)
