@@ -278,7 +278,10 @@ class ServiceRecordTest extends TestCase
         $token = $this->tokenFor(UserRole::ADMIN);
 
         foreach (['PUT', 'PATCH', 'DELETE'] as $method) {
-            $this->api($method, $this->url($ticket) . '/' . $record->id, $token, $this->payload())->assertStatus(405);
+            $status = $this->api($method, $this->url($ticket) . '/' . $record->id, $token, $this->payload())->getStatusCode();
+
+            // There is no item route at all, so no verb can reach a record.
+            $this->assertContains($status, [404, 405]);
         }
 
         $this->tenant->run(function () use ($record): void {

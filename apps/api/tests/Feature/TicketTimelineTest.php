@@ -105,9 +105,6 @@ class TicketTimelineTest extends TestCase
         });
     }
 
-    /**
-     * @param array<string, mixed> $attributes
-     */
     private function entryAt(Ticket $ticket, TimelineEntryType $type, CarbonImmutable $at, string $content): TicketTimeline
     {
         return $this->tenant->run(static function () use ($ticket, $type, $at, $content): TicketTimeline {
@@ -150,8 +147,6 @@ class TicketTimelineTest extends TestCase
             ->assertJsonPath('data.author.id', $agent->id)
             ->assertJsonPath('data.metadata.author_kind', 'staff')
             ->assertJsonPath('data.metadata.first_response', true);
-
-        $ticket->refresh();
 
         $this->assertNotNull($this->tenant->run(static fn () => $ticket->fresh()->first_responded_at));
     }
