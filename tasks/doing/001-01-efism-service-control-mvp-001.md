@@ -22,7 +22,7 @@ Cada item é um arquivo de tarefa em `tasks/doing/` (ou `done/` quando concluíd
 - [ ] 006-01 service-orders-ticket-conversion
 - [ ] 006-02 service-order-field-execution-pdf
 - [x] 007-01 web-auth-role-based-shell
-- [ ] 007-02 web-agent-ticket-screens
+- [x] 007-02 web-agent-ticket-screens
 - [ ] 007-03 technician-pwa-field-execution
 - [x] 007-04 web-tests-pages-middleware
 - [ ] 008-01 client-portal
