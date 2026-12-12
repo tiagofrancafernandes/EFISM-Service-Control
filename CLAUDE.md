@@ -37,7 +37,7 @@ cd apps/api && php artisan test tests/Unit/SubscriptionAccessTest.php
 pnpm --filter=@saas/ui exec vitest run <path-or-name>
 ```
 
-`phpunit.xml` does not force SQLite (the lines are commented out), so tests hit the database configured in `apps/api/.env`.
+Tests run against the PostgreSQL configured in `apps/api/.env` (SQLite is not used) and `RefreshDatabase` **wipes it**: point `DB_DATABASE` at a dedicated `*_test` database. `phpunit.xml` sets `TENANCY_PROVISION_SCHEMA=false`, so `Tenant::create()` only inserts the row. Tests that need real tenant schemas use `Tests\Concerns\InteractsWithTenantSchemas` (no wrapping transaction; it drops tenant schemas and truncates central tables on teardown) and `createTenant()`; run code in a tenant with `$tenant->run(fn () => ...)`.
 
 `pnpm pm2:*` scripts manage all apps via `ecosystem.config.cjs`, which uses the Nitro `.output` build if present and falls back to `npm run dev`.
 
@@ -45,11 +45,11 @@ pnpm --filter=@saas/ui exec vitest run <path-or-name>
 
 - **Route groups** are registered in `bootstrap/app.php` (not `RouteServiceProvider`), each with its own prefix and middleware:
   - `routes/public.php` → `/api/public` (no auth)
-  - `routes/tenant.php` → `/api/tenant` + `tenant.subscription` middleware (`EnforceSubscriptionAccess`)
+  - `routes/tenant.php` → `/api/tenant` + `tenant.identify` (`IdentifyTenant`); inside it, `tenant.subscription` (`EnforceSubscriptionAccess`) guards business routes, while `auth/*` stays reachable for read-only tenants
   - `routes/admin.php` → `/api/admin` (Sanctum)
   - `routes/infra.php` → mounted under both `/api/infra` and `/infra` (scheduler/queue/artisan webhook-style endpoints backed by `Services/Domain/Infra*Service`)
   - `routes/api.php` → default `/api` (Sanctum user + preferences)
-- **Multi-tenancy**: `stancl/tenancy` with PostgreSQL schema isolation (`config/tenancy.php`, `Providers/TenancyServiceProvider.php`). Tenant creation runs `CreateDatabase` + `MigrateDatabase` synchronously. Roles/permissions via `spatie/laravel-permission`; auth via Sanctum.
+- **Multi-tenancy**: `stancl/tenancy` with one PostgreSQL schema per tenant (`config/tenancy.php`, `Providers/TenancyServiceProvider.php`, registered in `bootstrap/providers.php`). Creating a `Tenant` synchronously runs `CreateDatabase` → `MigrateDatabase` (`database/migrations/tenant/`) → `SeedDatabase` (`TenantDatabaseSeeder`); `TENANCY_PROVISION_SCHEMA=false` disables it. **Central** schema: `tenants`, `domains`, `plans` and super-admin users. **Tenant** schema: users, roles/permissions and Sanctum tokens (so the same e-mail may exist in several tenants and tokens only validate in their own tenant). `IdentifyTenant` resolves the tenant by request host (registered domain) or the `X-Tenant-ID` header, returns 404 `TENANT_NOT_FOUND` otherwise, and ends tenancy on terminate. Tenant login: `POST /api/tenant/auth/login` (`TenantAuthService`); `/api/mobile/login` takes `tenant_identifier` and later mobile calls need `X-Tenant-ID`. The knowledge-base tables are still central with a `tenant_id` column (planned to move, see `tasks/plans/009-01-*`).
 - **Subscriptions**: access is driven only by `paid_until` / `trial_ends_at` on `Tenant` (`config/subscription.php`: trial days, grace period days, default gateway). `EnforceSubscriptionAccess` returns 403 on write methods when expired and adds the `X-Subscription-Warning` header during grace. `SubscriptionAccessService` holds the rules; `SubscriptionCycleSyncService` + the `subscriptions:check-cycles` command (scheduled daily in `routes/console.php`) sync state.
 - **Payments**: `Contracts/PaymentGatewayInterface` with `Stripe`/`Asaas` adapters in `Services/Payment/Adapters`, selected by `PaymentManager::resolve()`; data moves through typed DTOs in `app/DTOs`.
 - **Enums**: status columns are `VARCHAR(50)`/`SMALLINT` (never native PG ENUM), cast to backed enums in `app/Enums` via model `$casts`.

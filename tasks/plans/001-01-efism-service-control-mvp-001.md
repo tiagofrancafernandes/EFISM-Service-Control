@@ -1,9 +1,9 @@
-# 📋 Plano Mestre: EFISM Service Control — V1.0 (MVP) & Roadmap
+0# 📋 Plano Mestre: EFISM Service Control — V1.0 (MVP) & Roadmap
 
-**Status:** 🔵 Planning  
-**Prioridade:** `001`  
-**Sequência:** `01`  
-**Versão:** `001`  
+**Status:** 🔵 Planning
+**Prioridade:** `001`
+**Sequência:** `01`
+**Versão:** `001`
 **Objetivo:** Estruturar e implementar o núcleo operacional (MVP V1.0) do **EFISM Service Control**, um SaaS multi-tenant de suporte, atendimento, Ordens de Serviço (OS), SLA, tickets e ITSM, unificando os pilares **Enterprise, Field & IT** em um núcleo único de registro.
 
 ---
