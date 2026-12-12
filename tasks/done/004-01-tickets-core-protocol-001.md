@@ -1,8 +1,9 @@
 # Tarefa: Chamados: Núcleo e Protocolo
 
 **Plano Relacionado:** [001-01-efism-service-control-mvp-001](001-01-efism-service-control-mvp-001.md) — Módulo 2
-**Status:** 🟡 Em Andamento
+**Status:** ✅ Concluído
 **Iniciado em:** 2026-12-12 às 15:31
+**Concluído em:** 2026-12-12 às 16:10
 **Responsável:** Tiago França
 **Prioridade:** `004` | **Sequência:** `01` | **Versão:** `001`
 **Depende de:** 003-01, 003-02
@@ -52,4 +53,9 @@ Núcleo do sistema. Cada chamado recebe um **protocolo** único e sequencial por
 - 2026-12-12 - Testes (feature + unit) escritos e passando; suíte completa executada
 
 ## Resultado Final
-_Preenchido ao concluir._
+- Entregues: enums `TicketStatus`/`TicketPriority`, migrations tenant (`ticket_sequences`, `tickets`), model/factory `Ticket`, `TicketProtocolService`, `TicketService`, `TicketStatusTransitionService`, `TicketAssignmentService`, `TicketLookupService`, eventos (`TicketOpened`, `TicketStatusChanged`, `TicketAssigned`), `TicketPolicy` tipada e registrada, Form Request, Resources (completo e público), controllers, rotas e `tickets-demo.http`.
+- Testes novos: `TicketManagementTest` (abertura, validação, filtros, paginação/ordenação, escopo por papel/departamento, isolamento entre tenants, assinatura expirada), `TicketWorkflowTest` (status e atribuição), `PublicTicketLookupTest` (token/e-mail válidos e inválidos, sem vazamento, throttle, tenants), `TicketAttachmentTest`, `TicketProtocolServiceTest` (sequencial, anual, rollback sem lacunas, tenants independentes, bloqueio de linha concorrente) e `TicketStatusTransitionTest` (matriz 6x6 completa). Testes de customer/department/category/policy migrados para tickets reais.
+- Suíte completa (`php artisan test` equivalente via phpunit): 564 testes passando; Pint passando. Front-end não alterado (`pnpm test`/`pnpm build`/`pnpm format` não se aplicam).
+- Commit: `e7b2da7` (feat(api): add tickets core with protocol, status machine and public lookup).
+- Operação: tenants já existentes precisam rodar as novas migrations de tenant (`ticket_sequences`, `tickets`); nenhuma permissão nova.
+- Próximas tarefas dependentes: 004-02 (timeline e mensagens, `first_responded_at`), 005-01 (SLA, usa `TicketStatusChanged`/`TicketOpened`), 006-01 (conversão em OS).
