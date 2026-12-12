@@ -390,5 +390,111 @@
                 "description": "Companies and contacts."
             }
         }
+    },
+    "portal": {
+        "list": {
+            "label": "Your tickets",
+            "new": "New ticket",
+            "lookup": "Look up a protocol",
+            "empty": "You have not opened any ticket yet.",
+            "emptyFiltered": "No ticket matches these filters.",
+            "updated": "Updated {date}"
+        },
+        "filters": {
+            "search": "Search",
+            "searchPlaceholder": "Protocol or title",
+            "priority": "Priority",
+            "all": "All",
+            "clear": "Clear filters"
+        },
+        "new": {
+            "back": "Back to my tickets",
+            "title": "Open a ticket",
+            "subtitle": "Tell us what is happening. Check the suggested articles: one of them may solve it right away.",
+            "notLinked": "Your account is not linked to a customer yet, so you cannot open tickets. Contact the support team.",
+            "fields": {
+                "title": "Subject",
+                "description": "Description",
+                "category": "Category",
+                "priority": "Priority"
+            },
+            "placeholders": {
+                "title": "Summarize the problem in one line",
+                "description": "What happened? Since when? What have you already tried?"
+            },
+            "hints": {
+                "description": "The more details, the faster we solve it.",
+                "priority": "Choose how urgent it is for you.",
+                "files": "Screenshots, photos, audio or PDF, up to 10 MB each."
+            },
+            "submit": "Send ticket"
+        },
+        "suggestions": {
+            "heading": "These articles may help",
+            "question": "Did these articles solve your problem?",
+            "solved": "Yes, problem solved",
+            "continue": "No, open the ticket"
+        },
+        "validation": {
+            "titleRequired": "Enter a subject.",
+            "titleTooLong": "The subject is too long (max. 255 characters).",
+            "descriptionRequired": "Describe the problem.",
+            "descriptionTooLong": "The description is too long (max. 20,000 characters).",
+            "filesTooMany": "You can attach up to 5 files.",
+            "fileTooLarge": "Each file can have up to 10 MB.",
+            "fileType": "Send an image, an audio file or a PDF.",
+            "protocolRequired": "Enter the protocol.",
+            "tokenRequired": "Enter the access token."
+        },
+        "detail": {
+            "back": "Back to my tickets",
+            "created": "Ticket {protocol} opened. We will keep you posted here.",
+            "uploadFailed": "The ticket was opened, but some files could not be attached. Attach them again below.",
+            "opened": "Opened",
+            "firstResponseDue": "First response",
+            "resolutionDue": "Expected resolution",
+            "answered": "Answered {date}",
+            "resolvedAt": "Resolved {date}",
+            "closed": "This ticket is closed. Open a new ticket if you still need help."
+        },
+        "progress": {
+            "heading": "Progress",
+            "step": {
+                "received": "Received",
+                "analysis": "In analysis",
+                "technician": "Technician on the way",
+                "completed": "Completed"
+            },
+            "state": {
+                "done": "done",
+                "current": "current step",
+                "upcoming": "upcoming"
+            },
+            "waitingClient": "We are waiting for your answer to continue.",
+            "scheduled": "Visit scheduled for {date}"
+        },
+        "lookup": {
+            "title": "Look up by protocol",
+            "subtitle": "Follow any ticket with its protocol and the e-mail registered on it or its access token.",
+            "protocol": "Protocol",
+            "proofLabel": "Proof of ownership",
+            "proofEmail": "Registered e-mail",
+            "proofToken": "Access token",
+            "email": "E-mail",
+            "token": "Access token",
+            "submit": "Look up",
+            "notFound": "We found no ticket with these data. Check the protocol and the e-mail or token.",
+            "authorClient": "Requester",
+            "authorStaff": "Support team"
+        },
+        "faq": {
+            "title": "Help center",
+            "subtitle": "Answers to the most common questions.",
+            "search": "Search articles",
+            "searchPlaceholder": "Type and press Enter",
+            "category": "Category",
+            "empty": "No article found.",
+            "stillNeedHelp": "Still need help? Open a ticket"
+        }
     }
 }

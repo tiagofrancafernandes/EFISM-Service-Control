@@ -390,5 +390,111 @@
                 "description": "Empresas e contatos."
             }
         }
+    },
+    "portal": {
+        "list": {
+            "label": "Seus chamados",
+            "new": "Novo chamado",
+            "lookup": "Consultar protocolo",
+            "empty": "Você ainda não abriu nenhum chamado.",
+            "emptyFiltered": "Nenhum chamado corresponde a estes filtros.",
+            "updated": "Atualizado em {date}"
+        },
+        "filters": {
+            "search": "Buscar",
+            "searchPlaceholder": "Protocolo ou título",
+            "priority": "Prioridade",
+            "all": "Todos",
+            "clear": "Limpar filtros"
+        },
+        "new": {
+            "back": "Voltar para meus chamados",
+            "title": "Abrir chamado",
+            "subtitle": "Conte o que está acontecendo. Veja os artigos sugeridos: um deles pode resolver na hora.",
+            "notLinked": "Sua conta ainda não está vinculada a um cliente, por isso não é possível abrir chamados. Fale com a equipe de suporte.",
+            "fields": {
+                "title": "Assunto",
+                "description": "Descrição",
+                "category": "Categoria",
+                "priority": "Prioridade"
+            },
+            "placeholders": {
+                "title": "Resuma o problema em uma linha",
+                "description": "O que aconteceu? Desde quando? O que você já tentou?"
+            },
+            "hints": {
+                "description": "Quanto mais detalhes, mais rápido resolvemos.",
+                "priority": "Escolha o quão urgente é para você.",
+                "files": "Prints, fotos, áudio ou PDF, até 10 MB cada."
+            },
+            "submit": "Enviar chamado"
+        },
+        "suggestions": {
+            "heading": "Estes artigos podem ajudar",
+            "question": "Estes artigos resolveram o seu problema?",
+            "solved": "Sim, problema resolvido",
+            "continue": "Não, abrir o chamado"
+        },
+        "validation": {
+            "titleRequired": "Informe o assunto.",
+            "titleTooLong": "O assunto é muito longo (máx. 255 caracteres).",
+            "descriptionRequired": "Descreva o problema.",
+            "descriptionTooLong": "A descrição é muito longa (máx. 20.000 caracteres).",
+            "filesTooMany": "Você pode anexar até 5 arquivos.",
+            "fileTooLarge": "Cada arquivo pode ter até 10 MB.",
+            "fileType": "Envie uma imagem, um áudio ou um PDF.",
+            "protocolRequired": "Informe o protocolo.",
+            "tokenRequired": "Informe o token de acesso."
+        },
+        "detail": {
+            "back": "Voltar para meus chamados",
+            "created": "Chamado {protocol} aberto. Vamos manter você informado por aqui.",
+            "uploadFailed": "O chamado foi aberto, mas alguns arquivos não puderam ser anexados. Anexe-os novamente abaixo.",
+            "opened": "Aberto em",
+            "firstResponseDue": "Primeira resposta",
+            "resolutionDue": "Previsão de resolução",
+            "answered": "Respondido em {date}",
+            "resolvedAt": "Resolvido em {date}",
+            "closed": "Este chamado está encerrado. Abra um novo chamado se ainda precisar de ajuda."
+        },
+        "progress": {
+            "heading": "Andamento",
+            "step": {
+                "received": "Recebido",
+                "analysis": "Em análise",
+                "technician": "Técnico em deslocamento",
+                "completed": "Concluído"
+            },
+            "state": {
+                "done": "concluída",
+                "current": "etapa atual",
+                "upcoming": "próxima"
+            },
+            "waitingClient": "Estamos aguardando a sua resposta para continuar.",
+            "scheduled": "Visita agendada para {date}"
+        },
+        "lookup": {
+            "title": "Consulta por protocolo",
+            "subtitle": "Acompanhe um chamado com o protocolo e o e-mail cadastrado nele ou o token de acesso.",
+            "protocol": "Protocolo",
+            "proofLabel": "Comprovação de titularidade",
+            "proofEmail": "E-mail cadastrado",
+            "proofToken": "Token de acesso",
+            "email": "E-mail",
+            "token": "Token de acesso",
+            "submit": "Consultar",
+            "notFound": "Não encontramos chamado com estes dados. Confira o protocolo e o e-mail ou token.",
+            "authorClient": "Solicitante",
+            "authorStaff": "Equipe de suporte"
+        },
+        "faq": {
+            "title": "Central de ajuda",
+            "subtitle": "Respostas para as dúvidas mais comuns.",
+            "search": "Buscar artigos",
+            "searchPlaceholder": "Digite e pressione Enter",
+            "category": "Categoria",
+            "empty": "Nenhum artigo encontrado.",
+            "stillNeedHelp": "Ainda precisa de ajuda? Abra um chamado"
+        }
     }
 }
