@@ -135,4 +135,26 @@ describe('createHttpClient interceptors', () => {
         expect(await client.delete('/api/x')).toBeNull();
         await expect(client.get('/api/x')).rejects.toMatchObject({ status: 500, data: 'boom' });
     });
+
+    it('sends FormData untouched, without forcing a JSON content type', async () => {
+        const fetchImpl = vi.fn().mockResolvedValue(jsonResponse(201, { data: { id: 1 } }));
+        const form = new FormData();
+
+        form.append('content', 'hello');
+
+        await build(fetchImpl).post('/api/upload', form);
+
+        const [, init] = fetchImpl.mock.calls[0];
+
+        expect(init.body).toBe(form);
+        expect(init.headers['Content-Type']).toBeUndefined();
+    });
+
+    it('serialises array query values as comma lists and skips empty arrays', async () => {
+        const fetchImpl = vi.fn().mockResolvedValue(jsonResponse(200, {}));
+
+        await build(fetchImpl).get('/api/list', { query: { status: ['open', 'in_progress'], tag: [], page: 2 } });
+
+        expect(fetchImpl.mock.calls[0][0]).toBe('http://api.test/api/list?status=open%2Cin_progress&page=2');
+    });
 });

@@ -59,6 +59,14 @@ const MENU_ITEMS: MenuItem[] = [
     },
     { key: 'admin.users', labelKey: 'menu.users', icon: 'tabler:user-cog', to: '/agent/admin/users', roles: ['admin'] },
     {
+        key: 'admin.departments',
+        labelKey: 'menu.departments',
+        icon: 'tabler:building',
+        to: '/agent/admin/departments',
+        roles: ['admin'],
+    },
+    { key: 'admin.sla', labelKey: 'menu.sla', icon: 'tabler:clock-check', to: '/agent/admin/sla', roles: ['admin'] },
+    {
         key: 'admin.settings',
         labelKey: 'menu.settings',
         icon: 'tabler:settings',

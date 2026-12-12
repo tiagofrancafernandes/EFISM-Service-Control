@@ -69,6 +69,13 @@ export function configureAuthSession(config: AuthSessionConfig): HttpClient {
     return client;
 }
 
+/**
+ * The configured HTTP client (token, tenant header and interceptors already wired). Business composables use it.
+ */
+export function useHttpClient(): HttpClient {
+    return requireClient();
+}
+
 export function useAuthSession() {
     const isAuthenticated = computed(() => token.value !== null);
     const role = computed(() => resolvePrimaryRole(user.value?.roles ?? []));

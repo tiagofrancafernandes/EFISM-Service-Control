@@ -2,7 +2,7 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export interface HttpRequestOptions {
     body?: unknown;
-    query?: Record<string, string | number | boolean | undefined>;
+    query?: Record<string, string | number | boolean | Array<string | number> | undefined>;
     /** When false, the bearer token is not sent and 401 does not trigger the unauthorized handler. */
     authenticated?: boolean;
 }
@@ -50,6 +50,14 @@ function buildUrl(baseUrl: string, path: string, query?: HttpRequestOptions['que
 
     for (const [key, value] of Object.entries(query ?? {})) {
         if (value === undefined) {
+            continue;
+        }
+
+        if (Array.isArray(value)) {
+            if (value.length > 0) {
+                params.set(key, value.join(','));
+            }
+
             continue;
         }
 
@@ -117,7 +125,12 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
 
         const init: RequestInit = { method, headers };
 
-        if (requestOptions.body !== undefined) {
+        if (requestOptions.body instanceof FormData) {
+            // The browser sets the multipart Content-Type (with boundary) itself.
+            init.body = requestOptions.body;
+        }
+
+        if (requestOptions.body !== undefined && !(requestOptions.body instanceof FormData)) {
             headers['Content-Type'] = 'application/json';
             init.body = JSON.stringify(requestOptions.body);
         }
