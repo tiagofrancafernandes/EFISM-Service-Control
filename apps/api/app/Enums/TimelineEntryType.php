@@ -15,6 +15,7 @@ enum TimelineEntryType: string
     case ASSIGNMENT = 'assignment';
     case ATTACHMENT = 'attachment';
     case OS_CONVERTED = 'os_converted';
+    case OS_STARTED = 'os_started';
     case OS_COMPLETED = 'os_completed';
     case OS_CANCELLED = 'os_cancelled';
     case SERVICE_RECORD = 'service_record';
@@ -37,6 +38,7 @@ enum TimelineEntryType: string
             static::INTERNAL_NOTE,
             static::ASSIGNMENT,
             static::OS_CONVERTED,
+            static::OS_STARTED,
             static::OS_COMPLETED,
             static::OS_CANCELLED,
             static::SERVICE_RECORD,

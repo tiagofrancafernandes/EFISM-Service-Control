@@ -96,6 +96,24 @@ Route::middleware('tenant.subscription')->group(static function (): void {
         Route::post('service-orders/{service_order}/start', [ServiceOrderController::class, 'start'])
             ->whereNumber('service_order')
             ->name('tenant.service-orders.start');
+        Route::put('service-orders/{service_order}/draft', [ServiceOrderController::class, 'draft'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.draft');
+        Route::get('service-orders/{service_order}/photos', [ServiceOrderController::class, 'photos'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.photos.index');
+        Route::post('service-orders/{service_order}/photos', [ServiceOrderController::class, 'storePhoto'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.photos.store');
+        Route::delete('service-orders/{service_order}/photos/{attachment}', [ServiceOrderController::class, 'destroyPhoto'])
+            ->whereNumber(['service_order', 'attachment'])
+            ->name('tenant.service-orders.photos.destroy');
+        Route::put('service-orders/{service_order}/signature', [ServiceOrderController::class, 'signature'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.signature');
+        Route::get('service-orders/{service_order}/pdf', [ServiceOrderController::class, 'pdf'])
+            ->whereNumber('service_order')
+            ->name('tenant.service-orders.pdf');
         Route::post('service-orders/{service_order}/complete', [ServiceOrderController::class, 'complete'])
             ->whereNumber('service_order')
             ->name('tenant.service-orders.complete');

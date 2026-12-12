@@ -42,6 +42,16 @@ return [
     ],
 
     /*
+    | Field execution of service orders (task 006-02): photo limits and signature constraints.
+    */
+    'service_order' => [
+        'photo_mimetypes' => ['image/jpeg', 'image/png', 'image/webp'],
+        'max_photos_per_kind' => (int) env('SERVICE_ORDER_MAX_PHOTOS_PER_KIND', 10),
+        'signature_max_kb' => (int) env('SERVICE_ORDER_SIGNATURE_MAX_KB', 512),
+        'checklist_max_items' => 50,
+    ],
+
+    /*
     | Models that can receive attachments, keyed by the alias exposed by the API (also used as morph alias).
     | `ticket_timeline` holds the files sent with a reply or note (read-only through the attachments API).
     | `service_order` receives the before/after photos of the field execution (task 006-02).

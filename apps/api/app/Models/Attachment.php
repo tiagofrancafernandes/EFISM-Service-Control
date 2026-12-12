@@ -27,6 +27,7 @@ class Attachment extends Model
         'mime_type',
         'size',
         'uploaded_by',
+        'kind',
     ];
 
     /**

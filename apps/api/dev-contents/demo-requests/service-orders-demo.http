@@ -74,6 +74,8 @@ Authorization: Bearer {{token}}
 X-Tenant-ID: demo_tenant
 
 ### Complete the order (assigned technician only; resolves the ticket when it was the last active order)
+# Requires a technical report, the client signature and every required checklist item checked (422 otherwise);
+# 409 when the order is already completed. Generates the PDF. See service-order-execution-demo.http for the full field flow.
 POST http://localhost:8000/api/tenant/service-orders/{{orderId}}/complete
 Accept: application/json
 Authorization: Bearer {{token}}

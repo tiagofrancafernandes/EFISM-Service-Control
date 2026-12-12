@@ -25,6 +25,7 @@ class AttachmentResource extends JsonResource
             'original_name' => $this->original_name,
             'mime_type' => $this->mime_type,
             'size' => $this->size,
+            'kind' => $this->kind,
             'uploaded_by' => $this->whenLoaded('uploader', fn (): ?array => $this->uploader === null ? null : [
                 'id' => $this->uploader->id,
                 'name' => $this->uploader->name,

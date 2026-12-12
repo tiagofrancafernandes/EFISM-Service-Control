@@ -1,0 +1,100 @@
+### Service order field execution (technician) - login as a user with the technician role
+# @name login
+POST http://localhost:8000/api/tenant/auth/login
+Accept: application/json
+Content-Type: application/json
+X-Tenant-ID: demo_tenant
+
+{
+    "email": "technician@mail.com",
+    "password": "power@123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+@orderId = 1
+@photoId = 1
+
+### 1. Start the visit (assigned technician only; 409 when the order is already completed). Writes `os_started` on the ticket timeline.
+POST http://localhost:8000/api/tenant/service-orders/{{orderId}}/start
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### 2. Save the draft (only while in_progress). Only the keys sent are changed; `null` clears them.
+# checklist item: label (required), checked (required, boolean), required (optional boolean), note (optional), id (optional client id)
+# 422 for invalid checklist; 409 when completed; 403 for another technician.
+PUT http://localhost:8000/api/tenant/service-orders/{{orderId}}/draft
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{
+    "technical_report": "Replaced the fuser unit and cleaned the paper path.",
+    "checklist": [
+        { "id": "power-off", "label": "Power off the device", "checked": true, "required": true },
+        { "id": "fuser", "label": "Replace the fuser", "checked": true, "required": true, "note": "Part #44" },
+        { "id": "rollers", "label": "Clean the rollers", "checked": false }
+    ]
+}
+
+### 3. Upload a photo (multipart). kind: before | after. JPEG, PNG or WebP; at most 10 per kind.
+POST http://localhost:8000/api/tenant/service-orders/{{orderId}}/photos
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: multipart/form-data; boundary=EfismBoundary
+
+--EfismBoundary
+Content-Disposition: form-data; name="kind"
+
+before
+--EfismBoundary
+Content-Disposition: form-data; name="file"; filename="before.jpg"
+Content-Type: image/jpeg
+
+< ./files/before.jpg
+--EfismBoundary--
+
+### 3b. List the photos (before/after) of the order
+GET http://localhost:8000/api/tenant/service-orders/{{orderId}}/photos
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### 3c. Delete a photo (only while in_progress)
+DELETE http://localhost:8000/api/tenant/service-orders/{{orderId}}/photos/{{photoId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+
+### 4. Collect the client signature (PNG in base64, plain or as a data URI; max 512 KB). Replaces any previous signature.
+PUT http://localhost:8000/api/tenant/service-orders/{{orderId}}/signature
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{
+    "signature": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==",
+    "signer_name": "Jane Client"
+}
+
+### 5. Complete the order. report + checklist may also be sent here (saved as a draft first).
+# 422: missing technical_report, missing signature or unchecked required checklist items;
+# 409: already completed. On success the PDF is generated, linked to the order and the ticket is updated.
+POST http://localhost:8000/api/tenant/service-orders/{{orderId}}/complete
+Accept: application/json
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant
+Content-Type: application/json
+
+{}
+
+### 6. Download the PDF (assigned technician, agents/admins within scope, and the requesting client). 404 until completed.
+GET http://localhost:8000/api/tenant/service-orders/{{orderId}}/pdf
+Accept: application/pdf
+Authorization: Bearer {{token}}
+X-Tenant-ID: demo_tenant

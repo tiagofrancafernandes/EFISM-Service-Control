@@ -41,6 +41,11 @@ class ServiceOrderResource extends JsonResource
             'started_at' => $this->started_at?->toIso8601String(),
             'completed_at' => $this->completed_at?->toIso8601String(),
             'cancelled_at' => $this->cancelled_at?->toIso8601String(),
+            'has_signature' => $this->client_signature_path !== null,
+            'client_signer_name' => $this->client_signer_name,
+            'client_signed_at' => $this->client_signed_at?->toIso8601String(),
+            'report_available' => $this->report_pdf_path !== null,
+            'report_generated_at' => $this->report_pdf_generated_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
             'ticket' => $this->whenLoaded('ticket', fn (): ?array => $this->ticket === null ? null : [

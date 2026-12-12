@@ -154,11 +154,17 @@ if (!class_exists(ServiceOrderService::class)) {
             return DB::transaction(static function () use ($order, $actor): ServiceOrder {
                 $locked = static::lock($order);
 
+                ServiceOrderExecutionService::guardNotCompleted($locked);
                 static::guardTransition($locked, ServiceOrderStatus::IN_PROGRESS);
 
                 $locked->status = ServiceOrderStatus::IN_PROGRESS;
                 $locked->started_at = now()->utc();
                 $locked->save();
+
+                TicketTimelineService::recordOsStarted($locked->ticket()->firstOrFail(), $actor, [
+                    'service_order_id' => $locked->getKey(),
+                    'code' => $locked->code,
+                ]);
 
                 static::moveTicketToInProgress($locked, $actor);
 
@@ -167,38 +173,50 @@ if (!class_exists(ServiceOrderService::class)) {
         }
 
         /**
-         * @param array<string, mixed> $data technical_report (optional)
+         * Completes an order in progress. `technical_report` and `checklist` sent here are saved first (the same
+         * as a draft); the technical report, the client signature and the required checklist items are mandatory.
+         * The PDF is generated inside the transaction, so a failure leaves the order in progress and no file behind.
+         *
+         * @param array<string, mixed> $data technical_report, checklist (both optional)
          *
          * @throws ValidationException
          * @throws Throwable
          */
         public static function complete(ServiceOrder $order, User $actor, array $data = []): ServiceOrder
         {
-            return DB::transaction(static function () use ($order, $actor, $data): ServiceOrder {
-                $locked = static::lock($order);
+            $writtenPath = null;
 
-                static::guardTransition($locked, ServiceOrderStatus::COMPLETED);
+            try {
+                return DB::transaction(static function () use ($order, $actor, $data, &$writtenPath): ServiceOrder {
+                    $locked = static::lock($order);
 
-                $locked->status = ServiceOrderStatus::COMPLETED;
-                $locked->completed_at = now()->utc();
+                    ServiceOrderExecutionService::guardInProgress($locked);
+                    ServiceOrderExecutionService::applyDraft($locked, $data);
+                    ServiceOrderExecutionService::guardReadyToComplete($locked);
 
-                if (isset($data['technical_report'])) {
-                    $locked->technical_report = (string) $data['technical_report'];
-                }
+                    $locked->status = ServiceOrderStatus::COMPLETED;
+                    $locked->completed_at = now()->utc();
 
-                $locked->save();
+                    $writtenPath = ServiceOrderPdfService::generate($locked);
 
-                $ticket = $locked->ticket()->firstOrFail();
+                    $locked->save();
 
-                TicketTimelineService::recordOsCompleted($ticket, $actor, [
-                    'service_order_id' => $locked->getKey(),
-                    'code' => $locked->code,
-                ]);
+                    $ticket = $locked->ticket()->firstOrFail();
 
-                static::resolveTicketWhenLastOrderEnds($locked, $actor);
+                    TicketTimelineService::recordOsCompleted($ticket, $actor, [
+                        'service_order_id' => $locked->getKey(),
+                        'code' => $locked->code,
+                    ]);
 
-                return $locked->load(static::RELATIONS);
-            });
+                    static::resolveTicketWhenLastOrderEnds($locked, $actor);
+
+                    return $locked->load(static::RELATIONS);
+                });
+            } catch (Throwable $exception) {
+                ServiceOrderExecutionService::discardFile($writtenPath);
+
+                throw $exception;
+            }
         }
 
         /**

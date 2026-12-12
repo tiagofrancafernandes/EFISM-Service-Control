@@ -189,6 +189,14 @@ if (!class_exists(TicketTimelineService::class)) {
         /**
          * @param array<string, mixed> $metadata e.g. the service order id and code
          */
+        public static function recordOsStarted(Ticket $ticket, ?User $actor, array $metadata = []): TicketTimeline
+        {
+            return static::write($ticket, TimelineEntryType::OS_STARTED, $actor, null, $metadata);
+        }
+
+        /**
+         * @param array<string, mixed> $metadata e.g. the service order id and code
+         */
         public static function recordOsCompleted(Ticket $ticket, ?User $actor, array $metadata = []): TicketTimeline
         {
             return static::write($ticket, TimelineEntryType::OS_COMPLETED, $actor, null, $metadata);

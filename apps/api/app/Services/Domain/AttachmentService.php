@@ -72,7 +72,7 @@ if (!class_exists(AttachmentService::class)) {
         /**
          * @throws Throwable
          */
-        public static function store(UploadedFile $file, Model $attachable, ?User $uploader): Attachment
+        public static function store(UploadedFile $file, Model $attachable, ?User $uploader, ?string $kind = null): Attachment
         {
             $disk = static::disk();
             $extension = $file->extension();
@@ -95,6 +95,7 @@ if (!class_exists(AttachmentService::class)) {
                     'mime_type' => (string) $file->getMimeType(),
                     'size' => (int) $file->getSize(),
                     'uploaded_by' => $uploader?->getKey(),
+                    'kind' => $kind,
                 ]);
             } catch (Throwable $exception) {
                 Storage::disk($disk)->delete($path);

@@ -912,6 +912,7 @@ class TicketTimelineTest extends TestCase
             TimelineEntryType::INTERNAL_NOTE,
             TimelineEntryType::ASSIGNMENT,
             TimelineEntryType::OS_CONVERTED,
+            TimelineEntryType::OS_STARTED,
             TimelineEntryType::OS_COMPLETED,
             TimelineEntryType::OS_CANCELLED,
             TimelineEntryType::SERVICE_RECORD,

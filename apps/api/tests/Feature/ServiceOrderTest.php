@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Services\Domain\ServiceOrderConversionService;
 use App\Services\Domain\TicketTimelineService;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\Concerns\InteractsWithTenantSchemas;
@@ -34,7 +35,25 @@ class ServiceOrderTest extends TestCase
     {
         parent::setUp();
 
+        config(['attachments.disk' => 'attachments-test']);
+        Storage::fake('attachments-test');
+
         $this->tenant = $this->createTenant();
+    }
+
+    /**
+     * Attributes that satisfy the completion rules (technical report and client signature).
+     *
+     * @return array<string, mixed>
+     */
+    private function completionReady(): array
+    {
+        return [
+            'technical_report' => 'Replaced the fuser unit.',
+            'client_signature_path' => 'tenants/test/signature.png',
+            'client_signer_name' => 'Jane Client',
+            'client_signed_at' => now()->utc(),
+        ];
     }
 
     /**
@@ -978,14 +997,14 @@ class ServiceOrderTest extends TestCase
 
         $this->api('POST', 'service-orders/' . $order->id . '/start', $this->tokenOf($technician))->assertOk();
 
-        $this->assertSame([], $this->timelineTypes($ticket));
+        $this->assertSame(['os_started'], $this->timelineTypes($ticket));
     }
 
     public function testCompletingTheLastActiveOrderResolvesTheTicketHappyPath(): void
     {
         $technician = $this->userFor(UserRole::TECHNICIAN);
         $ticket = $this->ticket(['status' => TicketStatus::IN_PROGRESS]);
-        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS]);
+        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS] + $this->completionReady());
 
         $this->api('POST', 'service-orders/' . $order->id . '/complete', $this->tokenOf($technician), [
             'technical_report' => 'Replaced the fuser unit.',
@@ -1026,7 +1045,7 @@ class ServiceOrderTest extends TestCase
     {
         $technician = $this->userFor(UserRole::TECHNICIAN);
         $ticket = $this->ticket(['status' => $status]);
-        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS]);
+        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS] + $this->completionReady());
 
         $this->api('POST', 'service-orders/' . $order->id . '/complete', $this->tokenOf($technician))->assertOk();
 
@@ -1037,7 +1056,7 @@ class ServiceOrderTest extends TestCase
     {
         $technician = $this->userFor(UserRole::TECHNICIAN);
         $ticket = $this->ticket(['status' => TicketStatus::IN_PROGRESS]);
-        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS]);
+        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS] + $this->completionReady());
         $this->order($ticket, ['status' => ServiceOrderStatus::PENDING]);
 
         $this->api('POST', 'service-orders/' . $order->id . '/complete', $this->tokenOf($technician))->assertOk();
@@ -1050,7 +1069,7 @@ class ServiceOrderTest extends TestCase
     {
         $technician = $this->userFor(UserRole::TECHNICIAN);
         $ticket = $this->ticket(['status' => TicketStatus::IN_PROGRESS]);
-        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS]);
+        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS] + $this->completionReady());
         $this->order($ticket, ['status' => ServiceOrderStatus::CANCELLED]);
 
         $this->api('POST', 'service-orders/' . $order->id . '/complete', $this->tokenOf($technician))->assertOk();
@@ -1064,7 +1083,7 @@ class ServiceOrderTest extends TestCase
 
         foreach ([TicketStatus::RESOLVED, TicketStatus::CLOSED] as $status) {
             $ticket = $this->ticket(['status' => $status]);
-            $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS]);
+            $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS] + $this->completionReady());
 
             $this->api('POST', 'service-orders/' . $order->id . '/complete', $this->tokenOf($technician))->assertOk();
 
@@ -1077,7 +1096,7 @@ class ServiceOrderTest extends TestCase
     {
         $technician = $this->userFor(UserRole::TECHNICIAN);
         $ticket = $this->ticket(['status' => TicketStatus::IN_PROGRESS]);
-        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS]);
+        $order = $this->order($ticket, ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::IN_PROGRESS] + $this->completionReady());
 
         $this->tenant->run(function () use ($order, $technician): void {
             TicketTimeline::creating(static function (): void {
@@ -1105,13 +1124,17 @@ class ServiceOrderTest extends TestCase
         $technician = $this->userFor(UserRole::TECHNICIAN);
         $token = $this->tokenOf($technician);
 
-        foreach ([ServiceOrderStatus::PENDING, ServiceOrderStatus::SCHEDULED, ServiceOrderStatus::COMPLETED, ServiceOrderStatus::CANCELLED] as $status) {
+        foreach ([ServiceOrderStatus::PENDING, ServiceOrderStatus::SCHEDULED, ServiceOrderStatus::CANCELLED] as $status) {
             $order = $this->order($this->ticket(), ['technician_id' => $technician->id, 'status' => $status]);
 
             $this->api('POST', 'service-orders/' . $order->id . '/complete', $token)
                 ->assertUnprocessable()
                 ->assertJsonValidationErrors(['status']);
         }
+
+        $completed = $this->order($this->ticket(), ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::COMPLETED]);
+
+        $this->api('POST', 'service-orders/' . $completed->id . '/complete', $token)->assertStatus(409);
     }
 
     public function testStartingRequiresPendingOrScheduledSadPath(): void
@@ -1119,13 +1142,17 @@ class ServiceOrderTest extends TestCase
         $technician = $this->userFor(UserRole::TECHNICIAN);
         $token = $this->tokenOf($technician);
 
-        foreach ([ServiceOrderStatus::IN_PROGRESS, ServiceOrderStatus::COMPLETED, ServiceOrderStatus::CANCELLED] as $status) {
+        foreach ([ServiceOrderStatus::IN_PROGRESS, ServiceOrderStatus::CANCELLED] as $status) {
             $order = $this->order($this->ticket(), ['technician_id' => $technician->id, 'status' => $status]);
 
             $this->api('POST', 'service-orders/' . $order->id . '/start', $token)
                 ->assertUnprocessable()
                 ->assertJsonValidationErrors(['status']);
         }
+
+        $completed = $this->order($this->ticket(), ['technician_id' => $technician->id, 'status' => ServiceOrderStatus::COMPLETED]);
+
+        $this->api('POST', 'service-orders/' . $completed->id . '/start', $token)->assertStatus(409);
     }
 
     public function testCompleteValidatesTheReportSadPath(): void
