@@ -5,7 +5,7 @@
     "private": true,
     "scripts": {
         "build": "nuxt build",
-        "dev": "nuxt dev --port 1802",
+        "dev": "npx -y cross-env LAUNCH_EDITOR=antigravity NUXT_IGNORE_LOCK=1 nuxt dev --takeover --host 0.0.0.0 --port 1802",
         "generate": "nuxt generate",
         "preview": "nuxt preview",
         "postinstall": "nuxt prepare"

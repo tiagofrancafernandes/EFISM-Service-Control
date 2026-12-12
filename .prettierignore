@@ -16,6 +16,9 @@ coverage/
 package-lock.json
 pnpm-lock.yaml
 
+*.yaml
+*.yml
+
 # Database
 *.db
 *.sqlite

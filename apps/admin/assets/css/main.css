@@ -1,1 +1,9 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme-category='dark'], [data-theme-category='dark'] *));
+
+@layer base {
+    button:not([disabled]) {
+        @apply cursor-pointer;
+    }
+}
