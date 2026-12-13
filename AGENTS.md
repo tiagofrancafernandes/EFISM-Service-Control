@@ -117,6 +117,7 @@ Every line of code generated must comply with [project-definition.md](project-de
 - **Multi-Tenancy:**
   - Schema isolation in PostgreSQL via `stancl/tenancy` (`PostgreSQLSchemaManager`).
   - Access control and roles via `spatie/laravel-permission`.
+  - Business tables (tickets, timeline, SLA, service orders, FAQ, attachments) live in the **tenant schema** (`database/migrations/tenant/`); run `php artisan tenants:migrate` for existing tenants after pulling new migrations. Tests needing real schemas use `Tests\Concerns\InteractsWithTenantSchemas`; `MvpEndToEndFlowTest` is the reference for end-to-end and two-tenant isolation scenarios.
 - **Payment & Subscriptions:**
   - Agnostic adapter pattern via `PaymentGatewayInterface`.
   - Access cycle dictated strictly by `paid_until` and `trial_ends_at`.

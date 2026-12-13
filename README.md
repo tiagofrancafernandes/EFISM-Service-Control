@@ -80,9 +80,13 @@ Configure `apps/api/.env` with your PostgreSQL, Redis, Mailpit, and S3 credentia
 ### 3. Run Database Migrations
 ```bash
 cd apps/api
-php artisan migrate
+php artisan migrate           # central schema (tenants, domains, plans, super-admins)
+php artisan tenants:migrate   # tenant schemas (tickets, SLA, service orders, FAQ...) - rerun after every update
+php artisan db:seed           # demo data (local/testing only)
 cd ../..
 ```
+
+New tenants get their schema migrated and seeded (roles/permissions) automatically when created.
 
 ### 4. Start Development Servers
 ```bash
@@ -95,6 +99,12 @@ pnpm dev:web    # http://localhost:3001 (Tenant App)
 pnpm dev:admin  # http://localhost:3002 (Super Admin)
 pnpm dev:api    # http://localhost:8000 (Laravel API)
 ```
+
+---
+
+## ✅ MVP Flow (validated end to end)
+
+Client consults the public FAQ (`/api/tenant/public/faq/*`) → opens a ticket (protocol `YYYY-NNNNNN` + SLA running) → agent replies, tags and converts it into a Service Order (`POST /api/tenant/tickets/{id}/service-orders`) → technician opens the order on the phone (PWA in `apps/web`, `/technician`), fills the checklist, attaches photos, collects the signature and completes it (PDF via `GET /api/tenant/service-orders/{id}/pdf`) → ticket and order are finished with the full timeline. The flow and the isolation between tenants are covered by `apps/api/tests/Feature/MvpEndToEndFlowTest.php`; request samples live in `apps/api/dev-contents/demo-requests/`.
 
 ---
 
