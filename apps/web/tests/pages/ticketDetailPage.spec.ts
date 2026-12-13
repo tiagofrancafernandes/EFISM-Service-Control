@@ -7,10 +7,11 @@ import {
     ADMIN_PERMISSIONS,
     AGENT_PERMISSIONS,
     CLIENT_PERMISSIONS,
+    SERVICE_ORDER_AGENT_PERMISSIONS,
     signInWithPermissions,
     type RecordedCall,
 } from '../apiMock';
-import { makeEntry, makeTicket, paginated } from '../fixtures';
+import { makeEntry, makeFieldOrder, makeTicket, paginated } from '../fixtures';
 import { routeState } from '../nuxtStubs';
 
 const BASE = '/api/tenant/tickets/5';
@@ -20,6 +21,7 @@ interface Options {
     permissions?: string[];
     ticket?: Response;
     timeline?: Response;
+    extra?: (mock: Awaited<ReturnType<typeof signInWithPermissions>>) => void;
 }
 
 type PageWrapper = Awaited<ReturnType<typeof mountPage>>['wrapper'];
@@ -50,6 +52,8 @@ async function mountPage(options: Options = {}) {
     api.on('GET', `${BASE}/service-records`, jsonResponse(200, { ...paginated([]), total_minutes: 0 }));
     api.on('GET', '/api/tenant/departments', jsonResponse(200, paginated([])));
     api.on('GET', '/api/tenant/users', jsonResponse(200, { data: [] }));
+
+    options.extra?.(api);
 
     const wrapper = mountWithApp(TicketPage);
 
@@ -325,5 +329,57 @@ describe('ticket detail page', () => {
 
         expect(wrapper.get('[data-test="ticket-error"]').exists()).toBe(true);
         expect(api.callsTo('GET', BASE)).toHaveLength(0);
+    });
+});
+
+describe('ticket detail page: service orders panel', () => {
+    beforeEach(() => {
+        resetSharedState();
+        routeState.params = { id: '5' };
+    });
+
+    it('lists the orders of the ticket with a link to each one', async () => {
+        const { api, wrapper } = await mountPage({
+            permissions: SERVICE_ORDER_AGENT_PERMISSIONS,
+            extra: (mock) =>
+                mock.on('GET', '/api/tenant/service-orders', jsonResponse(200, paginated([makeFieldOrder()]))),
+        });
+
+        const call = api.callsTo('GET', '/api/tenant/service-orders')[0];
+
+        expect(call.url.searchParams.get('ticket_id')).toBe('5');
+        expect(wrapper.findAll('[data-test="ticket-order"]')).toHaveLength(1);
+        expect(wrapper.html()).toContain('/agent/service-orders/3');
+    });
+
+    it('shows the empty state when the ticket has no order', async () => {
+        const { wrapper } = await mountPage({
+            permissions: SERVICE_ORDER_AGENT_PERMISSIONS,
+            extra: (mock) => mock.on('GET', '/api/tenant/service-orders', jsonResponse(200, paginated([]))),
+        });
+
+        expect(wrapper.find('[data-test="orders-empty"]').exists()).toBe(true);
+    });
+
+    it('does not render the panel nor call the API without service-orders.view-any', async () => {
+        const { api, wrapper } = await mountPage();
+
+        expect(api.callsTo('GET', '/api/tenant/service-orders')).toHaveLength(0);
+        expect(wrapper.find('[data-test="orders-empty"]').exists()).toBe(false);
+    });
+
+    it('links the order created by the conversion', async () => {
+        const { api, wrapper } = await mountPage({
+            permissions: SERVICE_ORDER_AGENT_PERMISSIONS,
+            extra: (mock) => mock.on('GET', '/api/tenant/service-orders', jsonResponse(200, paginated([]))),
+        });
+
+        api.on('POST', `${BASE}/service-orders`, jsonResponse(201, { data: { id: 77 } }));
+
+        await wrapper.get('[data-test="convert"]').trigger('click');
+        await wrapper.get('[data-test="convert-confirm"]').trigger('click');
+        await flushPromises();
+
+        expect(wrapper.get('[data-test="converted-notice"]').html()).toContain('/agent/service-orders/77');
     });
 });

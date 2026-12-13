@@ -9,12 +9,15 @@ import TicketAttachmentsPanel from '../../../components/tickets/TicketAttachment
 import TicketPriorityBadge from '../../../components/tickets/TicketPriorityBadge.vue';
 import TicketStatusBadge from '../../../components/tickets/TicketStatusBadge.vue';
 import TicketTagsEditor from '../../../components/tickets/TicketTagsEditor.vue';
+import TicketServiceOrdersPanel from '../../../components/tickets/TicketServiceOrdersPanel.vue';
 import TicketTimeline from '../../../components/tickets/TicketTimeline.vue';
 import TimelineComposer from '../../../components/tickets/TimelineComposer.vue';
 import { useDirectoryLookups } from '../../../composables/useDirectoryLookups';
 import { useTicketDetail } from '../../../composables/useTicketDetail';
+import { useTicketServiceOrders } from '../../../composables/useTicketServiceOrders';
 import { useServiceRecords, useTicketAttachments } from '../../../composables/useTicketExtras';
 import { useTicketTimeline } from '../../../composables/useTicketTimeline';
+import { useServiceOrdersApi } from '../../../composables/useServiceOrdersApi';
 import { useDirectoryApi, useTicketsApi } from '../../../composables/useTicketsApi';
 import { formatDateTime } from '../../../utils/format';
 
@@ -32,6 +35,7 @@ const timeline = useTicketTimeline(api, ticketId, () => detail.load());
 const attachments = useTicketAttachments(api, ticketId);
 const records = useServiceRecords(api, ticketId, () => detail.load());
 const lookups = useDirectoryLookups(useDirectoryApi());
+const serviceOrders = useTicketServiceOrders(useServiceOrdersApi(), ticketId);
 
 const ticket = detail.ticket;
 const isInvalidId = !Number.isInteger(ticketId) || ticketId < 1;
@@ -56,7 +60,7 @@ async function onConvert(justification: string | undefined): Promise<void> {
     const converted = await detail.convertToServiceOrder(justification);
 
     if (converted) {
-        await timeline.load();
+        await Promise.all([timeline.load(), serviceOrders.load()]);
     }
 }
 
@@ -79,7 +83,7 @@ onMounted(async () => {
         return;
     }
 
-    await Promise.all([timeline.load(), attachments.load(), records.load(), lookups.load()]);
+    await Promise.all([timeline.load(), attachments.load(), records.load(), lookups.load(), serviceOrders.load()]);
 });
 </script>
 
@@ -141,6 +145,12 @@ onMounted(async () => {
                 class="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
             >
                 {{ $t('actions.converted', { id: detail.createdServiceOrderId.value }) }}
+                <NuxtLink
+                    :to="`/agent/service-orders/${detail.createdServiceOrderId.value}`"
+                    class="ml-1 font-semibold underline"
+                >
+                    {{ $t('actions.viewOrder') }}
+                </NuxtLink>
             </p>
 
             <div class="grid gap-4 lg:grid-cols-3">
@@ -186,6 +196,12 @@ onMounted(async () => {
                         @change-status="onAction(() => detail.changeStatus($event))"
                         @assign="onAction(() => detail.assign($event))"
                         @convert="onConvert"
+                    />
+                    <TicketServiceOrdersPanel
+                        v-if="serviceOrders.canView.value"
+                        :orders="serviceOrders.orders.value"
+                        :is-loading="serviceOrders.isLoading.value"
+                        :error="serviceOrders.error.value"
                     />
                     <TicketTagsEditor
                         :tags="ticket.tags ?? []"
