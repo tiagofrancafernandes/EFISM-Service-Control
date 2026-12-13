@@ -45,18 +45,12 @@ function onChange(event: Event): void {
                 :required="required"
                 @change="onChange"
                 class="w-full h-8 px-2.5 text-xs bg-white text-[#1d1d1a] border rounded transition-colors focus:outline-none focus:border-[#454540] disabled:bg-[#f3f3f0] disabled:cursor-not-allowed appearance-none cursor-pointer"
-                :class="[
-                    error ? 'border-rose-400 focus:border-rose-500' : 'border-[#dededb]',
-                ]"
+                :class="[error ? 'border-rose-400 focus:border-rose-500' : 'border-[#dededb]']"
             >
                 <option v-if="placeholder" value="" disabled selected>
                     {{ placeholder }}
                 </option>
-                <option
-                    v-for="opt in options"
-                    :key="String(opt.value)"
-                    :value="opt.value"
-                >
+                <option v-for="opt in options" :key="String(opt.value)" :value="opt.value">
                     {{ opt.label }}
                 </option>
             </select>

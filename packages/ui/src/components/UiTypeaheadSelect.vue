@@ -108,7 +108,7 @@ watch(
             syncQueryFromSelection();
         }
     },
-    { immediate: true },
+    { immediate: true }
 );
 
 async function runFetch(searchTerm: string): Promise<void> {
@@ -138,7 +138,7 @@ watch(
             runFetch('');
         }
     },
-    { immediate: true },
+    { immediate: true }
 );
 
 function openDropdown(): void {
@@ -254,7 +254,10 @@ onBeforeUnmount(() => {
 });
 
 const showClearButton = computed(
-    () => props.clearable && !props.disabled && (query.value.length > 0 || (props.modelValue !== null && props.modelValue !== '')),
+    () =>
+        props.clearable &&
+        !props.disabled &&
+        (query.value.length > 0 || (props.modelValue !== null && props.modelValue !== ''))
 );
 </script>
 
@@ -299,7 +302,11 @@ const showClearButton = computed(
                     class="inline-flex size-5 items-center justify-center rounded text-gray-400 hover:text-gray-700 disabled:pointer-events-none"
                     @click="isOpen ? (isOpen = false) : openDropdown()"
                 >
-                    <Icon name="lucide:chevron-down" class="size-3.5 transition-transform" :class="isOpen ? 'rotate-180' : ''" />
+                    <Icon
+                        name="lucide:chevron-down"
+                        class="size-3.5 transition-transform"
+                        :class="isOpen ? 'rotate-180' : ''"
+                    />
                 </button>
             </div>
         </div>
@@ -322,7 +329,9 @@ const showClearButton = computed(
                 class="flex w-full items-center justify-between px-3 py-1.5 text-left text-[12px] transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                 :class="[
                     index === highlightedIndex ? 'bg-teal-50 text-teal-700' : 'text-gray-700 hover:bg-gray-50',
-                    props.modelValue !== null && String(props.modelValue) === String(option.value) ? 'bg-teal-50/60' : '',
+                    props.modelValue !== null && String(props.modelValue) === String(option.value)
+                        ? 'bg-teal-50/60'
+                        : '',
                 ]"
                 @mouseenter="highlightedIndex = index"
                 @mousedown.prevent="selectOption(option)"
@@ -335,7 +344,9 @@ const showClearButton = computed(
                 >
                     <div class="min-w-0 flex-1">
                         <div class="truncate text-gray-900">{{ option.label }}</div>
-                        <div v-if="option.description" class="truncate text-[10px] text-gray-400">{{ option.description }}</div>
+                        <div v-if="option.description" class="truncate text-[10px] text-gray-400">
+                            {{ option.description }}
+                        </div>
                     </div>
                     <Icon
                         v-if="props.modelValue !== null && String(props.modelValue) === String(option.value)"
