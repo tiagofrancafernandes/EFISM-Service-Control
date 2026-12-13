@@ -250,3 +250,51 @@ export interface PublicTicket {
     closed_at: string | null;
     timeline: PublicTicketEntry[];
 }
+
+export type ServicePhotoKind = 'before' | 'after';
+
+export interface ChecklistItem {
+    id: string | null;
+    label: string;
+    checked: boolean;
+    required: boolean;
+    note: string | null;
+}
+
+/**
+ * Service order as the technician sees it (staff shape of ServiceOrderResource, 006-01/006-02).
+ */
+export interface FieldServiceOrder {
+    id: number;
+    code: string;
+    protocol: string;
+    ticket_id: number | null;
+    customer_id: number | null;
+    technician_id: number | null;
+    status: ServiceOrderStatus;
+    title: string;
+    description: string | null;
+    address: string | null;
+    scheduled_for: string | null;
+    started_at: string | null;
+    completed_at: string | null;
+    cancelled_at: string | null;
+    has_signature: boolean;
+    client_signer_name: string | null;
+    client_signed_at: string | null;
+    report_available: boolean;
+    technical_report: string | null;
+    checklist: ChecklistItem[] | null;
+    ticket?: { id: number; code: string; protocol: string; title: string; status: TicketStatus } | null;
+    customer?: Summary | null;
+    technician?: Summary | null;
+}
+
+export interface ServicePhoto extends Attachment {
+    kind: ServicePhotoKind | null;
+}
+
+export interface DraftPayload {
+    technical_report?: string | null;
+    checklist?: ChecklistItem[] | null;
+}
