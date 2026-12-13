@@ -1,0 +1,18 @@
+{
+    "name": "EFISM Service Control",
+    "short_name": "EFISM",
+    "description": "Field service orders for technicians.",
+    "lang": "pt-BR",
+    "id": "/technician",
+    "start_url": "/technician",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f1f5f9",
+    "theme_color": "#2563eb",
+    "icons": [
+        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}
