@@ -496,5 +496,113 @@
             "empty": "No article found.",
             "stillNeedHelp": "Still need help? Open a ticket"
         }
+    },
+    "technician": {
+        "offline": "You are offline. Changes are kept on this device and sent when the connection returns.",
+        "status": {
+            "pending": "Pending",
+            "scheduled": "Scheduled",
+            "in_progress": "In progress",
+            "completed": "Completed",
+            "cancelled": "Cancelled"
+        },
+        "list": {
+            "title": "My service orders",
+            "subtitle": "Orders assigned to you.",
+            "refresh": "Refresh the list",
+            "unscheduled": "Not scheduled yet",
+            "tabs": {
+                "inProgress": "In progress",
+                "today": "Today",
+                "upcoming": "Upcoming"
+            },
+            "empty": {
+                "inProgress": "You have no order in progress.",
+                "today": "Nothing scheduled for today.",
+                "upcoming": "No upcoming orders."
+            }
+        },
+        "detail": {
+            "back": "Back to my orders",
+            "customer": "Customer",
+            "address": "Address",
+            "noAddress": "No address informed",
+            "openMap": "Open in maps",
+            "scheduledFor": "Scheduled for",
+            "ticket": "Ticket",
+            "start": "Start service",
+            "cancelled": "This order was cancelled. No further action is possible."
+        },
+        "checklist": {
+            "heading": "Checklist",
+            "progress": "{done} of {total}",
+            "empty": "No checklist items yet. Add the steps you perform.",
+            "required": "Required item",
+            "remove": "Remove {label}",
+            "note": "Note for {label}",
+            "notePlaceholder": "Note (optional)",
+            "newPlaceholder": "New item",
+            "newLabel": "New checklist item",
+            "add": "Add item"
+        },
+        "report": {
+            "heading": "Technical report",
+            "placeholder": "Describe what was found and what was done.",
+            "restored": "Unsent changes were restored from this device.",
+            "draft": {
+                "dirty": "Unsaved changes…",
+                "saving": "Saving draft…",
+                "saved": "Draft saved.",
+                "offline": "Offline: draft kept on this device, it will be sent when you are back online.",
+                "error": "The draft could not be saved."
+            }
+        },
+        "photos": {
+            "heading": "Photos",
+            "before": "Before",
+            "after": "After",
+            "empty": "No photos yet.",
+            "remove": "Remove {name}",
+            "retry": "Try {name} again",
+            "discard": "Discard {name}",
+            "uploading": "Uploading…",
+            "camera": "Take photo",
+            "gallery": "Choose file",
+            "errors": {
+                "type": "Only JPEG, PNG or WebP images are accepted.",
+                "size": "The photo is larger than 10 MB.",
+                "limit": "Limit of 10 photos reached."
+            }
+        },
+        "signature": {
+            "heading": "Customer signature",
+            "saved": "Signature saved ({name}). Sign again to replace it.",
+            "signerName": "Name of the person signing",
+            "canvasLabel": "Signature area. Draw with your finger or the mouse.",
+            "undo": "Undo",
+            "redo": "Redo",
+            "clear": "Clear",
+            "errors": {
+                "required": "The customer signature is required.",
+                "nameRequired": "Enter the name of the person signing."
+            }
+        },
+        "complete": {
+            "action": "Complete service",
+            "confirmTitle": "Complete this order?",
+            "confirmMessage": "After completing, the order is closed for editing and the PDF report is generated.",
+            "confirm": "Complete",
+            "success": "Order {code} completed. The report is ready below.",
+            "errors": {
+                "report": "Write the technical report before completing.",
+                "checklist": "Check all required checklist items."
+            }
+        },
+        "pdf": {
+            "heading": "Service report",
+            "completedAt": "Completed on {date}.",
+            "download": "Download PDF",
+            "share": "Share PDF"
+        }
     }
 }

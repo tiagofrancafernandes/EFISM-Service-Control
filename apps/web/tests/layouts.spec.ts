@@ -68,6 +68,23 @@ describe('role based layouts and menus', () => {
         expect(wrapper.text()).not.toContain('My tickets');
     });
 
+    it('technician layout warns when the device goes offline', async () => {
+        await signInAs(['technician']);
+
+        const wrapper = mountLayout(TechnicianLayout);
+
+        expect(wrapper.find('[data-test="offline-banner"]').exists()).toBe(false);
+
+        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+        window.dispatchEvent(new Event('offline'));
+        await wrapper.vm.$nextTick();
+
+        expect(wrapper.get('[data-test="offline-banner"]').exists()).toBe(true);
+
+        vi.restoreAllMocks();
+        wrapper.unmount();
+    });
+
     it('client layout shows only the client items and no staff entries', async () => {
         await signInAs(['client']);
 

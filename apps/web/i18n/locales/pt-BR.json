@@ -496,5 +496,113 @@
             "empty": "Nenhum artigo encontrado.",
             "stillNeedHelp": "Ainda precisa de ajuda? Abra um chamado"
         }
+    },
+    "technician": {
+        "offline": "Você está offline. As alterações ficam neste aparelho e são enviadas quando a conexão voltar.",
+        "status": {
+            "pending": "Pendente",
+            "scheduled": "Agendada",
+            "in_progress": "Em andamento",
+            "completed": "Concluída",
+            "cancelled": "Cancelada"
+        },
+        "list": {
+            "title": "Minhas OS",
+            "subtitle": "Ordens de serviço atribuídas a você.",
+            "refresh": "Atualizar a lista",
+            "unscheduled": "Ainda não agendada",
+            "tabs": {
+                "inProgress": "Em andamento",
+                "today": "Hoje",
+                "upcoming": "Próximas"
+            },
+            "empty": {
+                "inProgress": "Você não tem OS em andamento.",
+                "today": "Nada agendado para hoje.",
+                "upcoming": "Nenhuma OS futura."
+            }
+        },
+        "detail": {
+            "back": "Voltar para minhas OS",
+            "customer": "Cliente",
+            "address": "Endereço",
+            "noAddress": "Endereço não informado",
+            "openMap": "Abrir no mapa",
+            "scheduledFor": "Agendada para",
+            "ticket": "Chamado",
+            "start": "Iniciar atendimento",
+            "cancelled": "Esta OS foi cancelada. Nenhuma ação é possível."
+        },
+        "checklist": {
+            "heading": "Checklist",
+            "progress": "{done} de {total}",
+            "empty": "Nenhum item no checklist ainda. Adicione as etapas que você executar.",
+            "required": "Item obrigatório",
+            "remove": "Remover {label}",
+            "note": "Observação de {label}",
+            "notePlaceholder": "Observação (opcional)",
+            "newPlaceholder": "Novo item",
+            "newLabel": "Novo item do checklist",
+            "add": "Adicionar item"
+        },
+        "report": {
+            "heading": "Relato técnico",
+            "placeholder": "Descreva o que foi encontrado e o que foi feito.",
+            "restored": "Alterações não enviadas foram restauradas deste aparelho.",
+            "draft": {
+                "dirty": "Alterações não salvas…",
+                "saving": "Salvando rascunho…",
+                "saved": "Rascunho salvo.",
+                "offline": "Offline: rascunho guardado neste aparelho, será enviado quando a conexão voltar.",
+                "error": "Não foi possível salvar o rascunho."
+            }
+        },
+        "photos": {
+            "heading": "Fotos",
+            "before": "Antes",
+            "after": "Depois",
+            "empty": "Nenhuma foto ainda.",
+            "remove": "Remover {name}",
+            "retry": "Tentar {name} novamente",
+            "discard": "Descartar {name}",
+            "uploading": "Enviando…",
+            "camera": "Tirar foto",
+            "gallery": "Escolher arquivo",
+            "errors": {
+                "type": "Apenas imagens JPEG, PNG ou WebP são aceitas.",
+                "size": "A foto é maior que 10 MB.",
+                "limit": "Limite de 10 fotos atingido."
+            }
+        },
+        "signature": {
+            "heading": "Assinatura do cliente",
+            "saved": "Assinatura salva ({name}). Assine novamente para substituir.",
+            "signerName": "Nome de quem assina",
+            "canvasLabel": "Área de assinatura. Desenhe com o dedo ou o mouse.",
+            "undo": "Desfazer",
+            "redo": "Refazer",
+            "clear": "Limpar",
+            "errors": {
+                "required": "A assinatura do cliente é obrigatória.",
+                "nameRequired": "Informe o nome de quem assina."
+            }
+        },
+        "complete": {
+            "action": "Concluir atendimento",
+            "confirmTitle": "Concluir esta OS?",
+            "confirmMessage": "Depois de concluir, a OS não pode mais ser editada e o relatório em PDF é gerado.",
+            "confirm": "Concluir",
+            "success": "OS {code} concluída. O relatório está disponível abaixo.",
+            "errors": {
+                "report": "Escreva o relato técnico antes de concluir.",
+                "checklist": "Marque todos os itens obrigatórios do checklist."
+            }
+        },
+        "pdf": {
+            "heading": "Relatório do atendimento",
+            "completedAt": "Concluída em {date}.",
+            "download": "Baixar PDF",
+            "share": "Compartilhar PDF"
+        }
     }
 }
