@@ -5,6 +5,8 @@ export interface HttpRequestOptions {
     query?: Record<string, string | number | boolean | Array<string | number> | undefined>;
     /** When false, the bearer token is not sent and 401 does not trigger the unauthorized handler. */
     authenticated?: boolean;
+    /** `blob` returns the raw body of a successful response (e.g. a PDF); errors are still parsed as JSON/text. */
+    responseType?: 'json' | 'blob';
 }
 
 export interface HttpClientOptions {
@@ -140,6 +142,10 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
 
         if (warning) {
             options.onSubscriptionWarning(warning);
+        }
+
+        if (response.ok && requestOptions.responseType === 'blob') {
+            return (await response.blob()) as T;
         }
 
         const data = await parseBody(response);

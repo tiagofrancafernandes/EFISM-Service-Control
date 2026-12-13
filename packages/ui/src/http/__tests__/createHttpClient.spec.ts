@@ -157,4 +157,33 @@ describe('createHttpClient interceptors', () => {
 
         expect(fetchImpl.mock.calls[0][0]).toBe('http://api.test/api/list?status=open%2Cin_progress&page=2');
     });
+
+    it('returns the raw body as a Blob when responseType is blob', async () => {
+        const fetchImpl = vi
+            .fn()
+            .mockResolvedValue(
+                new Response('%PDF-1.4', { status: 200, headers: { 'Content-Type': 'application/pdf' } })
+            );
+
+        const result = await build(fetchImpl).get<Blob>('/api/report', { responseType: 'blob' });
+
+        expect(result).toBeInstanceOf(Blob);
+        expect(await result.text()).toBe('%PDF-1.4');
+    });
+
+    it('still parses error bodies as JSON in blob mode (404 and 401)', async () => {
+        const notFound = vi.fn().mockResolvedValue(jsonResponse(404, { message: 'Not available yet.' }));
+
+        await expect(build(notFound).get('/api/report', { responseType: 'blob' })).rejects.toMatchObject({
+            status: 404,
+            message: 'Not available yet.',
+        });
+
+        const unauthorized = vi.fn().mockResolvedValue(jsonResponse(401, { message: 'Unauthenticated.' }));
+
+        await expect(build(unauthorized).get('/api/report', { responseType: 'blob' })).rejects.toBeInstanceOf(
+            HttpError
+        );
+        expect(onUnauthorized).toHaveBeenCalledTimes(1);
+    });
 });
