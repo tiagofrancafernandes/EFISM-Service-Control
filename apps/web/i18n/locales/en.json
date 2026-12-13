@@ -651,7 +651,8 @@
             "done": "done",
             "notDone": "not done",
             "signedBy": "Signed by {name} on {date}",
-            "noExecution": "The technician has not reported anything yet."
+            "noExecution": "The technician has not reported anything yet.",
+            "signedByName": "Signed by {name}"
         },
         "actions": {
             "heading": "Actions",

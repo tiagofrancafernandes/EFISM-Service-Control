@@ -20,10 +20,10 @@ async function handleLogout(): Promise<void> {
             </div>
         </div>
         <LanguageSwitcher />
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap gap-1">
             <button
                 type="button"
-                class="flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
+                class="flex flex-auto items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
                 @click="openModal"
             >
                 <iconify-icon icon="tabler:settings" class="h-5 w-5"></iconify-icon>
@@ -31,7 +31,7 @@ async function handleLogout(): Promise<void> {
             </button>
             <button
                 type="button"
-                class="flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
+                class="flex flex-auto items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
                 @click="handleLogout"
             >
                 <iconify-icon icon="tabler:logout" class="h-5 w-5"></iconify-icon>

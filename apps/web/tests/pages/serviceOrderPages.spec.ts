@@ -174,6 +174,21 @@ describe('service order detail page', () => {
         expect(wrapper.find('[data-test="pdf-download"]').exists()).toBe(true);
     });
 
+    it('shows the signer without a date when the signature timestamp is missing', async () => {
+        const { wrapper } = await mountDetail({
+            order: jsonResponse(200, {
+                data: makeFieldOrder({
+                    status: 'completed',
+                    has_signature: true,
+                    client_signer_name: 'Rita',
+                    client_signed_at: null,
+                }),
+            }),
+        });
+
+        expect(wrapper.get('[data-test="signature"]').text()).toBe('Signed by Rita');
+    });
+
     it('schedules the order and refreshes the view', async () => {
         const { api, wrapper } = await mountDetail();
 

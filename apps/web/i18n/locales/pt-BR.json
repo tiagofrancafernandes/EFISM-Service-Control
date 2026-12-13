@@ -651,7 +651,8 @@
             "done": "feito",
             "notDone": "não feito",
             "signedBy": "Assinada por {name} em {date}",
-            "noExecution": "O técnico ainda não registrou nada."
+            "noExecution": "O técnico ainda não registrou nada.",
+            "signedByName": "Assinada por {name}"
         },
         "actions": {
             "heading": "Ações",

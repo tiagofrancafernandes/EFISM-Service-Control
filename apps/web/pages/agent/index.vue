@@ -58,7 +58,7 @@ onMounted(() => dashboard.load());
             <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {{ $t('dashboard.tickets.heading') }}
             </h2>
-            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <StatCard
                     v-for="status in DASHBOARD_STATUSES"
                     :key="status"
@@ -90,7 +90,7 @@ onMounted(() => dashboard.load());
             <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {{ $t('dashboard.orders.heading') }}
             </h2>
-            <div class="grid gap-3 sm:grid-cols-3">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <StatCard
                     :label="$t('dashboard.orders.today')"
                     :value="counters.ordersToday"
@@ -117,7 +117,7 @@ onMounted(() => dashboard.load());
         </section>
 
         <div class="grid gap-4 lg:grid-cols-2">
-            <section class="app-card space-y-3 p-4" :aria-label="$t('dashboard.sla.heading')">
+            <section class="app-card min-w-0 space-y-3 p-4" :aria-label="$t('dashboard.sla.heading')">
                 <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {{ $t('dashboard.sla.heading') }}
                 </h2>
@@ -148,7 +148,11 @@ onMounted(() => dashboard.load());
                 </p>
             </section>
 
-            <section v-if="canSeeOrders" class="app-card space-y-3 p-4" :aria-label="$t('dashboard.today.heading')">
+            <section
+                v-if="canSeeOrders"
+                class="app-card min-w-0 space-y-3 p-4"
+                :aria-label="$t('dashboard.today.heading')"
+            >
                 <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {{ $t('dashboard.today.heading') }}
                 </h2>

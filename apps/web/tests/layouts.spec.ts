@@ -101,6 +101,15 @@ describe('role based layouts and menus', () => {
         expect(wrapper.text()).not.toContain('Users');
     });
 
+    it('lets the horizontal portal menu scroll instead of overflowing on small screens', async () => {
+        await signInAs(['client']);
+
+        const wrapper = mountLayout(ClientLayout);
+
+        expect(wrapper.get('nav').element.parentElement?.className).toContain('overflow-x-auto');
+        expect(wrapper.get('nav').classes()).toContain('min-w-max');
+    });
+
     it('renders an empty menu when there is no authenticated role', () => {
         const wrapper = mountWithApp(AppMenu);
 

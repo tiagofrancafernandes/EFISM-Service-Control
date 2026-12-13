@@ -45,7 +45,7 @@ withDefaults(defineProps<Props>(), {
             >
                 {{ value === null ? '—' : value }}
             </span>
-            <span class="block truncate text-xs text-slate-600 dark:text-slate-300">{{ label }}</span>
+            <span class="block text-xs leading-tight text-slate-600 dark:text-slate-300">{{ label }}</span>
         </span>
     </NuxtLink>
 </template>

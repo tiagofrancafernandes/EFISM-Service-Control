@@ -254,10 +254,12 @@ onMounted(async () => {
                         ></iconify-icon>
                         <span>
                             {{
-                                $t('serviceOrders.detail.signedBy', {
-                                    name: order.client_signer_name ?? '—',
-                                    date: formatDateTime(order.client_signed_at, locale),
-                                })
+                                order.client_signed_at
+                                    ? $t('serviceOrders.detail.signedBy', {
+                                          name: order.client_signer_name ?? '—',
+                                          date: formatDateTime(order.client_signed_at, locale),
+                                      })
+                                    : $t('serviceOrders.detail.signedByName', { name: order.client_signer_name ?? '—' })
                             }}
                         </span>
                     </section>
