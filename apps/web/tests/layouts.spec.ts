@@ -90,7 +90,12 @@ describe('role based layouts and menus', () => {
 
         const wrapper = mountLayout(ClientLayout);
 
-        expect(menuLinks(wrapper)).toEqual({ 'My tickets': '/portal', 'Help center': '/portal/faq' });
+        expect(menuLinks(wrapper)).toEqual({
+            'My tickets': '/portal',
+            'New ticket': '/portal/tickets/new',
+            'Track a ticket': '/portal/lookup',
+            'Help center': '/portal/faq',
+        });
         expect(wrapper.text()).toContain('Customer Portal');
         expect(wrapper.text()).not.toContain('Service orders');
         expect(wrapper.text()).not.toContain('Users');

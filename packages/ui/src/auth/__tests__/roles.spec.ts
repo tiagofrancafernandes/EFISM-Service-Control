@@ -56,6 +56,19 @@ describe('getMenuItemsForRole', () => {
         expect(agentPaths.some((path) => path.startsWith('/agent/admin'))).toBe(false);
     });
 
+    it('gives the client portal entries for a new ticket and the protocol lookup', () => {
+        const paths = getMenuItemsForRole('client').map((item) => item.to);
+
+        expect(paths).toEqual(['/portal', '/portal/tickets/new', '/portal/lookup', '/portal/faq']);
+    });
+
+    it('lists service orders for agents and admins only', () => {
+        expect(getMenuItemsForRole('agent').some((item) => item.to === '/agent/service-orders')).toBe(true);
+        expect(getMenuItemsForRole('admin').some((item) => item.to === '/agent/service-orders')).toBe(true);
+        expect(getMenuItemsForRole('client').some((item) => item.to === '/agent/service-orders')).toBe(false);
+        expect(getMenuItemsForRole('technician').some((item) => item.to === '/agent/service-orders')).toBe(false);
+    });
+
     it('only admin sees admin menu items', () => {
         expect(getMenuItemsForRole('admin').some((item) => item.to === '/agent/admin/users')).toBe(true);
         expect(getMenuItemsForRole('agent').some((item) => item.to === '/agent/admin/users')).toBe(false);

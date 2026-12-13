@@ -81,6 +81,20 @@ const MENU_ITEMS: MenuItem[] = [
         roles: ['technician'],
     },
     { key: 'client.tickets', labelKey: 'menu.myTickets', icon: 'tabler:ticket', to: '/portal', roles: ['client'] },
+    {
+        key: 'client.newTicket',
+        labelKey: 'menu.newTicket',
+        icon: 'tabler:plus',
+        to: '/portal/tickets/new',
+        roles: ['client'],
+    },
+    {
+        key: 'client.lookup',
+        labelKey: 'menu.lookup',
+        icon: 'tabler:search',
+        to: '/portal/lookup',
+        roles: ['client'],
+    },
     { key: 'client.faq', labelKey: 'menu.faq', icon: 'tabler:help-circle', to: '/portal/faq', roles: ['client'] },
 ];
 
