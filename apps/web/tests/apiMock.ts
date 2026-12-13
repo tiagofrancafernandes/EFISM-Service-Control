@@ -108,3 +108,13 @@ export async function signInWithPermissions(roles: string[], permissions: string
 }
 
 export { API_BASE_URL };
+
+export const SERVICE_ORDER_AGENT_PERMISSIONS = [
+    ...AGENT_PERMISSIONS,
+    'service-orders.view-any',
+    'service-orders.create',
+    'service-orders.assign',
+    'service-orders.cancel',
+];
+
+export const SERVICE_ORDER_ADMIN_PERMISSIONS = [...ADMIN_PERMISSIONS, ...SERVICE_ORDER_AGENT_PERMISSIONS];

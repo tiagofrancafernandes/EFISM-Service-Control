@@ -60,7 +60,9 @@
         "faq": "Help center",
         "departments": "Departments",
         "sla": "SLA policies",
-        "toggle": "Open or close the menu"
+        "toggle": "Open or close the menu",
+        "newTicket": "New ticket",
+        "lookup": "Track a ticket"
     },
     "home": {
         "agent": {
@@ -280,7 +282,8 @@
         "convertConfirm": "Convert",
         "converted": "Service order #{id} created from this ticket.",
         "justification": "Justification (optional)",
-        "justificationHint": "Only needed when the ticket already has an active service order."
+        "justificationHint": "Only needed when the ticket already has an active service order.",
+        "viewOrder": "View order"
     },
     "tags": {
         "heading": "Tags",
@@ -603,6 +606,116 @@
             "completedAt": "Completed on {date}.",
             "download": "Download PDF",
             "share": "Share PDF"
+        }
+    },
+    "serviceOrders": {
+        "filters": {
+            "label": "Filter service orders",
+            "search": "Search",
+            "searchPlaceholder": "Code, protocol or title",
+            "status": "Status",
+            "technician": "Technician",
+            "all": "All",
+            "clear": "Clear filters"
+        },
+        "list": {
+            "heading": "Service orders",
+            "subtitle": "Field work created from tickets.",
+            "caption": "Service orders",
+            "code": "Code",
+            "title": "Title",
+            "status": "Status",
+            "technician": "Technician",
+            "scheduled": "Scheduled for",
+            "unassigned": "Unassigned",
+            "unscheduled": "Not scheduled",
+            "empty": "No service orders yet.",
+            "emptyHint": "Convert a ticket to a service order from its detail screen.",
+            "emptyFiltered": "No service order matches these filters."
+        },
+        "detail": {
+            "back": "Back to service orders",
+            "customer": "Customer",
+            "technician": "Technician",
+            "scheduled": "Scheduled for",
+            "department": "Department",
+            "address": "Address",
+            "started": "Started",
+            "completed": "Completed",
+            "cancelled": "Cancelled",
+            "cancellationReason": "Cancellation reason",
+            "justification": "Conversion justification",
+            "report": "Technical report",
+            "checklist": "Checklist",
+            "required": "required",
+            "done": "done",
+            "notDone": "not done",
+            "signedBy": "Signed by {name} on {date}",
+            "noExecution": "The technician has not reported anything yet."
+        },
+        "actions": {
+            "heading": "Actions",
+            "schedule": "Schedule or assign",
+            "cancel": "Cancel order",
+            "pdf": "Download PDF report",
+            "none": "No actions available for this order."
+        },
+        "schedule": {
+            "title": "Schedule service order",
+            "technician": "Technician",
+            "date": "Date and time",
+            "dateHint": "Optional. Leave empty to only assign the technician.",
+            "confirm": "Save",
+            "needAdmin": "No technician assigned yet. Ask an administrator to assign one.",
+            "keepTechnician": "(current technician is kept)"
+        },
+        "cancel": {
+            "title": "Cancel service order",
+            "body": "The order is closed and the technician is notified on the ticket history. This cannot be undone.",
+            "reason": "Reason",
+            "keep": "Keep order",
+            "confirm": "Cancel order"
+        },
+        "photos": {
+            "heading": "Photos",
+            "empty": "No photos were sent yet.",
+            "view": "Open",
+            "open": "Open {name}"
+        },
+        "panel": {
+            "heading": "Service orders",
+            "empty": "No service order for this ticket."
+        },
+        "validation": {
+            "technicianRequired": "Choose a technician.",
+            "dateInvalid": "Enter a valid date.",
+            "datePast": "Choose a future date and time.",
+            "reasonRequired": "Tell why the order is being cancelled.",
+            "reasonTooLong": "The reason is too long (2000 characters max)."
+        }
+    },
+    "dashboard": {
+        "error": "Could not load the indicators.",
+        "retry": "Try again",
+        "tickets": {
+            "heading": "Open tickets",
+            "unassigned": "Unassigned",
+            "mine": "Assigned to me"
+        },
+        "orders": {
+            "heading": "Service orders",
+            "today": "Scheduled today",
+            "inProgress": "In progress",
+            "toSchedule": "Waiting to be scheduled"
+        },
+        "sla": {
+            "heading": "SLA at risk",
+            "empty": "No ticket is close to or past its SLA.",
+            "sampled": "Based on the 100 newest active tickets."
+        },
+        "today": {
+            "heading": "Orders of the day",
+            "empty": "No order scheduled for today."
         }
     }
 }

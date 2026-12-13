@@ -60,7 +60,9 @@
         "faq": "Central de ajuda",
         "departments": "Departamentos",
         "sla": "Políticas de SLA",
-        "toggle": "Abrir ou fechar o menu"
+        "toggle": "Abrir ou fechar o menu",
+        "newTicket": "Novo chamado",
+        "lookup": "Consultar protocolo"
     },
     "home": {
         "agent": {
@@ -280,7 +282,8 @@
         "convertConfirm": "Converter",
         "converted": "Ordem de serviço #{id} criada a partir deste chamado.",
         "justification": "Justificativa (opcional)",
-        "justificationHint": "Necessária apenas quando o chamado já tem uma ordem de serviço ativa."
+        "justificationHint": "Necessária apenas quando o chamado já tem uma ordem de serviço ativa.",
+        "viewOrder": "Ver ordem"
     },
     "tags": {
         "heading": "Tags",
@@ -603,6 +606,116 @@
             "completedAt": "Concluída em {date}.",
             "download": "Baixar PDF",
             "share": "Compartilhar PDF"
+        }
+    },
+    "serviceOrders": {
+        "filters": {
+            "label": "Filtrar ordens de serviço",
+            "search": "Buscar",
+            "searchPlaceholder": "Código, protocolo ou título",
+            "status": "Situação",
+            "technician": "Técnico",
+            "all": "Todas",
+            "clear": "Limpar filtros"
+        },
+        "list": {
+            "heading": "Ordens de serviço",
+            "subtitle": "Atendimentos em campo criados a partir de chamados.",
+            "caption": "Ordens de serviço",
+            "code": "Código",
+            "title": "Título",
+            "status": "Situação",
+            "technician": "Técnico",
+            "scheduled": "Agendada para",
+            "unassigned": "Sem técnico",
+            "unscheduled": "Sem agendamento",
+            "empty": "Nenhuma ordem de serviço ainda.",
+            "emptyHint": "Converta um chamado em ordem de serviço na tela de detalhe dele.",
+            "emptyFiltered": "Nenhuma ordem de serviço corresponde a estes filtros."
+        },
+        "detail": {
+            "back": "Voltar às ordens de serviço",
+            "customer": "Cliente",
+            "technician": "Técnico",
+            "scheduled": "Agendada para",
+            "department": "Departamento",
+            "address": "Endereço",
+            "started": "Iniciada em",
+            "completed": "Concluída em",
+            "cancelled": "Cancelada em",
+            "cancellationReason": "Motivo do cancelamento",
+            "justification": "Justificativa da conversão",
+            "report": "Relato técnico",
+            "checklist": "Checklist",
+            "required": "obrigatório",
+            "done": "feito",
+            "notDone": "não feito",
+            "signedBy": "Assinada por {name} em {date}",
+            "noExecution": "O técnico ainda não registrou nada."
+        },
+        "actions": {
+            "heading": "Ações",
+            "schedule": "Agendar ou atribuir",
+            "cancel": "Cancelar ordem",
+            "pdf": "Baixar relatório em PDF",
+            "none": "Nenhuma ação disponível para esta ordem."
+        },
+        "schedule": {
+            "title": "Agendar ordem de serviço",
+            "technician": "Técnico",
+            "date": "Data e hora",
+            "dateHint": "Opcional. Deixe vazio para apenas atribuir o técnico.",
+            "confirm": "Salvar",
+            "needAdmin": "Nenhum técnico atribuído ainda. Peça a um administrador para atribuir.",
+            "keepTechnician": "(o técnico atual é mantido)"
+        },
+        "cancel": {
+            "title": "Cancelar ordem de serviço",
+            "body": "A ordem é encerrada e o cancelamento fica registrado no histórico do chamado. Não é possível desfazer.",
+            "reason": "Motivo",
+            "keep": "Manter ordem",
+            "confirm": "Cancelar ordem"
+        },
+        "photos": {
+            "heading": "Fotos",
+            "empty": "Nenhuma foto enviada ainda.",
+            "view": "Abrir",
+            "open": "Abrir {name}"
+        },
+        "panel": {
+            "heading": "Ordens de serviço",
+            "empty": "Nenhuma ordem de serviço para este chamado."
+        },
+        "validation": {
+            "technicianRequired": "Escolha um técnico.",
+            "dateInvalid": "Informe uma data válida.",
+            "datePast": "Escolha uma data e hora futuras.",
+            "reasonRequired": "Informe o motivo do cancelamento.",
+            "reasonTooLong": "O motivo é muito longo (máximo de 2000 caracteres)."
+        }
+    },
+    "dashboard": {
+        "error": "Não foi possível carregar os indicadores.",
+        "retry": "Tentar novamente",
+        "tickets": {
+            "heading": "Chamados em aberto",
+            "unassigned": "Sem responsável",
+            "mine": "Atribuídos a mim"
+        },
+        "orders": {
+            "heading": "Ordens de serviço",
+            "today": "Agendadas para hoje",
+            "inProgress": "Em andamento",
+            "toSchedule": "Aguardando agendamento"
+        },
+        "sla": {
+            "heading": "SLA em risco",
+            "empty": "Nenhum chamado perto de estourar ou com SLA estourado.",
+            "sampled": "Com base nos 100 chamados ativos mais recentes."
+        },
+        "today": {
+            "heading": "Ordens do dia",
+            "empty": "Nenhuma ordem agendada para hoje."
         }
     }
 }

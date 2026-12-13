@@ -288,6 +288,12 @@ export interface FieldServiceOrder {
     ticket?: { id: number; code: string; protocol: string; title: string; status: TicketStatus } | null;
     customer?: Summary | null;
     technician?: Summary | null;
+    department?: Summary | null;
+    created_by?: Summary | null;
+    created_at?: string | null;
+    /** Staff-only fields (never sent to clients). */
+    conversion_justification?: string | null;
+    cancellation_reason?: string | null;
 }
 
 export interface ServicePhoto extends Attachment {
